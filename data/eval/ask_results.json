@@ -11,21 +11,14 @@
     "listingId" : "31834926",
     "listingName" : "Tranquility in the Mountains",
     "question" : "How is the parking?",
-    "answer" : "Parking seems manageable but the driveway may be tricky to back out of. One guest said it’s better to back down the driveway because there isn’t much room to turn around, and no other excerpt describes parking in more detail.",
-    "claims" : [ {
-      "text" : "One guest said it’s better to back down the driveway because there isn’t much room to turn around.",
-      "citations" : [ {
-        "reviewId" : "1559626103849426580",
-        "date" : [ 2025, 11, 21 ],
-        "snippet" : "Very nice cozy place I learned it’s better to back down the driveway not much to turn around"
-      } ]
-    } ],
-    "abstained" : false,
-    "abstainReason" : null,
-    "latencyMs" : 1711
+    "answer" : null,
+    "claims" : [ ],
+    "abstained" : true,
+    "abstainReason" : "model_abstained",
+    "latencyMs" : 1715
   },
   "trace" : {
-    "bestDistance" : 0.6186781569475164,
+    "bestDistance" : 0.618621709797741,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -46,9 +39,9 @@
     "listingId" : "8443279",
     "listingName" : "Walk to Downtown! Dogs Stay Free! “The Cottage”",
     "question" : "Is it quiet at night, or is there noise?",
-    "answer" : "Guests consistently describe the place as quiet, including at night, with no noise concerns mentioned in these reviews.",
+    "answer" : "Guests consistently describe the listing and neighborhood as quiet, including at night, and none of the excerpts mention noise problems. It is also described as close to downtown while still being quiet.",
     "claims" : [ {
-      "text" : "Multiple guests said the place or neighborhood was quiet.",
+      "text" : "Guests repeatedly say the place is quiet or in a quiet neighborhood.",
       "citations" : [ {
         "reviewId" : "1555991617210555799",
         "date" : [ 2025, 11, 16 ],
@@ -79,7 +72,26 @@
         "snippet" : "My husband and I and our dog, [NAME], loved [HOST]'s cottage. It was clean, peaceful and nice to have our own parking spot. The neighborhood is quiet and was easy to walk our dog. [HOST] left easy instructions and recommendations about area restaurants and things to do. It was a…"
       } ]
     }, {
-      "text" : "No review excerpt mentions nighttime noise problems.",
+      "text" : "Several reviews say it is close to downtown despite being quiet.",
+      "citations" : [ {
+        "reviewId" : "1555991617210555799",
+        "date" : [ 2025, 11, 16 ],
+        "snippet" : "Great place to stay in quiet neighborhood but very close to downtown with plenty to do."
+      }, {
+        "reviewId" : "1622674768995930076",
+        "date" : [ 2026, 2, 16 ],
+        "snippet" : "[HOST]'s place was quiet, in a great location and close to downtown. We stayed with our dog for 3 nights and it was perfect. Would reccomend staying here for sure."
+      }, {
+        "reviewId" : "1544305112043903236",
+        "date" : [ 2025, 10, 31 ],
+        "snippet" : "Great all around. Terrific location—quiet, but walkable to downtown, restaurants, stores. Beautiful neighborhood. Off-street parking. Nice yard, decorations, very comfortable. Host was extremely responsive when we had trouble starting the fireplace Would definitely stay here…"
+      }, {
+        "reviewId" : "1679884393906602611",
+        "date" : [ 2026, 5, 6 ],
+        "snippet" : "The Cottage was the perfect place to stay in Asheville. It was in a quiet neighborhood but close to restaurants, downtown, shopping and area activities. I would definitely stay there again."
+      } ]
+    }, {
+      "text" : "No excerpt mentions nighttime noise as a problem.",
       "citations" : [ {
         "reviewId" : "1555991617210555799",
         "date" : [ 2025, 11, 16 ],
@@ -97,10 +109,6 @@
         "date" : [ 2025, 12, 30 ],
         "snippet" : "This was one of the best Airbnb’s I’ve ever stayed in. Spotless, cozy, quiet, easy. 5 out of 5 on everything."
       }, {
-        "reviewId" : "1773203814639142550",
-        "date" : [ 2026, 9, 12 ],
-        "snippet" : "Comfy landing for me while house hunting with my 2 dogs in tow. I spent first night hanging out with them at home eating great Chinese takeout from Majestic down the block. Once it felt like home to them, I was able to house hunt nearby the next day, checking in occasionally that…"
-      }, {
         "reviewId" : "1544305112043903236",
         "date" : [ 2025, 10, 31 ],
         "snippet" : "Great all around. Terrific location—quiet, but walkable to downtown, restaurants, stores. Beautiful neighborhood. Off-street parking. Nice yard, decorations, very comfortable. Host was extremely responsive when we had trouble starting the fireplace Would definitely stay here…"
@@ -116,10 +124,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1758
+    "latencyMs" : 2236
   },
   "trace" : {
-    "bestDistance" : 0.6645226242892928,
+    "bestDistance" : 0.6645365162325219,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -140,9 +148,9 @@
     "listingId" : "21631995",
     "listingName" : "Quiet Asheville Retreat Fireplace 1.2 mile 2Dwntwn",
     "question" : "Is the wifi reliable?",
-    "answer" : "The WiFi is described as a bit slow or dicey by multiple guests, so it does not sound fully reliable. None of the excerpts say it was consistently dependable, and one guest didn’t need it enough to judge it much.",
+    "answer" : "Guests consistently describe the WiFi as somewhat unreliable or slow, not clearly reliable. Several mention it was slow, tricky to connect to, or dicey, though it did not derail their stays.",
     "claims" : [ {
-      "text" : "Several guests said the WiFi was a bit slow or dicey.",
+      "text" : "Multiple guests said the WiFi was slow, tricky to connect to, or dicey.",
       "citations" : [ {
         "reviewId" : "1763021968418589478",
         "date" : [ 2026, 8, 29 ],
@@ -157,22 +165,11 @@
         "snippet" : "I was in town for a medical appointment. This spot fit the bill for location and comfort.\nInternet was a little dicey, but I made due.\nOverall, I’d stay there again next time in Asheville."
       } ]
     }, {
-      "text" : "One guest noted the slow WiFi did not significantly affect their stay.",
-      "citations" : [ {
-        "reviewId" : "1434198509584390654",
-        "date" : [ 2025, 6, 1 ],
-        "snippet" : "The Airbnb was a comfortable and convenient home base for our trip. Since we spent most of our time exploring Asheville, we mainly needed a place to sleep and shower and this spot suited us well. We traveled as two couples and, while the living area was on the smaller side, it…"
-      } ]
-    }, {
-      "text" : "The excerpts do not describe the WiFi as reliably strong or trouble-free.",
+      "text" : "At least one guest noted the slow internet was not a problem for their trip.",
       "citations" : [ {
         "reviewId" : "1763021968418589478",
         "date" : [ 2026, 8, 29 ],
         "snippet" : "Lovely stay - Very easy to get downtown and conveniently located for groceries and things! The place matched the photos in the listing and had lots of nice extras like yoga mats and snacks. Only note is that the WiFi is a bit slow but we didn’t have a need for it since we were…"
-      }, {
-        "reviewId" : "1434198509584390654",
-        "date" : [ 2025, 6, 1 ],
-        "snippet" : "The Airbnb was a comfortable and convenient home base for our trip. Since we spent most of our time exploring Asheville, we mainly needed a place to sleep and shower and this spot suited us well. We traveled as two couples and, while the living area was on the smaller side, it…"
       }, {
         "reviewId" : "1760919113033539477",
         "date" : [ 2026, 8, 26 ],
@@ -181,7 +178,7 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1711
+    "latencyMs" : 2396
   },
   "trace" : {
     "bestDistance" : 0.6796814280459027,
@@ -205,9 +202,9 @@
     "listingId" : "32760750",
     "listingName" : "Asheville 1 Cozy Bungalow. Pets OK! 5 Min To Dwtn",
     "question" : "Is the kitchen well equipped for cooking?",
-    "answer" : "Yes. Multiple guests said the kitchen was well stocked or had everything they needed for cooking, and one specifically mentioned great kitchen amenities and appliances. [",
+    "answer" : "Yes—multiple guests say the kitchen was well stocked or had everything they needed for cooking. A few also mention kitchen amenities and appliances positively, though one review mainly notes cleanliness issues elsewhere.",
     "claims" : [ {
-      "text" : "Guests said the kitchen was well stocked and had everything needed to cook for themselves.",
+      "text" : "Guests said the kitchen was well stocked and had what they needed to cook for themselves.",
       "citations" : [ {
         "reviewId" : "1463136984638516038",
         "date" : [ 2025, 7, 11 ],
@@ -222,23 +219,30 @@
         "snippet" : "[HOST] was quick to respond to questions and very personable. We had plenty of space in the home and yard. The home was well stocked and there is a chalkboard with great suggestions for food and activities. [HOST] was a good host."
       } ]
     }, {
-      "text" : "One review specifically described great kitchen amenities and appliances.",
+      "text" : "One guest described the kitchen as having all kinds of appliances and extra cooking-related items like seasonings and coffee.",
+      "citations" : [ {
+        "reviewId" : "1540779413791975397",
+        "date" : [ 2025, 10, 26 ],
+        "snippet" : "The house is a small bungalow with three BR's, kitchen, living room, laundry, and two bathrooms. The kitchen has all kinds of appliances, and there were seasonings and coffee left for us. Plenty of towels were available and extra linens, hair dryer, shampoo and conditioner. We…"
+      } ]
+    }, {
+      "text" : "Another guest called the kitchen amenities great and said the home was otherwise well stocked.",
       "citations" : [ {
         "reviewId" : "1622708510618023227",
         "date" : [ 2026, 2, 16 ],
         "snippet" : "This was our first time staying and we would come back. Very comfortable, great kitchen amenities, comfy beds, great hot water pressure (this matters!), and a fenced back yard for our dog. The back porch & seating area was great for morning coffee. The immediate neighborhood was…"
       }, {
-        "reviewId" : "1540779413791975397",
-        "date" : [ 2025, 10, 26 ],
-        "snippet" : "The house is a small bungalow with three BR's, kitchen, living room, laundry, and two bathrooms. The kitchen has all kinds of appliances, and there were seasonings and coffee left for us. Plenty of towels were available and extra linens, hair dryer, shampoo and conditioner. We…"
+        "reviewId" : "1692890085798190755",
+        "date" : [ 2026, 5, 24 ],
+        "snippet" : "[HOST] was friendly and communicative and was there upon arrival even though it was self check in.\nWasn’t as clean as general expectations. Used bars of soap in the shower. Coffee stains on the table. Half eaten leftovers in the fridge.\nThe house was otherwise comfortable and…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1711
+    "latencyMs" : 2618
   },
   "trace" : {
-    "bestDistance" : 0.6575536884461829,
+    "bestDistance" : 0.6575827348892265,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -259,9 +263,9 @@
     "listingId" : "17157429",
     "listingName" : "Explore AVL from this Stylish, Cozy Apartment",
     "question" : "Are the beds comfortable?",
-    "answer" : "Yes—multiple guests say the beds are comfortable, including the king bed, and several describe sleeping very well. A few specifically call the bed “really comfortable,” “comfortable,” or “heavenly.”",
+    "answer" : "Yes—multiple guests say the beds are comfortable, including the king bed specifically. No excerpt suggests otherwise.",
     "claims" : [ {
-      "text" : "Multiple guests describe the bed as comfortable, including the king bed.",
+      "text" : "Guests repeatedly describe the bed as comfortable, including the king bed.",
       "citations" : [ {
         "reviewId" : "1698674017685706034",
         "date" : [ 2026, 6, 1 ],
@@ -279,6 +283,10 @@
         "date" : [ 2026, 1, 5 ],
         "snippet" : "[HOST]’s place is just right for the two of us. I would just add, that you walk up some wooden stairs to a second floor, so if someone has a challenge with that, find another place. If not, it’s a wonderfully inviting space. Nice bedroom with a comfortable king size bed and lots…"
       }, {
+        "reviewId" : "1476936667509418607",
+        "date" : [ 2025, 7, 30 ],
+        "snippet" : "Oh my heavens! Usually when I head to western NC I stay in more rural areas, but wanted to stay in the Asheville area this time. [HOST] and [NAME]'s place did not disappoint! Everything was so beautifully decorated and comfortable. The grounds are amazing, the bed was heavenly…"
+      }, {
         "reviewId" : "1713161620028395901",
         "date" : [ 2026, 6, 21 ],
         "snippet" : "This was a wonderful place to stay during my 10 days of training at the Ayurvedic Institute. The location was perfect — I could easily walk to restaurants, downtown, yoga studios, grocery stores, and the Institute itself.\nThe space was spacious, comfortable, and thoughtfully…"
@@ -288,28 +296,20 @@
         "snippet" : "Charming, cozy, quiet, and exceptional location. Within walking distances to Whole Foods, Trader Joe’s, cafés, restaurants and YMCA. 15 minute walk to downtown. Easy check-in and check out. Timely and responsive communications from [HOST]. Bed was very comfortable and kitchen…"
       } ]
     }, {
-      "text" : "Several reviews say the bed was especially comfortable or excellent for rest.",
+      "text" : "One guest calls the bed 'heavenly,' and another says it 'truly made it feel like home.'",
       "citations" : [ {
-        "reviewId" : "1705969867143169932",
-        "date" : [ 2026, 6, 11 ],
-        "snippet" : "Beautiful, cozy 1 bedroom!\nClear communication and prompt responses with any questions.\nThe space is well appointed and I was able to catch up on much needed rest. From the king bed, to furniture, to linens - everything was comfortable and clean.\nThe kitchen has everything…"
-      }, {
-        "reviewId" : "1415383334068350917",
-        "date" : [ 2025, 5, 6 ],
-        "snippet" : "Jen and [NAME]'s place is spacious and clean\nIt has a beautiful garden and an outdoor sitting area with a table and two chairs and a water fountain. We loved to sit there listening to birds singing and water running.\nThe king bed is comfortable and we have everything we needed.…"
-      }, {
         "reviewId" : "1476936667509418607",
         "date" : [ 2025, 7, 30 ],
         "snippet" : "Oh my heavens! Usually when I head to western NC I stay in more rural areas, but wanted to stay in the Asheville area this time. [HOST] and [NAME]'s place did not disappoint! Everything was so beautifully decorated and comfortable. The grounds are amazing, the bed was heavenly…"
       }, {
-        "reviewId" : "1761632820908208702",
-        "date" : [ 2026, 8, 27 ],
-        "snippet" : "Charming, cozy, quiet, and exceptional location. Within walking distances to Whole Foods, Trader Joe’s, cafés, restaurants and YMCA. 15 minute walk to downtown. Easy check-in and check out. Timely and responsive communications from [HOST]. Bed was very comfortable and kitchen…"
+        "reviewId" : "1713161620028395901",
+        "date" : [ 2026, 6, 21 ],
+        "snippet" : "This was a wonderful place to stay during my 10 days of training at the Ayurvedic Institute. The location was perfect — I could easily walk to restaurants, downtown, yoga studios, grocery stores, and the Institute itself.\nThe space was spacious, comfortable, and thoughtfully…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1410
+    "latencyMs" : 1778
   },
   "trace" : {
     "bestDistance" : 0.5642905968941708,
@@ -333,9 +333,9 @@
     "listingId" : "17310280",
     "listingName" : "Tiny House - Giant Views",
     "question" : "Was check-in easy?",
-    "answer" : "Yes—guests repeatedly said check-in was easy and convenient. A few also mentioned smooth communication with the host.",
+    "answer" : "Yes—multiple guests said check-in was easy or easy and convenient. No excerpt suggests otherwise.",
     "claims" : [ {
-      "text" : "Guests described check-in as easy and convenient.",
+      "text" : "Guests described check-in as easy.",
       "citations" : [ {
         "reviewId" : "1459495779759411778",
         "date" : [ 2025, 7, 6 ],
@@ -350,31 +350,19 @@
         "snippet" : "This is a quaint ADU located very close to downtown. The location is peaceful with great Mountain views. The check in process was easy and convenient. Our host [NAME] was always responsive, accommodating, and proactive. The bedroom is located up some steep stairs but was not an…"
       } ]
     }, {
-      "text" : "Guests also said communication with the host was good or responsive, which supported an easy arrival.",
+      "text" : "One review called the check-in process easy and convenient.",
       "citations" : [ {
-        "reviewId" : "1459495779759411778",
-        "date" : [ 2025, 7, 6 ],
-        "snippet" : "Great place to stay. Nice views, easy check in and host was very good communicating with us. A great experience overall."
-      }, {
-        "reviewId" : "1527704421073621976",
-        "date" : [ 2025, 10, 8 ],
-        "snippet" : "Great location, easy check in/communication, and beautiful view. Saw a bear within the first five minutes of arriving so that was exciting! Had a great experience!"
-      }, {
         "reviewId" : "1429837793051864292",
         "date" : [ 2025, 5, 26 ],
         "snippet" : "This is a quaint ADU located very close to downtown. The location is peaceful with great Mountain views. The check in process was easy and convenient. Our host [NAME] was always responsive, accommodating, and proactive. The bedroom is located up some steep stairs but was not an…"
-      }, {
-        "reviewId" : "1475458042203193525",
-        "date" : [ 2025, 7, 28 ],
-        "snippet" : "The place is exactly as described and magical…. Great location…easy drive to downtown. Quiet peaceful area…. Lots of nature around …. Had no issues with AC or hot water as a previous review mentioned.. I’m from Florida and like the AC…. The loft sleeping was no problem and had a…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1390
+    "latencyMs" : 1483
   },
   "trace" : {
-    "bestDistance" : 0.49120418596085835,
+    "bestDistance" : 0.4911657178284493,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -395,21 +383,13 @@
     "listingId" : "17649947",
     "listingName" : "Private Luxury Apartment-Asheville",
     "question" : "How close is it to downtown?",
-    "answer" : "Guests consistently say it is very close to downtown, typically around a 5–10 minute drive or about 10 minutes away. One review says it is a quick car trip to downtown Asheville, and another says it is about 20 minutes from the airport rather than downtown.",
+    "answer" : "Guests consistently say it is very close to downtown, usually about a 5–10 minute or under-10-minute drive. One review says about 10 minutes, while another says about 20 minutes from the airport, not downtown.",
     "claims" : [ {
-      "text" : "Guests say it is very close to downtown, often about 5–10 minutes away.",
+      "text" : "It is described as very close to downtown, with several guests saying about 5–10 minutes or less than 10 minutes by car.",
       "citations" : [ {
         "reviewId" : "928309381744337705",
         "date" : [ 2023, 7, 4 ],
         "snippet" : "Very quiet and private. Close to West Asheville and about ten minutes to downtown."
-      }, {
-        "reviewId" : "1165288168836484461",
-        "date" : [ 2024, 5, 26 ],
-        "snippet" : "Quiet and clean. Close to West Asheville and Downtown. Relatively close, about 20 minutes, from the airport. Read host’s recommendations, they were really helpful!"
-      }, {
-        "reviewId" : "913757213046529015",
-        "date" : [ 2023, 6, 14 ],
-        "snippet" : "A great stay at a private location. Close by to Downtown Asheville by a quick car trip"
       }, {
         "reviewId" : "1000079238424743882",
         "date" : [ 2023, 10, 11 ],
@@ -420,14 +400,14 @@
         "snippet" : "This place was perfect for me— super close to the training venue. Close to downtown also— less than 10 minute drive.\nSeemed as though everything was well thought out & suited to the guest:\nVery private entrance & parking\nThe space was well decorated,\nVery comfy bed,\nWell situated…"
       } ]
     }, {
-      "text" : "One guest described it as a quick car trip to downtown Asheville.",
+      "text" : "One guest said it was close to downtown by a quick car trip.",
       "citations" : [ {
         "reviewId" : "913757213046529015",
         "date" : [ 2023, 6, 14 ],
         "snippet" : "A great stay at a private location. Close by to Downtown Asheville by a quick car trip"
       } ]
     }, {
-      "text" : "One review says it is not in the middle of downtown but very close to it.",
+      "text" : "Another guest said it was close to downtown and convenient, though not in the middle of downtown.",
       "citations" : [ {
         "reviewId" : "1044271505382852021",
         "date" : [ 2023, 12, 11 ],
@@ -436,10 +416,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1631
+    "latencyMs" : 2144
   },
   "trace" : {
-    "bestDistance" : 0.5610645160399625,
+    "bestDistance" : 0.5610016632546049,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -460,9 +440,9 @@
     "listingId" : "2411109",
     "listingName" : "Victorian Cottage Downtown - \"Blue Room\"",
     "question" : "Is the place clean?",
-    "answer" : "Yes, guests repeatedly describe the place as clean.",
+    "answer" : "Yes — multiple guests describe the place or room as clean.",
     "claims" : [ {
-      "text" : "Multiple guests explicitly say the room/place was clean.",
+      "text" : "Guests said the place was clean.",
       "citations" : [ {
         "reviewId" : "1738428162363728664",
         "date" : [ 2026, 7, 26 ],
@@ -481,7 +461,7 @@
         "snippet" : "[HOST]’s place was so nice and fitting in this beautiful historic neighborhood. Comfy, clean and so close (yet far enough away) to downtown. Loved the porch for morning coffee. Make sure to take a relaxing morning stroll through the neighborhood. (Look for the goats on the roof).…"
       } ]
     }, {
-      "text" : "One guest also says the bathroom was clean.",
+      "text" : "One review also said the bathroom was clean.",
       "citations" : [ {
         "reviewId" : "1711791084985193857",
         "date" : [ 2026, 6, 19 ],
@@ -490,7 +470,7 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1196
+    "latencyMs" : 1944
   },
   "trace" : {
     "bestDistance" : 0.5091371338455473,
@@ -514,9 +494,9 @@
     "listingId" : "16003488",
     "listingName" : "Roomy downtown condo w king bed and view!!!",
     "question" : "How responsive is the host?",
-    "answer" : "Guests consistently describe the host as responsive, helpful, and easy to reach, though one review says responses were on the slower side.",
+    "answer" : "Guests consistently describe the host as responsive, helpful, and friendly, though one review says responses were on the slower side.",
     "claims" : [ {
-      "text" : "Multiple guests say the host was responsive.",
+      "text" : "Multiple guests call the host responsive.",
       "citations" : [ {
         "reviewId" : "1755117610424450418",
         "date" : [ 2026, 8, 18 ],
@@ -529,6 +509,10 @@
         "reviewId" : "1616150818070125449",
         "date" : [ 2026, 2, 7 ],
         "snippet" : "Great location, responsive host\nExactly the place you’d want if wanting to explore Asheville for a weekend"
+      }, {
+        "reviewId" : "1690691506279442855",
+        "date" : [ 2026, 5, 21 ],
+        "snippet" : "He is very respectful and responsive and eagar to help out or fix any issues."
       }, {
         "reviewId" : "1650912936401817292",
         "date" : [ 2026, 3, 27 ],
@@ -558,7 +542,7 @@
         "snippet" : "Great stay with easy access to all the great spots downtown. [HOST] was responsive, friendly and helpful with local recommendations. Highly recommend staying here!"
       } ]
     }, {
-      "text" : "One review notes the host’s responses were on the slower side.",
+      "text" : "One guest noted the host’s responses were on the slower side.",
       "citations" : [ {
         "reviewId" : "1745015974498535024",
         "date" : [ 2026, 8, 4 ],
@@ -567,10 +551,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1378
+    "latencyMs" : 1922
   },
   "trace" : {
-    "bestDistance" : 0.46604934911285,
+    "bestDistance" : 0.4660720651411947,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -591,27 +575,59 @@
     "listingId" : "24894370",
     "listingName" : "Laura's Landing",
     "question" : "Is it good for families with kids?",
-    "answer" : "The excerpts suggest it can work for families, but they don’t specifically describe kid-focused amenities or experiences. One guest stayed there for their adult child, and others mention it is a good fit for one or two people or a weekend getaway, which makes the family/kids question only partly answered.",
+    "answer" : "Yes, the reviews suggest it can work well for families, but the evidence is indirect. One reviewer stayed there for an adult child and was delighted, and others describe it as comfortable, private, and convenient for visiting Asheville.",
     "claims" : [ {
-      "text" : "One reviewer used the place for one of their adult children and said they would use it as their Asheville location for visitors, including family.",
+      "text" : "A reviewer used it for one of their adult children and said they were delighted with everything about the place.",
       "citations" : [ {
         "reviewId" : "1439254878882032567",
         "date" : [ 2025, 6, 8 ],
         "snippet" : "This was for one of my adult children. I was delighted with everything about the place, including the hosts, [HOST] and [NAME]. My son, who travels and uses airBNB's far more than I, and was the person staying here, was completely satisfied and happy with all aspects of the…"
       } ]
     }, {
-      "text" : "Another review says the room is perfect for one or two people.",
+      "text" : "Guests describe the stay as comfortable, private, and convenient for a relaxing Asheville visit.",
       "citations" : [ {
+        "reviewId" : "1458797933874779811",
+        "date" : [ 2025, 7, 5 ],
+        "snippet" : "A month ago we moved out of San [NAME]. If we’d have stayed with [HOST] & [NAME] beforehand, we’d be living in Asheville now even though our children would miss us. The Chamber of Commerce needs to give these two some sort of hospitality award. The moment we pulled up, [HOST]…"
+      }, {
+        "reviewId" : "1677726838669223999",
+        "date" : [ 2026, 5, 3 ],
+        "snippet" : "[HOST] and [NAME] were fantastic hosts. Their place was exactly what we needed for a relaxing Asheville weekend getaway. Great location…easy walking distance to downtown, great food, and everything we wanted to do. Asheville itself was beautiful, and staying here made it even…"
+      }, {
         "reviewId" : "1692956461568874729",
         "date" : [ 2026, 5, 24 ],
         "snippet" : "We had an excellent stay! Very clean, ADORABLE, nice property perfect for one or 2 people. Convenient to downtown, it was the perfect spot for our long weekend of rafting, hiking, shopping, and eating great food. The owners are very kind and responsive. The room has absolutely…"
       } ]
     }, {
-      "text" : "Several reviews describe it as a weekend getaway spot, but none mention specific kid-friendly features.",
+      "text" : "The excerpts do not specifically mention children’s amenities or kid-focused features.",
       "citations" : [ {
+        "reviewId" : "1439254878882032567",
+        "date" : [ 2025, 6, 8 ],
+        "snippet" : "This was for one of my adult children. I was delighted with everything about the place, including the hosts, [HOST] and [NAME]. My son, who travels and uses airBNB's far more than I, and was the person staying here, was completely satisfied and happy with all aspects of the…"
+      }, {
+        "reviewId" : "1458797933874779811",
+        "date" : [ 2025, 7, 5 ],
+        "snippet" : "A month ago we moved out of San [NAME]. If we’d have stayed with [HOST] & [NAME] beforehand, we’d be living in Asheville now even though our children would miss us. The Chamber of Commerce needs to give these two some sort of hospitality award. The moment we pulled up, [HOST]…"
+      }, {
         "reviewId" : "1677726838669223999",
         "date" : [ 2026, 5, 3 ],
         "snippet" : "[HOST] and [NAME] were fantastic hosts. Their place was exactly what we needed for a relaxing Asheville weekend getaway. Great location…easy walking distance to downtown, great food, and everything we wanted to do. Asheville itself was beautiful, and staying here made it even…"
+      }, {
+        "reviewId" : "1200820678207723906",
+        "date" : [ 2024, 7, 14 ],
+        "snippet" : "Had a good stay! [HOST] was very nice, place was clean, and exactly as described. Felt right at home!"
+      }, {
+        "reviewId" : "1236305238714260516",
+        "date" : [ 2024, 9, 1 ],
+        "snippet" : "We loved our stay at [HOST]’s Landing! Location!Location! PERFECTION!\nFrom the communication that started months ago when we first booked to chatting the day after we left about another local(ish) thing to check out on our trip, [HOST] was amazing! If she gives you tips on…"
+      }, {
+        "reviewId" : "1692956461568874729",
+        "date" : [ 2026, 5, 24 ],
+        "snippet" : "We had an excellent stay! Very clean, ADORABLE, nice property perfect for one or 2 people. Convenient to downtown, it was the perfect spot for our long weekend of rafting, hiking, shopping, and eating great food. The owners are very kind and responsive. The room has absolutely…"
+      }, {
+        "reviewId" : "1430503784087562510",
+        "date" : [ 2025, 5, 27 ],
+        "snippet" : "I love the area. So much to do and great weather. [HOST] is the best. Invited us to a cookout and gave us a tour on Asheville. Always checking up on us. We definitely be coming back here."
       }, {
         "reviewId" : "1535692731761474322",
         "date" : [ 2025, 10, 19 ],
@@ -620,10 +636,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1856
+    "latencyMs" : 2175
   },
   "trace" : {
-    "bestDistance" : 0.6021492680411479,
+    "bestDistance" : 0.6021822040627216,
     "ftsHits" : 5,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -644,9 +660,9 @@
     "listingId" : "20241154",
     "listingName" : "The Charming Chalet with Gorgeous Mountain Views",
     "question" : "Are there good views?",
-    "answer" : "Yes — guests consistently describe the views as beautiful, breathtaking, stunning, or gorgeous. A few also mention mountain or hill views specifically.",
+    "answer" : "Yes—guests consistently describe the views as beautiful, stunning, breath taking, and gorgeous. Several reviews specifically mention mountain or hill views and recommend the place for that reason.",
     "claims" : [ {
-      "text" : "Guests consistently praise the views as beautiful, breathtaking, stunning, or gorgeous.",
+      "text" : "Guests consistently describe the views as beautiful, stunning, breathtaking, and gorgeous.",
       "citations" : [ {
         "reviewId" : "1498672707113880055",
         "date" : [ 2025, 8, 29 ],
@@ -664,10 +680,6 @@
         "date" : [ 2026, 5, 29 ],
         "snippet" : "Absolutely beautiful home with very tasteful decorations. The Mountain View off the back porch is breathtaking. 10/10! Highly recommend"
       }, {
-        "reviewId" : "1516105597500840039",
-        "date" : [ 2025, 9, 22 ],
-        "snippet" : "One of the most chill peaceful spots you can find around Asheville. Super close to the village and Downtown Asheville. Beautiful Views"
-      }, {
         "reviewId" : "1747280762779514945",
         "date" : [ 2026, 8, 7 ],
         "snippet" : "Great place with gorgeous views, just as advertised in the pictures. Perfect for families and well set up, especially for young kids!"
@@ -675,10 +687,6 @@
         "reviewId" : "1543601670116328620",
         "date" : [ 2025, 10, 30 ],
         "snippet" : "This is a spectacular place to stay. The view is stunning. It's private without being isolated. It's easy to get to lots of places from the secluded retreat. It is cozy and comfortable, sofa and beds were great. The layout is very good for relaxing and visiting. The kitchen is…"
-      }, {
-        "reviewId" : "1650120595423553315",
-        "date" : [ 2026, 3, 26 ],
-        "snippet" : "Beautiful house at the top of the hill. Great views of the hills, sunrise, secluded, but close to most of the places. Recommend 4-wheel drive.\nHighly recommend the place."
       } ]
     }, {
       "text" : "Several reviews specifically mention mountain or hill views.",
@@ -698,10 +706,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1372
+    "latencyMs" : 1798
   },
   "trace" : {
-    "bestDistance" : 0.5285885989995853,
+    "bestDistance" : 0.5285465399283351,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -722,9 +730,9 @@
     "listingId" : "38849359",
     "listingName" : "Asheville Urban Oasis at Emma",
     "question" : "Is it a good place to bring a dog?",
-    "answer" : "Yes—reviewers consistently say it’s excellent for dogs, with a large or fenced backyard and a dog-friendly setup. A few also specifically mention their dogs loved it or that it was great for dog owners.",
+    "answer" : "Yes—guests consistently say it’s very good for dogs, with a large or fenced backyard and plenty of space to run. Several reviews specifically call it a great place for dog owners and mention dogs loved it.",
     "claims" : [ {
-      "text" : "Reviewers consistently describe it as great for dogs.",
+      "text" : "Guests consistently describe it as great for dogs and dog owners.",
       "citations" : [ {
         "reviewId" : "1545796422067712205",
         "date" : [ 2025, 11, 2 ],
@@ -737,10 +745,6 @@
         "reviewId" : "1461692014174460857",
         "date" : [ 2025, 7, 9 ],
         "snippet" : "Great place. Yard perfect for dogs. We loved the hot tub. We couldn’t walk anywhere directly from the place but we were 10-15 minutes from all of Asheville and close to the NC arboretum and the Biltmore. The driveway fit our two cars well and the kitchen was fully functional.…"
-      }, {
-        "reviewId" : "1550853956465899705",
-        "date" : [ 2025, 11, 9 ],
-        "snippet" : "the place was exactly as described. perfect location, close to downtown but not too close. our little dog loved the fenced back yard. we had a great time and would stay there again."
       }, {
         "reviewId" : "1480554269468471764",
         "date" : [ 2025, 8, 4 ],
@@ -759,7 +763,7 @@
         "snippet" : "If you are traveling with dogs, there’s no better set up! If you’re not, this is still an excellent property. It was clean, tastefully appointed, and an incredibly convenient. Close to downtown, River Arts and Biltmore, but still felt private and secluded. Huge, fenced in back…"
       } ]
     }, {
-      "text" : "Several mention a large or fenced backyard that dogs can use.",
+      "text" : "Multiple reviews mention a large or fenced backyard with space for dogs to run.",
       "citations" : [ {
         "reviewId" : "1545796422067712205",
         "date" : [ 2025, 11, 2 ],
@@ -781,17 +785,10 @@
         "date" : [ 2026, 6, 26 ],
         "snippet" : "If you are traveling with dogs, there’s no better set up! If you’re not, this is still an excellent property. It was clean, tastefully appointed, and an incredibly convenient. Close to downtown, River Arts and Biltmore, but still felt private and secluded. Huge, fenced in back…"
       } ]
-    }, {
-      "text" : "One reviewer says their little dog loved the fenced back yard.",
-      "citations" : [ {
-        "reviewId" : "1550853956465899705",
-        "date" : [ 2025, 11, 9 ],
-        "snippet" : "the place was exactly as described. perfect location, close to downtown but not too close. our little dog loved the fenced back yard. we had a great time and would stay there again."
-      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1571
+    "latencyMs" : 1742
   },
   "trace" : {
     "bestDistance" : 0.4719758033451579,
@@ -815,9 +812,9 @@
     "listingId" : "22517744",
     "listingName" : "Serenity Cottage w/HOT TUB & Courtyard",
     "question" : "How is the hot tub?",
-    "answer" : "Guests consistently say the hot tub is a standout feature and describe it as amazing, loved, or a bonus. Several mention enjoying it to relax after outings or at the end of the day, and no excerpt gives a negative take on it.",
+    "answer" : "Guests consistently say the hot tub is a highlight and describe it very positively. Several call it amazing or a favorite, and many mention enjoying it after outings or at the end of the day.",
     "claims" : [ {
-      "text" : "Guests consistently describe the hot tub as a highlight and say they loved it.",
+      "text" : "Guests consistently praise the hot tub as a standout feature.",
       "citations" : [ {
         "reviewId" : "1323263818671348522",
         "date" : [ 2024, 12, 30 ],
@@ -831,13 +828,48 @@
         "date" : [ 2025, 3, 23 ],
         "snippet" : "Just what my husband and I needed. Far enough from town so it was peaceful but still close enough to be able to do stuff. The hot tub was probably my husband’s and I favorite thing lol"
       }, {
+        "reviewId" : "1606723140989061959",
+        "date" : [ 2026, 1, 25 ],
+        "snippet" : "Came to see the trolls and explore Asheville a little and this was perfect! We loved a quick dip in the hot tub before cozying up inside after a cold day."
+      }, {
+        "reviewId" : "1378329739583463561",
+        "date" : [ 2025, 3, 16 ],
+        "snippet" : "[HOST] & [NAME]’s cottage was the perfect weekend getaway! The space was cute, peaceful, and clean. The hot tub was AMAZING!"
+      }, {
+        "reviewId" : "1746444240275528033",
+        "date" : [ 2026, 8, 6 ],
+        "snippet" : "The cottage was beautiful and had so many things to do around us. It was so quiet there, and the hot tub was an added bonus! Definitely recommended!"
+      }, {
+        "reviewId" : "1556015374346523781",
+        "date" : [ 2025, 11, 16 ],
+        "snippet" : "We enjoyed the quietness and the hot tub at this place. It's in close proximity to other homes, but it's blocked off by plenty of fencing and shrubs that it feels very private. We had several places to visit in the area, so we didn't spend a lot of time here during the day, but…"
+      }, {
+        "reviewId" : "1520438451543925188",
+        "date" : [ 2025, 9, 28 ],
+        "snippet" : "Great little cottage in a great location- especially for easy access to Bent Creek Forest. Loved the hot tub after a day on the trails!"
+      } ]
+    }, {
+      "text" : "Several reviews describe the hot tub as amazing or a favorite part of the stay.",
+      "citations" : [ {
+        "reviewId" : "1649437945017104496",
+        "date" : [ 2026, 3, 25 ],
+        "snippet" : "Had an amazing time! kids loved the games and wife and I loved the hot tub when the littles fell asleep"
+      }, {
+        "reviewId" : "1383457833681412781",
+        "date" : [ 2025, 3, 23 ],
+        "snippet" : "Just what my husband and I needed. Far enough from town so it was peaceful but still close enough to be able to do stuff. The hot tub was probably my husband’s and I favorite thing lol"
+      }, {
         "reviewId" : "1378329739583463561",
         "date" : [ 2025, 3, 16 ],
         "snippet" : "[HOST] & [NAME]’s cottage was the perfect weekend getaway! The space was cute, peaceful, and clean. The hot tub was AMAZING!"
       } ]
     }, {
-      "text" : "Several guests say it was especially nice for relaxing after activities or at night.",
+      "text" : "Guests often enjoyed the hot tub after activities or in the evening to unwind.",
       "citations" : [ {
+        "reviewId" : "1649437945017104496",
+        "date" : [ 2026, 3, 25 ],
+        "snippet" : "Had an amazing time! kids loved the games and wife and I loved the hot tub when the littles fell asleep"
+      }, {
         "reviewId" : "1606723140989061959",
         "date" : [ 2026, 1, 25 ],
         "snippet" : "Came to see the trolls and explore Asheville a little and this was perfect! We loved a quick dip in the hot tub before cozying up inside after a cold day."
@@ -850,24 +882,13 @@
         "date" : [ 2025, 9, 28 ],
         "snippet" : "Great little cottage in a great location- especially for easy access to Bent Creek Forest. Loved the hot tub after a day on the trails!"
       } ]
-    }, {
-      "text" : "One review calls the hot tub an added bonus and another says it was amazing.",
-      "citations" : [ {
-        "reviewId" : "1378329739583463561",
-        "date" : [ 2025, 3, 16 ],
-        "snippet" : "[HOST] & [NAME]’s cottage was the perfect weekend getaway! The space was cute, peaceful, and clean. The hot tub was AMAZING!"
-      }, {
-        "reviewId" : "1746444240275528033",
-        "date" : [ 2026, 8, 6 ],
-        "snippet" : "The cottage was beautiful and had so many things to do around us. It was so quiet there, and the hot tub was an added bonus! Definitely recommended!"
-      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1584
+    "latencyMs" : 2085
   },
   "trace" : {
-    "bestDistance" : 0.502386030259492,
+    "bestDistance" : 0.5023368349636153,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -888,16 +909,16 @@
     "listingId" : "50156368",
     "listingName" : "Stunning Gem in the Heart of Asheville",
     "question" : "Is coffee provided?",
-    "answer" : "Yes, guests mention coffee was available and worked great. Several reviews also mention drinking coffee there in the morning.",
+    "answer" : "Yes, guests mention coffee being available and used during their stays.",
     "claims" : [ {
-      "text" : "Guests mention coffee was available and worked great.",
+      "text" : "Guests mention coffee worked great at the property.",
       "citations" : [ {
         "reviewId" : "1716126087783869048",
         "date" : [ 2026, 6, 25 ],
         "snippet" : "This property was in a nice location and essentially as advertised. Not having a kitchen sink was a disadvantage. Don't plan on eating here. Coffee worked great, but there is no table to eat at and not a good setup to wash the few dishes available. The historical neighborhood was…"
       } ]
     }, {
-      "text" : "Guests mention having coffee on the outdoor patio or back deck in the morning.",
+      "text" : "Multiple reviews describe drinking coffee there in the morning on the patio or deck.",
       "citations" : [ {
         "reviewId" : "1674842543140381035",
         "date" : [ 2026, 4, 29 ],
@@ -914,10 +935,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1940
+    "latencyMs" : 1600
   },
   "trace" : {
-    "bestDistance" : 0.6630599196480235,
+    "bestDistance" : 0.6630707034773045,
     "ftsHits" : 6,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -938,7 +959,7 @@
     "listingId" : "45784291",
     "listingName" : "Apartment with private deck in Downtown",
     "question" : "How is the parking?",
-    "answer" : "Parking is generally described as convenient and easy on site, but a few guests mention it can be tricky or messy at times. Overall, most reviews are positive, though one guest warned the parking situation can become a problem if the lot is full.",
+    "answer" : "Parking is generally described as convenient and easy on-site, with several guests saying it was a big plus. But one guest said the parking situation can be a mess and noted the access/parking area can be tricky.",
     "claims" : [ {
       "text" : "Several guests say parking on site was convenient or easy.",
       "citations" : [ {
@@ -959,26 +980,30 @@
         "snippet" : "very old building that comes with its own problems but the apartment itself was wonderful, safe area, everything we needed, comfy bed, beautiful patio, parking was so easy, walkable to everything, great for the price, we loved the AC unit, decor was cute and simple, [HOST] gave…"
       } ]
     }, {
-      "text" : "One review says the parking situation can be a mess and that a full lot can lead to problems.",
+      "text" : "One guest said the parking situation can be a mess, especially when the lot is full.",
       "citations" : [ {
         "reviewId" : "1656708715932589189",
         "date" : [ 2026, 4, 4 ],
         "snippet" : "It’s a decent spot to shower and sleep if you’re going to be out all day exploring Asheville, hiking, etc. Few things to keep in mind:\n- Internet is bad. Multiple networks are available sporadically. None of them reliable or stable. Do not book here if you plan to work…"
       } ]
     }, {
-      "text" : "Another review says access from the parking is slick and dangerous.",
+      "text" : "One guest described the access from parking as slick and dangerous, and another said parking required carrying belongings up stairs.",
       "citations" : [ {
         "reviewId" : "1520415598129214360",
         "date" : [ 2025, 9, 28 ],
         "snippet" : "The location was a quick walk to downtown Asheville. The accommodation had 2 large rooms.\nThe access from the parking is slick and dangerous. The three sets of stairs leading up to the second floor were unexpected and difficult to manage with luggage.\nThe electrical outlet…"
+      }, {
+        "reviewId" : "1568352209418482428",
+        "date" : [ 2025, 12, 3 ],
+        "snippet" : "Great location, walkable to everything in downtown Asheville, even in the cold, freezing weather. Because of the weather/time of year, we unfortunately weren't able to enjoy the nice balcony just outside the bedroom. (We were in Asheville to see a show). We didn't hear back from…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1570
+    "latencyMs" : 1689
   },
   "trace" : {
-    "bestDistance" : 0.5297228527312754,
+    "bestDistance" : 0.5297221669779058,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -999,23 +1024,23 @@
     "listingId" : "33217597",
     "listingName" : "New Belgium Lower Level Duplex, Heart of the RAD",
     "question" : "Is it quiet at night, or is there noise?",
-    "answer" : "Most guests describe it as quiet at night, with little or no outside noise; one guest did hear footsteps from upstairs, but said it was not a problem. One review also notes the place is set back and chill near the brewery.",
+    "answer" : "Most guests describe it as quiet at night, with no outside noise or a quiet upstairs unit; one guest did hear footsteps from upstairs, but said it was nothing major. Another review mentions the place is set back and chill, which also suggests low noise.",
     "claims" : [ {
-      "text" : "One guest reported no outside noise at night and said footsteps from upstairs were not an issue.",
+      "text" : "One guest reported no outside noise at night and said footsteps from upstairs were not a problem.",
       "citations" : [ {
         "reviewId" : "1716871197202089917",
         "date" : [ 2026, 6, 26 ],
         "snippet" : "Downstairs unit: I had a very comfortable two-week stay and recommend this rental unit. I did hear footsteps from upstairs, but nothing crazy or unexpected, and most people sleep at night, so no issues at all. No outside noise at night either. Room-darkening shades were great.…"
       } ]
     }, {
-      "text" : "Another guest described the upstairs unit as quiet.",
+      "text" : "Another guest said the upstairs unit was quiet.",
       "citations" : [ {
         "reviewId" : "1621879647639348096",
         "date" : [ 2026, 2, 15 ],
         "snippet" : "Great place, comfy beds, lighting in living room is dim but didn’t matter to much good ambience and lots of sunlight during day. [HOST] responded quickly. Upstairs unit quiet. Good spot!"
       } ]
     }, {
-      "text" : "One review says the place is set back and chill despite being across from the brewery.",
+      "text" : "One guest described the place as set back and chill.",
       "citations" : [ {
         "reviewId" : "1485671557310310345",
         "date" : [ 2025, 8, 11 ],
@@ -1024,10 +1049,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1229
+    "latencyMs" : 1907
   },
   "trace" : {
-    "bestDistance" : 0.6365456293257142,
+    "bestDistance" : 0.6365526649722981,
     "ftsHits" : 5,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1048,52 +1073,32 @@
     "listingId" : "12144656",
     "listingName" : "Charming Cottage Near Downtown Ideal for Weddings",
     "question" : "Is the wifi reliable?",
-    "answer" : "Most guests describe the internet as working well, but one review says the wifi was iffy. Overall, it seems mostly reliable with at least one reported issue.",
+    "answer" : "Mostly yes, but one guest said the wifi was iffy. Other reviews say the internet works great or the place was fully functional.",
     "claims" : [ {
-      "text" : "One guest said the internet works great.",
-      "citations" : [ {
-        "reviewId" : "1055200237507806583",
-        "date" : [ 2023, 12, 26 ],
-        "snippet" : "[HOST]'s spot is great if you're looking for peace and quiet and yet is just a short drive to the best parts of Asheville. The house is larger than it looks I the photos. It sits in a large field, woods, and great access to any parks. You do need a car to reach it from town…"
-      } ]
-    }, {
-      "text" : "Another guest said the wifi was iffy.",
+      "text" : "One guest reported the wifi was iffy.",
       "citations" : [ {
         "reviewId" : "1637087303298596020",
         "date" : [ 2026, 3, 8 ],
         "snippet" : "Great spot that's tucked away but not far from downtown! Nice property and clean home. Clear instructions/info and easy for us to find. Wifi was iffy but that goes with the mountainous area. Great food all around!"
       } ]
     }, {
-      "text" : "The rest of the excerpts do not report wifi problems.",
+      "text" : "Another guest said the internet works great.",
+      "citations" : [ {
+        "reviewId" : "1055200237507806583",
+        "date" : [ 2023, 12, 26 ],
+        "snippet" : "[HOST]'s spot is great if you're looking for peace and quiet and yet is just a short drive to the best parts of Asheville. The house is larger than it looks I the photos. It sits in a large field, woods, and great access to any parks. You do need a car to reach it from town…"
+      } ]
+    }, {
+      "text" : "A separate review said everything was fully functional and in order.",
       "citations" : [ {
         "reviewId" : "1487850514275509923",
         "date" : [ 2025, 8, 14 ],
         "snippet" : "Host is an amazingly detail oriented and nice person. Highly recommend doing business with them. Location is nice and quiet, beautiful mountain scenery. Everything was fully functional and in order. No regrets staying here.."
-      }, {
-        "reviewId" : "1540710203542620192",
-        "date" : [ 2025, 10, 26 ],
-        "snippet" : "Fantastic stay and very proactive and responsive host."
-      }, {
-        "reviewId" : "1139864452115243692",
-        "date" : [ 2024, 4, 21 ],
-        "snippet" : "Quaint and extremely clean cabin outside Asheville. Comfortable beds and kind & responsive host."
-      }, {
-        "reviewId" : "1563212123158476307",
-        "date" : [ 2025, 11, 26 ],
-        "snippet" : "Our family looks to stay here each time we travel to Asheville. We love the location and the place is cozy. We've been staying for years and plan to continue this tradition. [HOST] is a great host!"
-      }, {
-        "reviewId" : "1655968775606402442",
-        "date" : [ 2026, 4, 3 ],
-        "snippet" : "[HOST]’s cottage is lovely, comfortable and spacious. This older home has been very nicely redone. Although it’s not in downtown Asheville, it’s a very easy and very short drive, as well as being private and quiet. Finally, it is excellent value for the price."
-      }, {
-        "reviewId" : "1575503993755285068",
-        "date" : [ 2025, 12, 13 ],
-        "snippet" : "My family and I had a wonderful stay at [HOST]’s cottage. It was very cozy and had a lot of character. The interior was warm and inviting (including a Christmas tree in the living room) and spacious enough for 3 of us. It was incredibly clean and well maintained. Communication…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1240
+    "latencyMs" : 1388
   },
   "trace" : {
     "bestDistance" : 0.6893252693274845,
@@ -1117,9 +1122,9 @@
     "listingId" : "12543684",
     "listingName" : "10 Minutes to Downtown & Biltmore, Next to Parkway",
     "question" : "Is the kitchen well equipped for cooking?",
-    "answer" : "Yes. Multiple guests say the kitchen was well stocked or had everything needed for cooking, though one guest noted people who plan to cook should bring their own staples.",
+    "answer" : "Yes. Multiple guests say the kitchen was well stocked or had everything needed for cooking, though one guest noted you would need to bring your own staples if planning to cook.",
     "claims" : [ {
-      "text" : "Guests repeatedly describe the kitchen as well stocked or well equipped for cooking.",
+      "text" : "Guests say the kitchen was well stocked and well equipped for cooking.",
       "citations" : [ {
         "reviewId" : "1231220975264805764",
         "date" : [ 2024, 8, 25 ],
@@ -1138,14 +1143,14 @@
         "snippet" : "The home was exactly how described, but honestly so much more. Little touches like plenty of coffee, cream, bed and bath linens. The kitchen has everything you would ever need. The location was great, close to town. Our trip had to be re-scheduled due to the hurricane, and they…"
       } ]
     }, {
-      "text" : "One guest said the kitchen has everything you would ever need.",
+      "text" : "One guest said the kitchen had everything you would ever need.",
       "citations" : [ {
         "reviewId" : "1401530944980095983",
         "date" : [ 2025, 4, 17 ],
         "snippet" : "The home was exactly how described, but honestly so much more. Little touches like plenty of coffee, cream, bed and bath linens. The kitchen has everything you would ever need. The location was great, close to town. Our trip had to be re-scheduled due to the hurricane, and they…"
       } ]
     }, {
-      "text" : "One guest added that if you plan to cook, you should bring your own staples.",
+      "text" : "One guest noted that if you plan to cook, you would need to bring your own staples.",
       "citations" : [ {
         "reviewId" : "1651568774907834414",
         "date" : [ 2026, 3, 28 ],
@@ -1154,10 +1159,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1217
+    "latencyMs" : 1787
   },
   "trace" : {
-    "bestDistance" : 0.6443737206600134,
+    "bestDistance" : 0.6443979849322092,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1178,9 +1183,9 @@
     "listingId" : "19101996",
     "listingName" : "The In-Between:Private small house between N&W Avl",
     "question" : "Are the beds comfortable?",
-    "answer" : "Yes—multiple guests say the bed(s) were comfortable or very comfortable. A few also describe the place as clean, comfy, and comfortable overall.",
+    "answer" : "Yes—multiple guests described the bed or beds as very comfortable/comfy. One review said the bed was “genuinely way more comfortable than it looks,” and others called it “very comfortable” or “comfy.”",
     "claims" : [ {
-      "text" : "Guests repeatedly say the bed was comfortable or very comfortable.",
+      "text" : "Multiple guests said the bed(s) were very comfortable or comfy.",
       "citations" : [ {
         "reviewId" : "1357325224054264577",
         "date" : [ 2025, 2, 15 ],
@@ -1199,28 +1204,16 @@
         "snippet" : "Perfect place for us to stop for the night. Easy 10 min drive to everywhere we wanted to visit. The place was clean and the bed was comfy."
       } ]
     }, {
-      "text" : "Several reviews describe the place as comfortable overall.",
+      "text" : "One guest specifically said the bed was “genuinely way more comfortable than it looks.”",
       "citations" : [ {
         "reviewId" : "1357325224054264577",
         "date" : [ 2025, 2, 15 ],
         "snippet" : "Excellent stay!\nExtremely adorable and comfortable place, back porch and great views!\nThe bed is genuinely way more comfortable than it looks, and the bathroom is gorgeous and roomy! Uber didn’t have too much of a problem getting to us, just couldn’t pull into the…"
-      }, {
-        "reviewId" : "1208813465759281635",
-        "date" : [ 2024, 7, 25 ],
-        "snippet" : "Simple and comfortable place to stay in a good location"
-      }, {
-        "reviewId" : "1118927749920332662",
-        "date" : [ 2024, 3, 23 ],
-        "snippet" : "[HOST] was wonderfully accommodating. the place was homey and comfortable. All around, great stay!"
-      }, {
-        "reviewId" : "1310302859491780174",
-        "date" : [ 2024, 12, 12 ],
-        "snippet" : "This is a great spot. Very cute and charming. [HOST] was very communicative and always responded quickly. Nice and private. Very clean and comfortable."
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1173
+    "latencyMs" : 1357
   },
   "trace" : {
     "bestDistance" : 0.5472227941203656,
@@ -1244,31 +1237,20 @@
     "listingId" : "31087353",
     "listingName" : "Bright Downtown Asheville Loft | Walkable, Balcony",
     "question" : "Was check-in easy?",
-    "answer" : "Yes—multiple guests said check-in was easy or seamless, and one said it could not have been easier. [",
+    "answer" : "Yes—guests consistently describe check-in as easy or seamless. One review also says they appreciated early check-in.",
     "claims" : [ {
-      "text" : "Guests described check-in as easy, seamless, or easier than expected.",
+      "text" : "Guests said check-in was easy, with one calling check-in and check-out seamless and another saying it could not have been easier.",
       "citations" : [ {
         "reviewId" : "1758744996381260817",
         "date" : [ 2026, 8, 23 ],
         "snippet" : "Location was perfect, walking distance to literally anything you’d want in Asheville. Parking was very easy literally across the street from the entrance in the public lot. Check in and check out could not have been easier. I especially appreciated how comfortable the bed was,…"
-      }, {
-        "reviewId" : "1251502440716191707",
-        "date" : [ 2024, 9, 22 ],
-        "snippet" : "The perfect stay, so easy & accessible.. Great communication from [HOST]."
       }, {
         "reviewId" : "1470433706150641585",
         "date" : [ 2025, 7, 21 ],
         "snippet" : "We had a fantastic stay at [HOST]’s loft in downtown Asheville. The location couldn’t have been better, right in the heart of everything, with great restaurants, galleries, and shopping just steps away. Parking was conveniently located right across the street, and check-in and…"
       } ]
     }, {
-      "text" : "One guest specifically said check-in could not have been easier.",
-      "citations" : [ {
-        "reviewId" : "1758744996381260817",
-        "date" : [ 2026, 8, 23 ],
-        "snippet" : "Location was perfect, walking distance to literally anything you’d want in Asheville. Parking was very easy literally across the street from the entrance in the public lot. Check in and check out could not have been easier. I especially appreciated how comfortable the bed was,…"
-      } ]
-    }, {
-      "text" : "Another guest appreciated the opportunity for early check-in.",
+      "text" : "One guest specifically appreciated the opportunity for early check-in.",
       "citations" : [ {
         "reviewId" : "1582065029335289429",
         "date" : [ 2025, 12, 22 ],
@@ -1277,10 +1259,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1313
+    "latencyMs" : 1310
   },
   "trace" : {
-    "bestDistance" : 0.4937723898552938,
+    "bestDistance" : 0.4937278307146177,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1301,7 +1283,7 @@
     "listingId" : "29098489",
     "listingName" : "Blue Ridge Parkway Treehouse",
     "question" : "How close is it to downtown?",
-    "answer" : "Reviewers say it’s about 15–20 minutes from downtown Asheville, with several calling it a quick 15 minutes and one saying 20 minutes. [",
+    "answer" : "Guests consistently say it’s about 15–20 minutes from downtown Asheville. Some describe it as quick 15 minutes, while others say 20 minutes or 15–20 minutes.",
     "claims" : [ {
       "text" : "Several guests say it is about 15 minutes from downtown Asheville.",
       "citations" : [ {
@@ -1312,20 +1294,20 @@
         "reviewId" : "1252262413837951139",
         "date" : [ 2024, 9, 23 ],
         "snippet" : "Came up for a quick weekend trip and had a nice stay here. Location is good, about 15 minutes from downtown & main attractions in Asheville. Place is clean, host is friendly, & overall a nice experience. Would stay here again."
-      }, {
+      } ]
+    }, {
+      "text" : "Other guests say it is about 15–20 minutes or 20 minutes from downtown Asheville.",
+      "citations" : [ {
         "reviewId" : "1215974240018417592",
         "date" : [ 2024, 8, 4 ],
         "snippet" : "We loved this location. It was so quiet and relaxing. The home was so comfortable and very welcoming. We brought our dog with us and she loved to walk around outside and explore. We were only about 15-20 mins from downtown Asheville and there was tons to do in the local area. We…"
-      } ]
-    }, {
-      "text" : "One guest says it is 20 minutes from downtown Asheville.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1590817036341895221",
         "date" : [ 2026, 1, 3 ],
         "snippet" : "One of our favorite Airbnb stays! location is incredible only 20 min from downtown Asheville, but still feels like a private stay in the woods. The space itself was spacious, clean and exactly as described in the listing. Kitchen fully stocked, comfy bed, everything you could…"
       } ]
     }, {
-      "text" : "Another review describes it as close to downtown Asheville.",
+      "text" : "One guest also describes it as close to downtown Asheville without giving a specific time.",
       "citations" : [ {
         "reviewId" : "1546542244633829130",
         "date" : [ 2025, 11, 3 ],
@@ -1342,10 +1324,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1393
+    "latencyMs" : 1648
   },
   "trace" : {
-    "bestDistance" : 0.6293200500175836,
+    "bestDistance" : 0.6292912811377052,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1366,17 +1348,29 @@
     "listingId" : "18521819",
     "listingName" : "Convenient + modern spot: central North Asheville",
     "question" : "Is the place clean?",
-    "answer" : "Yes—multiple guests describe the place as clean, and several also say it was very clean, spotless, or meticulously clean.",
+    "answer" : "Yes—guests consistently describe the place as clean and well maintained.",
     "claims" : [ {
-      "text" : "Guests describe the place as clean.",
+      "text" : "Multiple guests say the place is clean or very clean.",
       "citations" : [ {
         "reviewId" : "1566822309979919283",
         "date" : [ 2025, 12, 1 ],
         "snippet" : "Would consider staying there again 100 percent. Location good and place was nicely decorated and clean and well maintained."
       }, {
+        "reviewId" : "1322625707442931109",
+        "date" : [ 2024, 12, 29 ],
+        "snippet" : "[HOST]'s place is excellent. It is private, cosy, and very clean. The kitchen was well stocked with coffee, sugar, half-and-half, and cups and glasses. The bed was comfortable. The heating was comfortable and uniform throughout the place. Fireplace is really wonderful. [HOST] is…"
+      }, {
         "reviewId" : "1150041300703841868",
         "date" : [ 2024, 5, 5 ],
         "snippet" : "Excellent place to stay. [HOST]’s place was very spacious and quiet! Very clean. I am definitely staying here again when I visit Asheville."
+      }, {
+        "reviewId" : "1733342232446499982",
+        "date" : [ 2026, 7, 19 ],
+        "snippet" : "[HOST]’s spot is perfectly tucked away, yet minutes from local coffee and anything else you need. The entire place is meticulously clean and perfectly serene."
+      }, {
+        "reviewId" : "1571146403005185535",
+        "date" : [ 2025, 12, 7 ],
+        "snippet" : "[HOST]'s place is beautiful, super clean, very comfortable and cozy, and in a really nice and quiet neighborhood. It is tucked away in mountains while being a quick short drive to the downtown. [HOST] is friendly and makes you feel at home. Great place to visit all that Asheville…"
       }, {
         "reviewId" : "1215301047334118824",
         "date" : [ 2024, 8, 3 ],
@@ -1387,24 +1381,16 @@
         "snippet" : "[HOST] was a great host - very responsive and provided everything we needed. The place itself was clean and comfortable and very relaxing. Great spot, peaceful, and just a short drive to downtown Asheville"
       } ]
     }, {
-      "text" : "Several reviews specifically call it very clean or meticulously clean.",
+      "text" : "One guest also says it was nicely decorated and well maintained.",
       "citations" : [ {
-        "reviewId" : "1322625707442931109",
-        "date" : [ 2024, 12, 29 ],
-        "snippet" : "[HOST]'s place is excellent. It is private, cosy, and very clean. The kitchen was well stocked with coffee, sugar, half-and-half, and cups and glasses. The bed was comfortable. The heating was comfortable and uniform throughout the place. Fireplace is really wonderful. [HOST] is…"
-      }, {
-        "reviewId" : "1733342232446499982",
-        "date" : [ 2026, 7, 19 ],
-        "snippet" : "[HOST]’s spot is perfectly tucked away, yet minutes from local coffee and anything else you need. The entire place is meticulously clean and perfectly serene."
-      }, {
-        "reviewId" : "1571146403005185535",
-        "date" : [ 2025, 12, 7 ],
-        "snippet" : "[HOST]'s place is beautiful, super clean, very comfortable and cozy, and in a really nice and quiet neighborhood. It is tucked away in mountains while being a quick short drive to the downtown. [HOST] is friendly and makes you feel at home. Great place to visit all that Asheville…"
+        "reviewId" : "1566822309979919283",
+        "date" : [ 2025, 12, 1 ],
+        "snippet" : "Would consider staying there again 100 percent. Location good and place was nicely decorated and clean and well maintained."
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1316
+    "latencyMs" : 1257
   },
   "trace" : {
     "bestDistance" : 0.5210874032267331,
@@ -1428,9 +1414,9 @@
     "listingId" : "26954553",
     "listingName" : "The Last Minute Cottage Getaway",
     "question" : "How responsive is the host?",
-    "answer" : "Guests consistently describe the host as very responsive and quick to answer questions, with clear communication and timely replies. One review also mentions quick and clear instructions and smooth check-in.",
+    "answer" : "The host is described as very responsive, with communication clear, timely, and quick to answer questions. Guests also mention quick and clear instructions and last-minute check-in help.",
     "claims" : [ {
-      "text" : "Guests describe the host as very responsive.",
+      "text" : "The host is very responsive.",
       "citations" : [ {
         "reviewId" : "1661091296701189486",
         "date" : [ 2026, 4, 10 ],
@@ -1441,26 +1427,30 @@
         "snippet" : "I loved [HOST]'s small cottage. I found everything we need in this cozy tiny house. [HOST]'s amazing and very responsive host. I'll definitely book again this nice nest."
       } ]
     }, {
-      "text" : "Reviews say communication was clear and timely, and questions were answered quickly.",
+      "text" : "Communication was clear and timely, and questions were answered quickly.",
       "citations" : [ {
         "reviewId" : "1618245543593514473",
         "date" : [ 2026, 2, 10 ],
         "snippet" : "[HOST] was a great host. Communication was clear and timely, and check-in was smooth. The place was exactly as described—clean, comfortable, and well maintained. Any questions we had were answered quickly, which made the stay easy and stress-free. Overall, a solid experience and…"
       } ]
     }, {
-      "text" : "One guest mentioned quick and clear instructions and smooth check-in.",
+      "text" : "Guests received quick and clear instructions, and one had a last-minute check-in approved.",
       "citations" : [ {
         "reviewId" : "1686343306367807103",
         "date" : [ 2026, 5, 15 ],
         "snippet" : "I stayed here for a concert and was wonderfully pleased with how clean and cozy this guest house was! It was very private, but made me feel a lot safer, knowing that there was a home in the same backyard! Quick and clear instructions and responsive host!! 100% will be staying…"
+      }, {
+        "reviewId" : "1629955341665922843",
+        "date" : [ 2026, 2, 26 ],
+        "snippet" : "I had been traveling for 15 hours and became very tired and couldn’t make it home. Thankfully, [HOST] gave me a last-minute check-in. His place was so comfortable and I slept so peacefully. I would definitely stay here again and would recommend this place to anyone visiting…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1257
+    "latencyMs" : 1426
   },
   "trace" : {
-    "bestDistance" : 0.5307728487817426,
+    "bestDistance" : 0.530772490990113,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1481,28 +1471,9 @@
     "listingId" : "36958278",
     "listingName" : "*Town Mtn*3 mi to Downtown AVL*King Bed*Hot Tub*",
     "question" : "Is it good for families with kids?",
-    "answer" : "Yes—multiple guests say it works very well for families with kids, with plenty of space and kid-friendly amenities. A few specifically mention kids enjoying the hot tub, pool table, arcade games, and being provided baby gear.",
+    "answer" : "Yes — multiple families with children said it was spacious, kid-friendly, and well equipped. Guests mentioned kids enjoying the hot tub, pool table, arcade games, movies, and that the host provided baby gear when needed.",
     "claims" : [ {
-      "text" : "Guests describe it as spacious and suitable for families, including groups with children.",
-      "citations" : [ {
-        "reviewId" : "1565388323436975926",
-        "date" : [ 2025, 11, 29 ],
-        "snippet" : "Perfect mountain getaway location. Cozy, clean, great host. Most well equipped AirBNB I have ever rented. Those little details matter when you rent a place for your family to spend a holiday like Thanksgiving. Plenty of room and plenty of pillows and towels for 4 adults and 4…"
-      }, {
-        "reviewId" : "1731295121783680472",
-        "date" : [ 2026, 7, 16 ],
-        "snippet" : "What a fantastic home in the mountains of Asheville! We had a great stay with our family of 6 plus grandparents. We really loved the pool table and arcade games for the kids. Plenty of space for everyone and the area was great for walking and a short drive to all the Asheville…"
-      }, {
-        "reviewId" : "1658879587053408025",
-        "date" : [ 2026, 4, 7 ],
-        "snippet" : "Amazing stay at [HOST]'s place. Our family of 5 including a toddler had tons of space to spread out. Beautiful home, amazing views and so quiet and peaceful. We loved the downstairs level to hang out and watch movies and play pool. [HOST] was extremely responsive, checking in to…"
-      }, {
-        "reviewId" : "1743478365138241907",
-        "date" : [ 2026, 8, 2 ],
-        "snippet" : "Our family had a great time in Asheville. Town Mountain Lodge was perfect and exceeded our expectations! There was a bad storm one evening and the power went out, but the generator kicked on and we were able to continue with our evening with no interruptions. [HOST] was an…"
-      } ]
-    }, {
-      "text" : "Several reviews mention kid-friendly features or entertainment like the hot tub, pool table, arcade games, and movies/pool downstairs.",
+      "text" : "Guests with children said the home had plenty of space for families.",
       "citations" : [ {
         "reviewId" : "1565388323436975926",
         "date" : [ 2025, 11, 29 ],
@@ -1517,7 +1488,22 @@
         "snippet" : "Amazing stay at [HOST]'s place. Our family of 5 including a toddler had tons of space to spread out. Beautiful home, amazing views and so quiet and peaceful. We loved the downstairs level to hang out and watch movies and play pool. [HOST] was extremely responsive, checking in to…"
       } ]
     }, {
-      "text" : "One guest says the host helped provide baby gear such as pack n plays and a baby gate.",
+      "text" : "Several reviews mention kid-friendly amenities like the hot tub, pool table, arcade games, and movie area.",
+      "citations" : [ {
+        "reviewId" : "1565388323436975926",
+        "date" : [ 2025, 11, 29 ],
+        "snippet" : "Perfect mountain getaway location. Cozy, clean, great host. Most well equipped AirBNB I have ever rented. Those little details matter when you rent a place for your family to spend a holiday like Thanksgiving. Plenty of room and plenty of pillows and towels for 4 adults and 4…"
+      }, {
+        "reviewId" : "1731295121783680472",
+        "date" : [ 2026, 7, 16 ],
+        "snippet" : "What a fantastic home in the mountains of Asheville! We had a great stay with our family of 6 plus grandparents. We really loved the pool table and arcade games for the kids. Plenty of space for everyone and the area was great for walking and a short drive to all the Asheville…"
+      }, {
+        "reviewId" : "1658879587053408025",
+        "date" : [ 2026, 4, 7 ],
+        "snippet" : "Amazing stay at [HOST]'s place. Our family of 5 including a toddler had tons of space to spread out. Beautiful home, amazing views and so quiet and peaceful. We loved the downstairs level to hang out and watch movies and play pool. [HOST] was extremely responsive, checking in to…"
+      } ]
+    }, {
+      "text" : "One host provided baby items such as pack n plays and a baby gate.",
       "citations" : [ {
         "reviewId" : "1757459026090385711",
         "date" : [ 2026, 8, 21 ],
@@ -1526,10 +1512,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1536
+    "latencyMs" : 3595
   },
   "trace" : {
-    "bestDistance" : 0.5907272329957649,
+    "bestDistance" : 0.5906893270325971,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1550,9 +1536,9 @@
     "listingId" : "29798879",
     "listingName" : "Asheville Getaway Beautiful Mountain/Valley View",
     "question" : "Are there good views?",
-    "answer" : "Yes — guests consistently describe the listing as having beautiful, nice, peaceful mountain views, often from the deck or patio. Several also mention the views made their stay especially enjoyable.",
+    "answer" : "Yes—multiple guests mention beautiful mountain or patio views and a peaceful view from the deck/patio. Several also specifically say the views were great or nice.",
     "claims" : [ {
-      "text" : "Guests repeatedly praise the view as beautiful, nice, or peaceful, especially mountain views.",
+      "text" : "Guests repeatedly describe the views as beautiful, including mountain and patio views.",
       "citations" : [ {
         "reviewId" : "1637142308990958201",
         "date" : [ 2026, 3, 8 ],
@@ -1570,36 +1556,20 @@
         "date" : [ 2026, 7, 26 ],
         "snippet" : "This is a gem of a place with a beautiful view (and horses next door!), and it was perfect for my weekend getaway. Downtown is an easy drive (as are several hiking options), but I appreciated being away from the hustle and bustle and having a peaceful space. [HOST] is a great…"
       }, {
-        "reviewId" : "1744279872528099666",
-        "date" : [ 2026, 8, 3 ],
-        "snippet" : "This has been the nicest stay we’ve had in a while! Super clean, bed was GREAT and the view was so peaceful. Located 10 minutes from everything. If we plan another trip to Asheville, I hope this place will be available!!"
-      }, {
         "reviewId" : "1537144436627370564",
         "date" : [ 2025, 10, 21 ],
         "snippet" : "[HOST]’s place was absolutely wonderful! Beautiful, new remodel! Immaculate. Well stocked kitchen. Very comfortable bed, quality linens. Loved the huge rain shower head. Best of all … the country/mountain views from the deck and morning sunrises! Stayed 2 nights, should have…"
-      }, {
-        "reviewId" : "1591476109424857755",
-        "date" : [ 2026, 1, 4 ],
-        "snippet" : "Loved this cozy place. It was so clean and pristine. With a nice view! Would recommend to anyone coming to Ashville and we definitely would stay again. Thanks [HOST] for being a wonderful hostess."
       }, {
         "reviewId" : "1661070880920776988",
         "date" : [ 2026, 4, 10 ],
         "snippet" : "[HOST]'s place was exceptional. It exceeded the expectations I had when booking. The back deck was perfect to hang out on with a beautiful view and comfortable chairs. The inside space was perfectly clean with a full kitchen, comfortable bed, and TV with Roku. The location was…"
       } ]
     }, {
-      "text" : "The deck or patio is specifically mentioned as a place to enjoy the view.",
+      "text" : "One guest said the view was peaceful, and another said the deck view was perfect for hanging out on.",
       "citations" : [ {
-        "reviewId" : "1637142308990958201",
-        "date" : [ 2026, 3, 8 ],
-        "snippet" : "we appreciated the well appointed place, nice deck, nice view of nearby mountains. we enjoyed a very nice stay"
-      }, {
-        "reviewId" : "1713270390425825168",
-        "date" : [ 2026, 6, 21 ],
-        "snippet" : "Second time staying here. Beautiful views from the patio. Great place to stay and see and do all the sights and activities around Asheville. Feels like home. My wife and I look forward to coming back next time."
-      }, {
-        "reviewId" : "1537144436627370564",
-        "date" : [ 2025, 10, 21 ],
-        "snippet" : "[HOST]’s place was absolutely wonderful! Beautiful, new remodel! Immaculate. Well stocked kitchen. Very comfortable bed, quality linens. Loved the huge rain shower head. Best of all … the country/mountain views from the deck and morning sunrises! Stayed 2 nights, should have…"
+        "reviewId" : "1744279872528099666",
+        "date" : [ 2026, 8, 3 ],
+        "snippet" : "This has been the nicest stay we’ve had in a while! Super clean, bed was GREAT and the view was so peaceful. Located 10 minutes from everything. If we plan another trip to Asheville, I hope this place will be available!!"
       }, {
         "reviewId" : "1661070880920776988",
         "date" : [ 2026, 4, 10 ],
@@ -1608,10 +1578,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1399
+    "latencyMs" : 1633
   },
   "trace" : {
-    "bestDistance" : 0.6224727874796523,
+    "bestDistance" : 0.6224147753081888,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1632,9 +1602,9 @@
     "listingId" : "27931927",
     "listingName" : "Secluded forest retreat near Biltmore and Downtown",
     "question" : "Is it a good place to bring a dog?",
-    "answer" : "Yes — multiple guests say it is very pet friendly and comfortable for dogs, with fenced areas for them to run around. A few also mention they brought their dogs and had a great stay.",
+    "answer" : "Yes — multiple guests say it is dog-friendly and comfortable for dogs, with fenced areas for them to run around. Several also mention bringing their dogs successfully and planning to return with them.",
     "claims" : [ {
-      "text" : "Guests describe the place as very pet friendly and good for traveling with dogs.",
+      "text" : "Guests describe it as very pet friendly and good for people traveling with dogs.",
       "citations" : [ {
         "reviewId" : "1419744593114308887",
         "date" : [ 2025, 5, 12 ],
@@ -1645,7 +1615,7 @@
         "snippet" : "We enjoyed our stay because [HOST]’s place was near the River Arts district which is where we wanted to be, the road to the house is a dead end and thus very quiet. [NAME] and [HOST] were great hosts. We had our two dogs with us and [HOST]’s place is good for people traveling…"
       } ]
     }, {
-      "text" : "Several reviews mention fenced areas or yards for dogs to run around off leash.",
+      "text" : "Several reviews mention fenced-in or separately fenced areas for dogs to run around.",
       "citations" : [ {
         "reviewId" : "1550914314608595785",
         "date" : [ 2025, 11, 9 ],
@@ -1664,19 +1634,15 @@
         "snippet" : "[HOST]’s place was amazing; it was exactly what we were looking for - tucked back but still close enough to walk to everywhere we wanted to go (or a cheap Uber ride away). The place was very roomy and well equipped. Micks communication was great and he was very accommodating. He…"
       } ]
     }, {
-      "text" : "Multiple guests say they brought their dogs and were happy with the stay.",
+      "text" : "Guests say they were happy to bring their dogs and found the stay comfortable for them.",
       "citations" : [ {
         "reviewId" : "1175423984419666270",
         "date" : [ 2024, 6, 9 ],
         "snippet" : "[HOST] was an amazing host. Gave tons of recommendations and was always responsive. His place was a perfect location. It was a great place to bring our dog. We would come back in a heartbeat."
       }, {
-        "reviewId" : "1419744593114308887",
-        "date" : [ 2025, 5, 12 ],
-        "snippet" : "Had a wonderful stay at [HOST]’s place. We brought our dogs and left them to enjoy downtown Asheville which is only a 5 min ride. Our dogs were poorly behaved and barked the entire time we were gone but [HOST] and his family were incredibly kind about it which we appreciated.…"
-      }, {
-        "reviewId" : "1763974038649744393",
-        "date" : [ 2026, 8, 30 ],
-        "snippet" : "We enjoyed our stay because [HOST]’s place was near the River Arts district which is where we wanted to be, the road to the house is a dead end and thus very quiet. [NAME] and [HOST] were great hosts. We had our two dogs with us and [HOST]’s place is good for people traveling…"
+        "reviewId" : "1550914314608595785",
+        "date" : [ 2025, 11, 9 ],
+        "snippet" : "Was a great experience all around. He was very helpful and attentive but not intrusive at all. Gave great recommendations and the place was great location wise. Everything is 5 minutes away. Comfortable for the dogs too with a fenced in area for them to run around off leash."
       }, {
         "reviewId" : "1587849783181075090",
         "date" : [ 2025, 12, 30 ],
@@ -1685,7 +1651,7 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1602
+    "latencyMs" : 1944
   },
   "trace" : {
     "bestDistance" : 0.502255491722061,
@@ -1709,20 +1675,16 @@
     "listingId" : "7674957",
     "listingName" : "Cottage W. Asheville. Private Pool/Hot tub!",
     "question" : "How is the hot tub?",
-    "answer" : "Guests consistently describe the hot tub as great, clean, and enjoyable; several also say it worked well and was a highlight of the stay.",
+    "answer" : "Guests consistently describe the hot tub very positively: it is clean, works well, and is enjoyable to use. Several reviews also call it nice/new and a great place to relax.",
     "claims" : [ {
-      "text" : "Guests say the hot tub was very clean, great, and nice/new.",
+      "text" : "The hot tub is described as very clean.",
       "citations" : [ {
         "reviewId" : "1511700557421594681",
         "date" : [ 2025, 9, 16 ],
         "snippet" : "The hot tub and the pool were very clean. Had a great time!"
-      }, {
-        "reviewId" : "1749444876762174914",
-        "date" : [ 2026, 8, 10 ],
-        "snippet" : "The pool and hot tub are so nice and new. We spent most of our time out there!"
       } ]
     }, {
-      "text" : "Guests report the hot tub worked great and did not disappoint.",
+      "text" : "Guests say the hot tub worked great and did not disappoint.",
       "citations" : [ {
         "reviewId" : "1671209252213563095",
         "date" : [ 2026, 4, 24 ],
@@ -1733,8 +1695,12 @@
         "snippet" : "Everything was perfect! The pool and hot tub was why we’re there, and they definitely did not disappoint! Would stay there again."
       } ]
     }, {
-      "text" : "One guest said the hot tub was a great escape for stargazing and unwinding.",
+      "text" : "Several guests call the hot tub nice/new or a great escape for relaxing.",
       "citations" : [ {
+        "reviewId" : "1749444876762174914",
+        "date" : [ 2026, 8, 10 ],
+        "snippet" : "The pool and hot tub are so nice and new. We spent most of our time out there!"
+      }, {
         "reviewId" : "1538550816926422271",
         "date" : [ 2025, 10, 23 ],
         "snippet" : "Cozy, private, and the hot tub was a great escape while stargazing and unwinding from a long day of activities. Quiet neighborhood with a peaceful view."
@@ -1742,10 +1708,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1164
+    "latencyMs" : 1601
   },
   "trace" : {
-    "bestDistance" : 0.3717940938308817,
+    "bestDistance" : 0.371780254460365,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1766,9 +1732,9 @@
     "listingId" : "721993461963622015",
     "listingName" : "Sweet and welcoming studio apartment",
     "question" : "Is coffee provided?",
-    "answer" : "Yes—multiple guests mention coffee amenities, including a coffee maker, a fully stocked coffee bar, and supplies for coffee in the morning.",
+    "answer" : "Yes, guests repeatedly mention coffee being provided or available as part of the stay. Several reviews note a coffee maker, a fully stocked coffee bar, a French press, or supplies for hot coffee in the morning.",
     "claims" : [ {
-      "text" : "Guests mention a coffee maker and coffee supplies.",
+      "text" : "Guests mention a coffee maker, a fully stocked coffee bar, or coffee supplies available in the stay.",
       "citations" : [ {
         "reviewId" : "1666121175519675310",
         "date" : [ 2026, 4, 17 ],
@@ -1777,16 +1743,13 @@
         "reviewId" : "1708150155511190136",
         "date" : [ 2026, 6, 14 ],
         "snippet" : "We loved our stay here! Pet and family friendly and close to where we needed to be while in town. Super cozy and cute vibes, comfortable mattresses and there were all the supplies needed for a hot cup of coffee in the morning! Will stay here again if in the area. Loved hearing…"
-      } ]
-    }, {
-      "text" : "One guest says there was a fully stocked coffee bar.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1710290038854482985",
         "date" : [ 2026, 6, 17 ],
         "snippet" : "My son and I had such a lovely Stay at [HOST]'s place. It was so nice to wake up in the morning to a fully stocked coffee bar and then walk our pup around the beautiful neighborhood.\nWe definitely enjoyed the comfort of feeling a family in close proximity. [HOST] was very…"
       } ]
     }, {
-      "text" : "One guest mentions a French press as a bonus.",
+      "text" : "One guest specifically called the French press a wonderful bonus.",
       "citations" : [ {
         "reviewId" : "1705136574997959369",
         "date" : [ 2026, 6, 10 ],
@@ -1795,10 +1758,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1073
+    "latencyMs" : 1398
   },
   "trace" : {
-    "bestDistance" : 0.5717740222142487,
+    "bestDistance" : 0.571747637119111,
     "ftsHits" : 4,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1819,9 +1782,9 @@
     "listingId" : "43835750",
     "listingName" : "W. Asheville Urban Oasis In the Heart of the City",
     "question" : "How is the parking?",
-    "answer" : "Parking is described as dedicated/easy, and several guests liked it, though one guest mentioned some random people hanging around the parking lot that caused minor concern.",
+    "answer" : "Guests consistently say parking is easy and dedicated/private, though one review mentions some random people in the parking lot that caused mild concern but did not bother them. Overall, the parking seems convenient.",
     "claims" : [ {
-      "text" : "Guests said the listing has dedicated parking or a dedicated parking space.",
+      "text" : "Multiple guests mention dedicated or easy parking.",
       "citations" : [ {
         "reviewId" : "1703078176802090066",
         "date" : [ 2026, 6, 7 ],
@@ -1830,16 +1793,13 @@
         "reviewId" : "1765920299511085574",
         "date" : [ 2026, 9, 2 ],
         "snippet" : "Perfect cozy place for a couple days while my AC was out. [HOST] was pleasant, communicative, and very accommodating. Perfect location right in the middle of West Asheville. Supermarket and cafe next door. Many restaurants in walking distance and a dedicated parking space!"
-      } ]
-    }, {
-      "text" : "One guest said parking was easy and private.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1586421806545962897",
         "date" : [ 2025, 12, 28 ],
         "snippet" : "I’ve visited Asheville many times and this will be my new go-to! While the Airbnb was lovely and cozy and had everything we needed, what really stood out was the location! The Airbnb is in the heart of west Asheville, walkable to all my favorite spots, and a very short drive from…"
       } ]
     }, {
-      "text" : "One guest mentioned random people hanging around the parking lot, but they did not bother them.",
+      "text" : "One guest noted random people hanging around the parking lot, but they did not bother them.",
       "citations" : [ {
         "reviewId" : "1706674581877274772",
         "date" : [ 2026, 6, 12 ],
@@ -1848,10 +1808,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1279
+    "latencyMs" : 1745
   },
   "trace" : {
-    "bestDistance" : 0.563562945945526,
+    "bestDistance" : 0.5635841321650883,
     "ftsHits" : 4,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1872,39 +1832,75 @@
     "listingId" : "10360188",
     "listingName" : "Perfectly cozy location 1/2 mile to downtown.",
     "question" : "Is it quiet at night, or is there noise?",
-    "answer" : "Guests consistently describe the place as quiet at night, with no reports of noise issues in these excerpts.",
+    "answer" : "Guests consistently describe the place as quiet and say they slept well at night, with no reviews mentioning a noise problem. It is also described as being in a quiet neighborhood and as quiet/cozy overall.",
     "claims" : [ {
-      "text" : "Several guests call the neighborhood or place quiet, including “quiet neighborhood” and “quiet, clean and calming.”",
+      "text" : "Guests describe the place as quiet at night and say they got good sleep.",
       "citations" : [ {
         "reviewId" : "1145753803180361471",
         "date" : [ 2024, 4, 29 ],
         "snippet" : "My husband and I had a wonderful week at V’s place. We absolutely loved the location … a quiet neighborhood which gave us a good nights sleep, but still close enough to walk to all of the wonderful restaurants and activities of the downtown district. V could not have been…"
       }, {
-        "reviewId" : "642029141867021954",
-        "date" : [ 2022, 6, 4 ],
-        "snippet" : "V’s Place is a quiet, clean and calming place. In walkable distance to Asheville downtown. close to all the lovely restaurants and bars of the area. [HOST] was very nice, easy to talk to and very friendly. More than anything, she knows the best in Asheville for music lovers. I…"
-      } ]
-    }, {
-      "text" : "One guest specifically says the quiet neighborhood gave them a good night’s sleep.",
-      "citations" : [ {
-        "reviewId" : "1145753803180361471",
-        "date" : [ 2024, 4, 29 ],
-        "snippet" : "My husband and I had a wonderful week at V’s place. We absolutely loved the location … a quiet neighborhood which gave us a good nights sleep, but still close enough to walk to all of the wonderful restaurants and activities of the downtown district. V could not have been…"
-      } ]
-    }, {
-      "text" : "Another guest says the place was “clean, quiet and cozy,” and they had no problem sleeping there.",
-      "citations" : [ {
+        "reviewId" : "455012043643584402",
+        "date" : [ 2021, 9, 19 ],
+        "snippet" : "This place location is great, it's only a few minutes walk from the core of Ashville but it's in a relatively quiet neighboorhood. It's perfect if you want to be able to go to and from all the restaurants and breweries have to offer and still be able to walk hom. We didn't use…"
+      }, {
         "reviewId" : "495624660922781320",
         "date" : [ 2021, 11, 14 ],
         "snippet" : "V was excellent, very friendly. Instructions were fantastic and timely. Her place was clean, quiet and cozy... exactly what we needed. We walked all over DT no problem. Thanks V!!"
       } ]
+    }, {
+      "text" : "The neighborhood is described as quiet.",
+      "citations" : [ {
+        "reviewId" : "1145753803180361471",
+        "date" : [ 2024, 4, 29 ],
+        "snippet" : "My husband and I had a wonderful week at V’s place. We absolutely loved the location … a quiet neighborhood which gave us a good nights sleep, but still close enough to walk to all of the wonderful restaurants and activities of the downtown district. V could not have been…"
+      }, {
+        "reviewId" : "455012043643584402",
+        "date" : [ 2021, 9, 19 ],
+        "snippet" : "This place location is great, it's only a few minutes walk from the core of Ashville but it's in a relatively quiet neighboorhood. It's perfect if you want to be able to go to and from all the restaurants and breweries have to offer and still be able to walk hom. We didn't use…"
+      } ]
+    }, {
+      "text" : "No excerpt mentions a noise issue.",
+      "citations" : [ {
+        "reviewId" : "1145753803180361471",
+        "date" : [ 2024, 4, 29 ],
+        "snippet" : "My husband and I had a wonderful week at V’s place. We absolutely loved the location … a quiet neighborhood which gave us a good nights sleep, but still close enough to walk to all of the wonderful restaurants and activities of the downtown district. V could not have been…"
+      }, {
+        "reviewId" : "455012043643584402",
+        "date" : [ 2021, 9, 19 ],
+        "snippet" : "This place location is great, it's only a few minutes walk from the core of Ashville but it's in a relatively quiet neighboorhood. It's perfect if you want to be able to go to and from all the restaurants and breweries have to offer and still be able to walk hom. We didn't use…"
+      }, {
+        "reviewId" : "642029141867021954",
+        "date" : [ 2022, 6, 4 ],
+        "snippet" : "V’s Place is a quiet, clean and calming place. In walkable distance to Asheville downtown. close to all the lovely restaurants and bars of the area. [HOST] was very nice, easy to talk to and very friendly. More than anything, she knows the best in Asheville for music lovers. I…"
+      }, {
+        "reviewId" : "631803926265943139",
+        "date" : [ 2022, 5, 21 ],
+        "snippet" : "My sister and I only stayed at V for two nights at the end of a trip before flying home, but it was the most comfortable and welcoming environment possible. Location could not be better in terms of places to eat and things to do - V left a long list of recommendations which would…"
+      }, {
+        "reviewId" : "470960953950276891",
+        "date" : [ 2021, 10, 11 ],
+        "snippet" : "V's place was fantastic! It was cozy, quiet & very comfortable. V had lots of information for us regarding things to do in Asheville. The nicest thing about V's place is that it is walking distance to downtown. We had a great stay and would definitely stay there again."
+      }, {
+        "reviewId" : "495624660922781320",
+        "date" : [ 2021, 11, 14 ],
+        "snippet" : "V was excellent, very friendly. Instructions were fantastic and timely. Her place was clean, quiet and cozy... exactly what we needed. We walked all over DT no problem. Thanks V!!"
+      }, {
+        "reviewId" : "408667200313998404",
+        "date" : [ 2021, 7, 17 ],
+        "snippet" : "Great location to downtown Asheville. Only a half mile to most of the bars and restaurants. Only about a nine minute drive to the Biltmore. The house in bed were very comfortable and had all the amenities are we required. And we enjoyed sitting out on the two different porch is…"
+      }, {
+        "reviewId" : "445568746301069621",
+        "date" : [ 2021, 9, 6 ],
+        "snippet" : "Great first trip to Asheville! This adorable home is situated just a 10-15 minute walk from downtown and its eclectic shops, restaurants, and breweries. We only moved our car once, to drive to Biltmore. Loved the quiet and cozy accommodations, the coffee shop on the corner (try…"
+      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1279
+    "latencyMs" : 1600
   },
   "trace" : {
-    "bestDistance" : 0.7233378333726146,
+    "bestDistance" : 0.723347010752333,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -1925,7 +1921,7 @@
     "listingId" : "27853519",
     "listingName" : "Welcome to Asheville! Private room #2",
     "question" : "Is the wifi reliable?",
-    "answer" : "Guest experiences on WiFi are mixed, so it does not seem reliably consistent overall. One guest said the WiFi was good, while others reported it was in and out or strong enough to connect but not strong enough to work in the room.",
+    "answer" : "The WiFi is mixed: one guest said it worked well, but others had problems with it being weak or going in and out. [",
     "claims" : [ {
       "text" : "One guest said the WiFi was good.",
       "citations" : [ {
@@ -1934,7 +1930,7 @@
         "snippet" : "I needed a place to stay for two while intown for a wedding. This was a reasonably priced room. The WiFi was good, the bathroom was spacious, the room had an iron and what I needed. Along with a mini fridge and a microwave a parking spot and a keyless entry option. It was pretty…"
       } ]
     }, {
-      "text" : "Other guests reported the internet was in and out or had weak power despite connecting.",
+      "text" : "Two guests reported WiFi problems, including weak signal and internet going in and out.",
       "citations" : [ {
         "reviewId" : "1536333056319331230",
         "date" : [ 2025, 10, 20 ],
@@ -1947,7 +1943,7 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1274
+    "latencyMs" : 1501
   },
   "trace" : {
     "bestDistance" : 0.5904449250182391,
@@ -1971,9 +1967,9 @@
     "listingId" : "43580801",
     "listingName" : "Peacful/quiet Mountain Views at Willow Pond Cabin",
     "question" : "Is the kitchen well equipped for cooking?",
-    "answer" : "Yes. Multiple guests say the kitchen is well stocked or well-appointed, with appliances, features, and extras that make cooking easier.",
+    "answer" : "Yes. Multiple guests say the kitchen is well stocked or well-appointed, with appliances, features, and extra items that make cooking easy.",
     "claims" : [ {
-      "text" : "Guests say the kitchen is well stocked or well-appointed for cooking.",
+      "text" : "Guests describe the kitchen as well stocked for cooking.",
       "citations" : [ {
         "reviewId" : "1736952068691488504",
         "date" : [ 2026, 7, 24 ],
@@ -1982,25 +1978,14 @@
         "reviewId" : "1468934994880703147",
         "date" : [ 2025, 7, 19 ],
         "snippet" : "Our best Airbnb so far! absolutely peaceful and the hosts were amazing the whole time. The pond is well stocked with fish for catch and release. The cabin itself is super clean and well stocked!\nWe can't wait to stay again on our next trip to Asheville!"
-      }, {
-        "reviewId" : "1587859871604795988",
-        "date" : [ 2025, 12, 30 ],
-        "snippet" : "My wife and I stayed at this cabin over the holiday season to see the Biltmore and explore Asheville. We could not have asked for a better experience or better hosts. The cabin was perfect for us and we felt right at home. The bed was comfortable, kitchen was well-appointed with…"
-      }, {
-        "reviewId" : "1561041026931890272",
-        "date" : [ 2025, 11, 23 ],
-        "snippet" : "We thoroughly enjoyed our long weekend getaway at [HOST] and [NAME]’s place! They pay attention to detail and offer a very cozy, welcoming cabin! A little hidden gem nestled back in the mountains! Super hosts, always replied immediately with help as needed with any questions.…"
       } ]
     }, {
-      "text" : "One review mentions it has appliances and features that helped with cooking and saving money by eating in.",
+      "text" : "One review says the kitchen was well-appointed with appliances and features, and another mentions extra items like spices.",
       "citations" : [ {
         "reviewId" : "1587859871604795988",
         "date" : [ 2025, 12, 30 ],
         "snippet" : "My wife and I stayed at this cabin over the holiday season to see the Biltmore and explore Asheville. We could not have asked for a better experience or better hosts. The cabin was perfect for us and we felt right at home. The bed was comfortable, kitchen was well-appointed with…"
-      } ]
-    }, {
-      "text" : "Another review says there are extra items like spices in the cupboard, which helps with cooking.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1561041026931890272",
         "date" : [ 2025, 11, 23 ],
         "snippet" : "We thoroughly enjoyed our long weekend getaway at [HOST] and [NAME]’s place! They pay attention to detail and offer a very cozy, welcoming cabin! A little hidden gem nestled back in the mountains! Super hosts, always replied immediately with help as needed with any questions.…"
@@ -2008,10 +1993,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1300
+    "latencyMs" : 2747
   },
   "trace" : {
-    "bestDistance" : 0.7075345816042773,
+    "bestDistance" : 0.7075676855293161,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2032,16 +2017,16 @@
     "listingId" : "45892156",
     "listingName" : "Modern Suite with Stunning Views!",
     "question" : "Are the beds comfortable?",
-    "answer" : "Yes, guests repeatedly describe the beds or sleeping experience as comfortable. One review specifically says the bed is comfortable, and several others call the stay comfortable overall.",
+    "answer" : "Yes—multiple guests describe the bed or stay as comfortable. One review specifically says the bed is comfortable, and several others say the space or stay was comfortable overall.",
     "claims" : [ {
-      "text" : "A guest specifically said the bed is comfortable.",
+      "text" : "One guest explicitly said the bed is comfortable.",
       "citations" : [ {
         "reviewId" : "1561041942592884157",
         "date" : [ 2025, 11, 23 ],
         "snippet" : "This is a really special place to stay. The space is beautiful and has everything you need. The bed is comfortable. The view is beautiful! There is a hiking trail literally at the end of the driveway. Highly recommend! Thanks for a great stay!"
       } ]
     }, {
-      "text" : "Multiple guests described the stay or space as comfortable.",
+      "text" : "Several guests described the stay or space as comfortable.",
       "citations" : [ {
         "reviewId" : "1495035362638533377",
         "date" : [ 2025, 8, 24 ],
@@ -2062,11 +2047,15 @@
         "reviewId" : "1757984551775369063",
         "date" : [ 2026, 8, 22 ],
         "snippet" : "This was my second time staying for a week-long travel assignment at Mission, and I couldn't be happier with the suite. It's reliably clean, comfortable, and feels like home. The location is unbeatable, with a sense of privacy among the trees but just a few minutes drive to…"
+      }, {
+        "reviewId" : "1632023810284940089",
+        "date" : [ 2026, 3, 1 ],
+        "snippet" : "This place was awesome. For someone that travels for a living, it was warm and comforting while still being trendy and affordable. It had all the amenities that anyone could need for a short stay. They even offered a charger for my EV, now that's hospitality.\nThe [NAME] app and…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1672
+    "latencyMs" : 1424
   },
   "trace" : {
     "bestDistance" : 0.5623805844354168,
@@ -2090,27 +2079,27 @@
     "listingId" : "12848084",
     "listingName" : "Peaceful-Mountains-Hiking-Asheville-Full Kitchen",
     "question" : "Was check-in easy?",
-    "answer" : "Yes, guests consistently said check-in was easy and straightforward. Some also mentioned detailed instructions or helpful arrival guidance from [HOST].",
+    "answer" : "Yes—multiple guests said check-in was easy and straightforward. One also noted the host sent helpful pictures for late arrival, which made getting there easier.",
     "claims" : [ {
       "text" : "Guests said check-in and check-out were easy.",
       "citations" : [ {
-        "reviewId" : "1231931840358809538",
-        "date" : [ 2024, 8, 26 ],
-        "snippet" : "Beyond clean home! We brought a sound machine because we are very light sleepers to help with it being in the basement but it was a perfect stay. Everything was wicked easy, check in and out. She sent pictures of how to get there since we got there so late, very helpful. And the…"
-      }, {
         "reviewId" : "1192823490593537561",
         "date" : [ 2024, 7, 3 ],
         "snippet" : "We had a lovely stay at [HOST]’s place. The hideaway was nicely furnished and comfortable. The kitchen was well stocked and she included several condiments and spices for cooking. The setting was so peaceful. We enjoyed morning coffee looking out over the gardens and hills.…"
+      }, {
+        "reviewId" : "1231931840358809538",
+        "date" : [ 2024, 8, 26 ],
+        "snippet" : "Beyond clean home! We brought a sound machine because we are very light sleepers to help with it being in the basement but it was a perfect stay. Everything was wicked easy, check in and out. She sent pictures of how to get there since we got there so late, very helpful. And the…"
       } ]
     }, {
-      "text" : "One review said the unit was easy to find with detailed instructions and a quick personal greeting on arrival.",
+      "text" : "One guest said the unit was easy to find with detailed instructions and a quick personal greeting on arrival.",
       "citations" : [ {
         "reviewId" : "1520380986894950040",
         "date" : [ 2025, 9, 28 ],
         "snippet" : "This lil \" Hide Away\" is actually as beautiful, peaceful, and charming as the pictures would have you believe! We were so happy to find ourselves sitting out by the garden & greenhouse, taking in the breathtaking sunset over the misty mountains while the neighboring cows grazed,…"
       } ]
     }, {
-      "text" : "Another review said [HOST] sent pictures to help them get there when they arrived late.",
+      "text" : "One guest said the host sent pictures of how to get there, which was very helpful for a late arrival.",
       "citations" : [ {
         "reviewId" : "1231931840358809538",
         "date" : [ 2024, 8, 26 ],
@@ -2119,10 +2108,10 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1240
+    "latencyMs" : 1600
   },
   "trace" : {
-    "bestDistance" : 0.589282118564557,
+    "bestDistance" : 0.5892342392814405,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2143,9 +2132,9 @@
     "listingId" : "29026930",
     "listingName" : "\uD83C\uDFC3‍♂️Walkable West Asheville",
     "question" : "How close is it to downtown?",
-    "answer" : "Guests say it’s a quick drive to downtown Asheville and not far from downtown, with several describing it as very close or close to everything.",
+    "answer" : "Guests say it’s a quick drive to downtown Asheville, and one review says it’s not far at all from downtown. Another calls it so close to downtown, and one mentions it was easy to get an Uber/Lyft downtown.",
     "claims" : [ {
-      "text" : "It is a quick drive to downtown Asheville.",
+      "text" : "Several guests describe it as a quick drive to downtown Asheville.",
       "citations" : [ {
         "reviewId" : "1207336256614698166",
         "date" : [ 2024, 7, 23 ],
@@ -2156,34 +2145,30 @@
         "snippet" : "Asheville is an awesome town and [HOST]’s place makes it so easy to enjoy it all. First his place is beautiful, spacious, stylish and clean. Easy parking on the driveway close to the front door. We easily walked to favorite places: the French Broad River, Community Coffee, Hole…"
       } ]
     }, {
-      "text" : "Several guests say it is not far from downtown or close to downtown.",
+      "text" : "One guest says it is not far at all from downtown Asheville, and another says it is so close to downtown.",
       "citations" : [ {
-        "reviewId" : "1049359277042635195",
-        "date" : [ 2023, 12, 18 ],
-        "snippet" : "Perfect Airbnb for a weekend stay in Asheville. It was so close to downtown and to the Biltmore. And so many little spots we wanted to check out around the area. The airbnb was super clean and cozy, we loved the small personal touches they added, with Christmas music right on the…"
-      }, {
         "reviewId" : "1591437255342322938",
         "date" : [ 2026, 1, 4 ],
         "snippet" : "Cute, quiet space; perfect for a quick getaway. Easy to find, and not far at all from downtown Asheville. [HOST]’s place was clean and as-described. I wouldn’t hesitate to stay there again if we’re ever in the area again."
       }, {
-        "reviewId" : "1709613054430129598",
-        "date" : [ 2026, 6, 16 ],
-        "snippet" : "Honestly, I wish I could not leave a review so I could gatekeep this amazing Airbnb! It's truly so close to EVERYTHING! I was shocked by the location! It was comfortable, quiet, and perfect for a quick work trip up the mountain. Definitely going to be adding this to my stay list!"
+        "reviewId" : "1049359277042635195",
+        "date" : [ 2023, 12, 18 ],
+        "snippet" : "Perfect Airbnb for a weekend stay in Asheville. It was so close to downtown and to the Biltmore. And so many little spots we wanted to check out around the area. The airbnb was super clean and cozy, we loved the small personal touches they added, with Christmas music right on the…"
       } ]
     }, {
-      "text" : "One guest described it as close to everything, implying strong central proximity.",
+      "text" : "One guest says it was relatively easy to get an Uber/Lyft downtown.",
       "citations" : [ {
-        "reviewId" : "1709613054430129598",
-        "date" : [ 2026, 6, 16 ],
-        "snippet" : "Honestly, I wish I could not leave a review so I could gatekeep this amazing Airbnb! It's truly so close to EVERYTHING! I was shocked by the location! It was comfortable, quiet, and perfect for a quick work trip up the mountain. Definitely going to be adding this to my stay list!"
+        "reviewId" : "1160191843311878786",
+        "date" : [ 2024, 5, 19 ],
+        "snippet" : "Great place - would recommend and stay again! The space is modern, comfortable, and clean. [HOST] was helpful and communicative. Worked perfectly for my first weekend experience of Asheville. Relatively easy to get an Uber/Lyft downtown and nice to have a parking spot too. Hosts…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1501
+    "latencyMs" : 1520
   },
   "trace" : {
-    "bestDistance" : 0.6795813391900001,
+    "bestDistance" : 0.6795764610022818,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2204,9 +2189,9 @@
     "listingId" : "32819433",
     "listingName" : "Chicken Pie Alley, walkable to downtown",
     "question" : "Is the place clean?",
-    "answer" : "Yes, guests consistently describe the place as clean. Several reviews explicitly say it was clean or very clean, and one says it seemed exceptionally clean.",
+    "answer" : "Yes, guests consistently describe the place as clean.",
     "claims" : [ {
-      "text" : "Multiple guests explicitly describe the place as clean or very clean.",
+      "text" : "Multiple reviews say the place was clean.",
       "citations" : [ {
         "reviewId" : "1687862265350678486",
         "date" : [ 2026, 5, 17 ],
@@ -2231,18 +2216,22 @@
         "reviewId" : "1581313312208156986",
         "date" : [ 2025, 12, 21 ],
         "snippet" : "[HOST]’s place was a nice & easy walk to downtown Asheville. I really enjoyed walking down to grab coffee & pastries in the morning, & not needing a car to get downtown. Her house was clean, warm, & safe."
-      } ]
-    }, {
-      "text" : "One guest said the place seemed exceptionally clean.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1697287262340278533",
         "date" : [ 2026, 5, 30 ],
         "snippet" : "I hesitated to rent a place for a concert, as we only live down in Greenville an hour away, but I’m so glad I did! This place is a peaceful, easy, and very quick (even with the kids in tow!) walk to downtown, through a charming neighborhood. The description of the apartment is…"
       } ]
+    }, {
+      "text" : "One review simply says “clean.”",
+      "citations" : [ {
+        "reviewId" : "1474744254692793882",
+        "date" : [ 2025, 7, 27 ],
+        "snippet" : "clean"
+      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1198
+    "latencyMs" : 1321
   },
   "trace" : {
     "bestDistance" : 0.5638821865549488,
@@ -2266,9 +2255,9 @@
     "listingId" : "36573403",
     "listingName" : "First floor at the Hill on Lexington Market",
     "question" : "How responsive is the host?",
-    "answer" : "Guests consistently describe the host as responsive and quick to communicate. A few also mention the host took care of minor issues promptly or answered questions quickly.",
+    "answer" : "The host is consistently described as responsive and quick to communicate. A few guests also mention that minor issues were handled by the second day or that questions were answered promptly.",
     "claims" : [ {
-      "text" : "Guests describe the host as responsive.",
+      "text" : "Guests repeatedly call the host responsive and quick to respond.",
       "citations" : [ {
         "reviewId" : "1718986746459816123",
         "date" : [ 2026, 6, 29 ],
@@ -2291,30 +2280,26 @@
         "snippet" : "Great location — everything was within walking distance. Communication was excellent as [HOST] always responded quickly."
       } ]
     }, {
-      "text" : "The host responded quickly to communication and questions.",
-      "citations" : [ {
-        "reviewId" : "1398673761432954732",
-        "date" : [ 2025, 4, 13 ],
-        "snippet" : "I really enjoyed my stay and the accommodations had everything I needed. It was easy to get in and out with the self check in. I really appreciated [HOST] providing recommendations as well as his responsiveness with questions I had.\n[HOST] is a top-notch host and my husband and I…"
-      }, {
-        "reviewId" : "1571250305876055980",
-        "date" : [ 2025, 12, 7 ],
-        "snippet" : "Great location — everything was within walking distance. Communication was excellent as [HOST] always responded quickly."
-      } ]
-    }, {
-      "text" : "One guest said the host took care of minor issues by the second day.",
+      "text" : "One guest said minor issues were taken care of by the second day.",
       "citations" : [ {
         "reviewId" : "1718986746459816123",
         "date" : [ 2026, 6, 29 ],
         "snippet" : "Had a few minor issues but [HOST] was responsive and took care of them by the second day. The location and value are great, right on the edge or downtown."
       } ]
+    }, {
+      "text" : "Another guest said communication was excellent because the host always responded quickly.",
+      "citations" : [ {
+        "reviewId" : "1571250305876055980",
+        "date" : [ 2025, 12, 7 ],
+        "snippet" : "Great location — everything was within walking distance. Communication was excellent as [HOST] always responded quickly."
+      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1250
+    "latencyMs" : 1607
   },
   "trace" : {
-    "bestDistance" : 0.5434491119182052,
+    "bestDistance" : 0.5434649169712888,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2335,9 +2320,9 @@
     "listingId" : "40784083",
     "listingName" : "THE HIVE | Hot Tub | Sauna | Skee-Ball | Zipline",
     "question" : "Is it good for families with kids?",
-    "answer" : "Yes—multiple guests say it works very well for families with kids, with roomy spaces and kid-friendly outdoor features and games. Several mention kids loving the yard, zipline, swings, and game room.",
+    "answer" : "Yes—multiple guests say it works very well for families with kids, with kids enjoying the yard, zipline, game room, and other space to play. Guests also mention it has lots of room and family-friendly amenities.",
     "claims" : [ {
-      "text" : "Guests describe it as a good fit for families with kids and large groups.",
+      "text" : "Guests say the house is great for families with kids and large groups.",
       "citations" : [ {
         "reviewId" : "1672579599152485702",
         "date" : [ 2026, 4, 26 ],
@@ -2360,8 +2345,12 @@
         "snippet" : "The Hive was great for our quick little weekend get away all with our kids. Fit our needs well and had a lot of cool amenities. Would recommend to all different age ranges. Obviously a little further out from DT Asheville but we picked it knowing this. Thanks for everything"
       } ]
     }, {
-      "text" : "Kids reportedly enjoyed the outdoor space, including the yard, zipline, and swings.",
+      "text" : "Kids especially liked the yard, zipline, game room, swings, and space to run around.",
       "citations" : [ {
+        "reviewId" : "1672579599152485702",
+        "date" : [ 2026, 4, 26 ],
+        "snippet" : "Perfect house for a weekend reunion with families with little kids. Tons of bedrooms and bathrooms, a fenced yard with a fire pit and room to run, and a game room."
+      }, {
         "reviewId" : "1540774756645481511",
         "date" : [ 2025, 10, 26 ],
         "snippet" : "This was a beautiful spacious home. Plenty of room for 16 people. The kids enjoyed the zip-line and the swings. The home was well stocked with necessary amenities that would not be provided at a hotel. My family and I are looking forwards to doing this again."
@@ -2379,31 +2368,31 @@
         "snippet" : "We had a group of 10 with two small children. The space was great and the kids loved the zipline and space to run around in the yard. We enjoyed dining on the deck as well. The game room was also a hit, albeit a bit loud. No complaints, and I would highly recommend this place to…"
       } ]
     }, {
-      "text" : "Guests mention kid-friendly amenities and games, including a game room and other activities.",
+      "text" : "Guests describe it as roomy and well suited for family stays.",
       "citations" : [ {
-        "reviewId" : "1672579599152485702",
-        "date" : [ 2026, 4, 26 ],
-        "snippet" : "Perfect house for a weekend reunion with families with little kids. Tons of bedrooms and bathrooms, a fenced yard with a fire pit and room to run, and a game room."
+        "reviewId" : "1438493270840151298",
+        "date" : [ 2025, 6, 7 ],
+        "snippet" : "Great house in a great location! Lots of room for our family to spread out and not be on top of each other! [HOST] is a great communicator and host. House was clean and beds were comfy also! While we didn't have small kids, this house has the perfect back yard and amenities for…"
       }, {
         "reviewId" : "1473292037212135312",
         "date" : [ 2025, 7, 25 ],
         "snippet" : "Our family thoroughly enjoyed our stay at [HOST]’s! The games provided fun for our kids and the amenities, comfortable and beautifully decorated rooms, and extensive kitchen cutlery and equipped kitchen allowed us to enjoy home cooked meals and extra family time gathered around…"
       }, {
-        "reviewId" : "1658149621194380885",
-        "date" : [ 2026, 4, 6 ],
-        "snippet" : "We had a group of 10 with two small children. The space was great and the kids loved the zipline and space to run around in the yard. We enjoyed dining on the deck as well. The game room was also a hit, albeit a bit loud. No complaints, and I would highly recommend this place to…"
+        "reviewId" : "1540774756645481511",
+        "date" : [ 2025, 10, 26 ],
+        "snippet" : "This was a beautiful spacious home. Plenty of room for 16 people. The kids enjoyed the zip-line and the swings. The home was well stocked with necessary amenities that would not be provided at a hotel. My family and I are looking forwards to doing this again."
       }, {
-        "reviewId" : "1535675021719257582",
-        "date" : [ 2025, 10, 19 ],
-        "snippet" : "The Hive was great for our quick little weekend get away all with our kids. Fit our needs well and had a lot of cool amenities. Would recommend to all different age ranges. Obviously a little further out from DT Asheville but we picked it knowing this. Thanks for everything"
+        "reviewId" : "1590812840721590733",
+        "date" : [ 2026, 1, 3 ],
+        "snippet" : "We had such a great stay! Our trip opened with a situation that was entirely out of anyone's control, and [HOST] and [NAME] were communicative and helpful; thank goodness they live nearby! The house was perfect for us- a great layout for all 14 of us, and I really appreciated…"
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1512
+    "latencyMs" : 1838
   },
   "trace" : {
-    "bestDistance" : 0.4817578235536013,
+    "bestDistance" : 0.4817285057726801,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2424,9 +2413,9 @@
     "listingId" : "21013638",
     "listingName" : "Garden Cottage 2.5 miles to downtown",
     "question" : "Are there good views?",
-    "answer" : "Yes — multiple guests describe the place as having beautiful, amazing, or gorgeous views, including mountain views. [",
+    "answer" : "Yes—multiple guests describe beautiful, amazing, or gorgeous views, including mountain and garden views. A few also mention it feels peaceful while still being close to downtown.",
     "claims" : [ {
-      "text" : "Guests repeatedly mention beautiful or amazing views.",
+      "text" : "Guests repeatedly mention beautiful, amazing, or gorgeous views.",
       "citations" : [ {
         "reviewId" : "1532070689625950060",
         "date" : [ 2025, 10, 14 ],
@@ -2439,28 +2428,52 @@
         "reviewId" : "1621941204657741120",
         "date" : [ 2026, 2, 15 ],
         "snippet" : "This was our second time staying at [HOST]’s beautiful mountain cottage and we loved it even more than the first time! The location is unbeatable. Located up in the mountains with gorgeous views but just a quick 10 minute drive to downtown. The blue ridge parkway is also about…"
-      } ]
-    }, {
-      "text" : "One review says it has gorgeous views from a mountain cottage.",
-      "citations" : [ {
-        "reviewId" : "1621941204657741120",
-        "date" : [ 2026, 2, 15 ],
-        "snippet" : "This was our second time staying at [HOST]’s beautiful mountain cottage and we loved it even more than the first time! The location is unbeatable. Located up in the mountains with gorgeous views but just a quick 10 minute drive to downtown. The blue ridge parkway is also about…"
-      } ]
-    }, {
-      "text" : "Another mentions beautiful gardens and views of the mountains.",
-      "citations" : [ {
+      }, {
         "reviewId" : "1693666538728872062",
         "date" : [ 2026, 5, 25 ],
         "snippet" : "We had a wonderful weekend stay at [HOST]’s home. It is exactly as pictured with beautiful gardens and views of the mountains. The location was great for us—easy access to downtown Asheville as well as the Blue Ridge Parkway. [HOST] was a kind, thoughtful and responsive host. We…"
       } ]
+    }, {
+      "text" : "Some reviews specifically mention mountain views and garden views.",
+      "citations" : [ {
+        "reviewId" : "1621941204657741120",
+        "date" : [ 2026, 2, 15 ],
+        "snippet" : "This was our second time staying at [HOST]’s beautiful mountain cottage and we loved it even more than the first time! The location is unbeatable. Located up in the mountains with gorgeous views but just a quick 10 minute drive to downtown. The blue ridge parkway is also about…"
+      }, {
+        "reviewId" : "1658179783154781432",
+        "date" : [ 2026, 4, 6 ],
+        "snippet" : "We had a lovely stay for the weekend here! Everything was clean and as described. The garden was gorgeous and well maintained. Great location for hiking and getting into town but still felt peaceful with a little Mountain View."
+      }, {
+        "reviewId" : "1693666538728872062",
+        "date" : [ 2026, 5, 25 ],
+        "snippet" : "We had a wonderful weekend stay at [HOST]’s home. It is exactly as pictured with beautiful gardens and views of the mountains. The location was great for us—easy access to downtown Asheville as well as the Blue Ridge Parkway. [HOST] was a kind, thoughtful and responsive host. We…"
+      }, {
+        "reviewId" : "1492858119428597719",
+        "date" : [ 2025, 8, 21 ],
+        "snippet" : "We spent almost two weeks at this lovely cottage, and it was the perfect blend of everything. It’s as peaceful as the photos suggest. We spent a lot of time on the deck, overlooking gorgeous gardens with many butterflies, hummingbirds, and bees. Mostly, we just heard sounds of…"
+      } ]
+    }, {
+      "text" : "The views come with a peaceful setting near downtown.",
+      "citations" : [ {
+        "reviewId" : "1658179783154781432",
+        "date" : [ 2026, 4, 6 ],
+        "snippet" : "We had a lovely stay for the weekend here! Everything was clean and as described. The garden was gorgeous and well maintained. Great location for hiking and getting into town but still felt peaceful with a little Mountain View."
+      }, {
+        "reviewId" : "1492858119428597719",
+        "date" : [ 2025, 8, 21 ],
+        "snippet" : "We spent almost two weeks at this lovely cottage, and it was the perfect blend of everything. It’s as peaceful as the photos suggest. We spent a lot of time on the deck, overlooking gorgeous gardens with many butterflies, hummingbirds, and bees. Mostly, we just heard sounds of…"
+      }, {
+        "reviewId" : "1651555556473098320",
+        "date" : [ 2026, 3, 28 ],
+        "snippet" : "Beautiful place, simple approach, comfortable - great location - close to downtown and not far from blue ridge parkway. Awesome host on top - made this a great trip!"
+      } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 3071
+    "latencyMs" : 1729
   },
   "trace" : {
-    "bestDistance" : 0.6574484882048037,
+    "bestDistance" : 0.6573927565046372,
     "ftsHits" : 6,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2481,9 +2494,9 @@
     "listingId" : "33522770",
     "listingName" : "Cozy Treetop Nest ~ Walkable West Avl",
     "question" : "Is it a good place to bring a dog?",
-    "answer" : "Yes—multiple guests say it was dog-friendly and welcoming to dogs, including stays with dogs. A few also note a dog enjoying the balcony or mention it was ideal for dogs, though one review mentions WiFi issues unrelated to pets.",
+    "answer" : "Yes—multiple guests say it was dog-friendly and worked well for stays with dogs. One review mentions a minor WiFi issue, but the dog-friendly feedback is consistently positive.",
     "claims" : [ {
-      "text" : "Guests describe the place and neighborhood as dog-friendly or welcoming to dogs.",
+      "text" : "Guests described it as welcoming to dogs and dog friendly.",
       "citations" : [ {
         "reviewId" : "1521186439361438360",
         "date" : [ 2025, 9, 29 ],
@@ -2498,7 +2511,7 @@
         "snippet" : "Cozy little spot in a convenient location to New Belgium Brewing and Asheville. Love how dog friendly the neighborhood is."
       } ]
     }, {
-      "text" : "Several reviews mention successful stays with dogs, including two small dogs.",
+      "text" : "Several guests stayed there with dogs and said it was comfortable or ideal for them.",
       "citations" : [ {
         "reviewId" : "1588615544736731909",
         "date" : [ 2025, 12, 31 ],
@@ -2509,7 +2522,7 @@
         "snippet" : "Excellent stay in West Asheville. Was ideal for two of us and two small dogs. The only challenge was that the WiFi was spotty."
       } ]
     }, {
-      "text" : "One guest specifically said their dog loved the balcony.",
+      "text" : "One guest noted their dog loved the balcony.",
       "citations" : [ {
         "reviewId" : "1521186439361438360",
         "date" : [ 2025, 9, 29 ],
@@ -2518,7 +2531,7 @@
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1250
+    "latencyMs" : 1737
   },
   "trace" : {
     "bestDistance" : 0.5035770541686211,
@@ -2546,7 +2559,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1032
+    "latencyMs" : 1418
   },
   "trace" : {
     "bestDistance" : 0.6887789475345623,
@@ -2574,10 +2587,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1023
+    "latencyMs" : 1089
   },
   "trace" : {
-    "bestDistance" : 0.7347247861763093,
+    "bestDistance" : 0.734695068772964,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2602,7 +2615,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1066
+    "latencyMs" : 1400
   },
   "trace" : {
     "bestDistance" : 0.8137035543901208,
@@ -2630,10 +2643,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1165
+    "latencyMs" : 1398
   },
   "trace" : {
-    "bestDistance" : 0.7479648031138681,
+    "bestDistance" : 0.7473391341929391,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2658,7 +2671,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 960
+    "latencyMs" : 1308
   },
   "trace" : {
     "bestDistance" : 0.7675461403869894,
@@ -2686,10 +2699,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 841
+    "latencyMs" : 1170
   },
   "trace" : {
-    "bestDistance" : 0.8246418241831599,
+    "bestDistance" : 0.8246796850365968,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2714,10 +2727,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1259
+    "latencyMs" : 1101
   },
   "trace" : {
-    "bestDistance" : 0.682231192068153,
+    "bestDistance" : 0.6822063324057953,
     "ftsHits" : 6,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2742,10 +2755,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 979
+    "latencyMs" : 1381
   },
   "trace" : {
-    "bestDistance" : 0.7603719827110554,
+    "bestDistance" : 0.760418371905631,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2770,10 +2783,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1045
+    "latencyMs" : 1158
   },
   "trace" : {
-    "bestDistance" : 0.7296822922143528,
+    "bestDistance" : 0.7296346109683247,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2798,7 +2811,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1000
+    "latencyMs" : 1065
   },
   "trace" : {
     "bestDistance" : 0.7819091805297325,
@@ -2826,7 +2839,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 841
+    "latencyMs" : 1071
   },
   "trace" : {
     "bestDistance" : 0.6964218216287752,
@@ -2854,10 +2867,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 760
+    "latencyMs" : 914
   },
   "trace" : {
-    "bestDistance" : 0.6843844455048593,
+    "bestDistance" : 0.6844058351254849,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2882,7 +2895,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 952
+    "latencyMs" : 927
   },
   "trace" : {
     "bestDistance" : 0.7830356267104452,
@@ -2910,10 +2923,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 683
+    "latencyMs" : 962
   },
   "trace" : {
-    "bestDistance" : 0.7951409898188413,
+    "bestDistance" : 0.7947675090870088,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -2934,9 +2947,9 @@
     "listingId" : "15867765",
     "listingName" : "Historic Church Suite in The River Arts District",
     "question" : "Is there a swimming pool?",
-    "answer" : "No swimming pool is mentioned in the reviews; guests repeatedly mention a hot tub instead. [",
+    "answer" : "The excerpts mention a hot tub, but none mention a swimming pool.",
     "claims" : [ {
-      "text" : "Guests mention a hot tub multiple times, but not a swimming pool.",
+      "text" : "Guests repeatedly mention a hot tub.",
       "citations" : [ {
         "reviewId" : "1463121295928761524",
         "date" : [ 2025, 7, 11 ],
@@ -2955,16 +2968,44 @@
         "snippet" : "Our hosts were incredibly thoughtful, responsive, and considerate during our short weekend stay. Even though we were staying a guest room while they were also home, the private entrance to the space and clever details such as the noise canceling fans made us feel as if we had a…"
       } ]
     }, {
-      "text" : "The reviews describe outdoor amenities like an outdoor fireplace and covered deck, not a pool.",
+      "text" : "No excerpt mentions a swimming pool.",
       "citations" : [ {
+        "reviewId" : "1463121295928761524",
+        "date" : [ 2025, 7, 11 ],
+        "snippet" : "[HOST] and [NAME] thought of many details to make our stay special. We especially enjoyed our welcome cocktails and the hot tub. The scenery around their home is absolutely beautiful. This was our second time staying at their historic church home. We’ll be back!"
+      }, {
         "reviewId" : "1297901312788651010",
         "date" : [ 2024, 11, 25 ],
         "snippet" : "Peaceful and serene environment! Loved the hot tub and outdoor fireplace with tv above. The covered deck makes it usable during inclement weather as well. Comfortable bed and well appointed space.\nWould definitely stay there again!"
+      }, {
+        "reviewId" : "1484949249551318185",
+        "date" : [ 2025, 8, 10 ],
+        "snippet" : "Wow! So much attention to detail! The nicest Airbnb we’ve ever stayed at! The pictures don’t do it justice. [HOST] gave us lots of great suggestions for restaurants. And we got to meet their adorable pups! We walked to bars and nightlife and hung in the hot tub every night. The…"
+      }, {
+        "reviewId" : "1581366280044411490",
+        "date" : [ 2025, 12, 21 ],
+        "snippet" : "We really enjoyed our stay! We had an amazing time using the amenities. The hosts were very friendly and responsive! Would love to stay here again!"
+      }, {
+        "reviewId" : "1655295743377522148",
+        "date" : [ 2026, 4, 2 ],
+        "snippet" : "imagine 2 people won the national attention-to-detail competition, and then created an airbnb. ive never stayed somewhere that felt so accommodating before. water in a bedside carafe? eye mask? after shower bath robe? i stayed here to get away and refresh, and this was exactly…"
+      }, {
+        "reviewId" : "1318943812970055306",
+        "date" : [ 2024, 12, 24 ],
+        "snippet" : "You can't beat the location and very cool homey setting in a unique church turned home. The mix of old charm and modern amenities, comfy bedding and coffee bar is top notch. Honestly 4-6 minutes to shopping and bar and dining. You can't beat it! I wish it had been warmer to use…"
+      }, {
+        "reviewId" : "1363239203506301506",
+        "date" : [ 2025, 2, 23 ],
+        "snippet" : "Our hosts were incredibly thoughtful, responsive, and considerate during our short weekend stay. Even though we were staying a guest room while they were also home, the private entrance to the space and clever details such as the noise canceling fans made us feel as if we had a…"
+      }, {
+        "reviewId" : "1509588605421268232",
+        "date" : [ 2025, 9, 13 ],
+        "snippet" : "Wonderful location - the space is opened to be shared to the main house but totally private.\nI especially enjoyed the mini bar / coffee.\n[HOST] was a wonderful host - will DEF stay again."
       } ]
     } ],
     "abstained" : false,
     "abstainReason" : null,
-    "latencyMs" : 1184
+    "latencyMs" : 1396
   },
   "trace" : {
     "bestDistance" : 0.7793197631368233,
@@ -2992,10 +3033,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 823
+    "latencyMs" : 902
   },
   "trace" : {
-    "bestDistance" : 0.817877315456195,
+    "bestDistance" : 0.8179547158921063,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -3020,10 +3061,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 775
+    "latencyMs" : 871
   },
   "trace" : {
-    "bestDistance" : 0.7014768832554834,
+    "bestDistance" : 0.7014533325626513,
     "ftsHits" : 3,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -3048,10 +3089,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 722
+    "latencyMs" : 848
   },
   "trace" : {
-    "bestDistance" : 0.7824744194804474,
+    "bestDistance" : 0.7824868395060108,
     "ftsHits" : 8,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -3076,10 +3117,10 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 603
+    "latencyMs" : 1069
   },
   "trace" : {
-    "bestDistance" : 0.7221436741480249,
+    "bestDistance" : 0.7221577969672435,
     "ftsHits" : 0,
     "excerpts" : 8,
     "preAbstained" : false,
@@ -3104,7 +3145,7 @@
     "claims" : [ ],
     "abstained" : true,
     "abstainReason" : "model_abstained",
-    "latencyMs" : 1043
+    "latencyMs" : 1068
   },
   "trace" : {
     "bestDistance" : 0.7683915631337153,

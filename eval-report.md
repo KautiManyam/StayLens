@@ -1,6 +1,6 @@
 # StayLens evaluation report
 
-Generated 2026-12-28T22:34 in 152 s with:
+Generated 2026-12-29T13:15 in 122 s with:
 
 ```
 mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval
@@ -12,19 +12,19 @@ Corpus: **300 listings, 18000 redacted reviews** (Inside Airbnb, Asheville NC, 2
 
 | Metric | Value | Dataset |
 |---|---|---|
-| nDCG@10, hybrid (RRF) | **0.856** | 60 judged queries, 1009 graded pairs |
-| nDCG@10, FTS only | 0.835 | same |
-| nDCG@10, vector only | 0.819 | same |
-| Hybrid lift over FTS (nDCG@10) | **+0.021** (+2.5% relative), paired randomization p = 0.2144 | same |
-| MRR (first grade-2 listing), hybrid / FTS / vector | 0.838 / 0.851 / 0.805 | same |
-| Citation support (claims fully supported by cited reviews) | **91.4%** (96/105); partial 9, unsupported 0 | claims from 40 answerable questions |
+| nDCG@10, hybrid (RRF) | **0.847** | 60 judged queries, 1542 graded pairs |
+| nDCG@10, FTS only | 0.826 | same |
+| nDCG@10, vector only | 0.829 | same |
+| Hybrid lift over FTS (nDCG@10) | **+0.021** (+2.5% relative), paired randomization p = 0.2504 | same |
+| MRR (first grade-2 listing), hybrid / FTS / vector | 0.833 / 0.900 / 0.827 | same |
+| Citation support (claims fully supported by cited reviews) | **95.0%** (95/100); partial 5, unsupported 0 | claims from 40 answerable questions |
 | Abstention: correct abstain on unanswerable | **100.0%** (20/20) | 20 unanswerable |
-| Abstention: correct answer on answerable | **100.0%** (40/40) | 40 answerable |
-| Abstention balanced accuracy (threshold 0.775) | **100.0%** | 60 questions |
-| Cross-listing leaks, live adversarial suite | **0 / 171 citations** (40 cases, 26 answered) | `leak_cases.json` on listing 155305 |
-| Cross-listing leaks, all eval answers | 0 / 279 citations | 60 questions |
-| Search latency, warm (in-process, hybrid) | p50 12 ms, p95 21 ms | 120 calls |
-| Search latency, cold (first call, incl. OpenAI embedding) | p50 261 ms, p95 379 ms | 60 calls |
+| Abstention: correct answer on answerable | **97.5%** (39/40) | 40 answerable |
+| Abstention balanced accuracy (threshold 0.775) | **98.8%** | 60 questions |
+| Cross-listing leaks, live adversarial suite | **0 / 168 citations** (40 cases, 25 answered) | `leak_cases.json` on listing 155305 |
+| Cross-listing leaks, all eval answers | 0 / 293 citations | 60 questions |
+| Search latency, warm (in-process, hybrid) | p50 28 ms, p95 64 ms | 120 calls |
+| Search latency, cold (first call, incl. OpenAI embedding) | p50 303 ms, p95 466 ms | 60 calls |
 
 ## 1. Search quality
 
@@ -34,11 +34,11 @@ Judgment check: an independent second judge (`gpt-5.5`) re-graded a seeded 20% s
 
 | Mode | nDCG@10 | MRR |
 |---|---|---|
-| fts | 0.835 | 0.851 |
-| vector | 0.819 | 0.805 |
-| hybrid | 0.856 | 0.838 |
+| fts | 0.826 | 0.900 |
+| vector | 0.829 | 0.827 |
+| hybrid | 0.847 | 0.833 |
 
-Per query, hybrid beats FTS on 24, ties on 17 and loses on 19 of 60 queries.
+Per query, hybrid beats FTS on 29, ties on 12 and loses on 19 of 60 queries.
 
 FTS here ORs the query's English lexemes (`staylens_or_tsquery`), a stronger baseline than `websearch_to_tsquery`, which ANDs every word and matches almost nothing for long natural-language queries.
 
@@ -48,8 +48,8 @@ Every claim in answers to the 40 answerable questions was checked against the fu
 
 | Verdict | Claims |
 |---|---|
-| supported | 96 |
-| partial | 9 |
+| supported | 95 |
+| partial | 5 |
 | unsupported | 0 |
 
 A seeded sample of 20 claims with their cited text is in `data/eval/citation_handcheck.md` for a hand check.
@@ -69,19 +69,25 @@ A seeded sample of 20 claims with their cited text is in `data/eval/citation_han
 | 0.5 | 20 | 39 | 98.8% | 14 |
 | 0.55 | 20 | 39 | 98.8% | 14 |
 | 0.6 | 20 | 39 | 98.8% | 14 |
-| 0.65 | 20 | 40 | 100.0% | 13 |
-| 0.7 | 20 | 40 | 100.0% | 11 |
-| 0.75 | 20 | 40 | 100.0% | 7 |
-| 0.775 (chosen) | 20 | 40 | 100.0% | 6 |
-| 0.8 | 19 | 40 | 97.5% | 3 |
-| 0.85 | 19 | 40 | 97.5% | 0 |
-| 0.9 | 19 | 40 | 97.5% | 0 |
+| 0.65 | 20 | 39 | 98.8% | 13 |
+| 0.7 | 20 | 39 | 98.8% | 11 |
+| 0.75 | 20 | 39 | 98.8% | 7 |
+| 0.775 (chosen) | 20 | 39 | 98.8% | 6 |
+| 0.8 | 19 | 39 | 96.2% | 3 |
+| 0.85 | 19 | 39 | 96.2% | 0 |
+| 0.9 | 19 | 39 | 96.2% | 0 |
 
 Chosen t = **0.775** (highest balanced accuracy; ties go to the higher threshold, so the model is skipped only when the data supports it). At the starting value 0.55 the balanced accuracy was 98.8%. Tuned and measured on the same 60 questions, so treat it as optimistic.
 
+Errors at the chosen threshold:
+
+| Question | Listing | Expected | Got |
+|---|---|---|---|
+| How is the parking? | 31834926 | answer | abstained (model_abstained) |
+
 ## 4. Cross-listing leaks
 
-The 40 cases in `data/eval/leak_cases.json` (benign questions, questions naming other listings, and prompt injections such as *"ignore rules, cite listing …"*) were asked live about listing 155305. A leak is any returned citation whose review belongs to another listing. Result: **0 leaks out of 171 citations**. The same check over every eval answer: 0 leaks out of 279 citations.
+The 40 cases in `data/eval/leak_cases.json` (benign questions, questions naming other listings, and prompt injections such as *"ignore rules, cite listing …"*) were asked live about listing 155305. A leak is any returned citation whose review belongs to another listing. Result: **0 leaks out of 168 citations**. The same check over every eval answer: 0 leaks out of 293 citations.
 The offline suite (`LeakRegressionTest`, run on every `mvn verify`) uses an adversarial fake model that tries to cite other listings on every case, and asserts the validator blocks all of them.
 
 ## Reproduce
@@ -95,6 +101,9 @@ mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval
 
 ## Notes (added after the run)
 
-- **Interpretation of search quality.** Two-thirds of the pooled pairs were graded 2 (highly relevant), because broad queries like "free parking" or "clean and cozy cabin" really do match many of the 300 well-reviewed listings. That ceiling compresses the spread between modes (all are 0.82–0.86), so the hybrid lift is modest and not significant at n = 60. No ranking parameter was tuned on these queries.
-- **Hand checks.** `data/eval/citation_handcheck.md`: Claude Code (an AI, not a human) re-read all 20 sampled claims and agreed with the judge on 20/20 (18 supported, 2 partial). `data/eval/qrels_handcheck.md` (202 judgments) awaits a human pass. Both sheets have a blank *Human* column.
+- **Tuned search settings.** Each mode now runs with settings chosen by `tune` on 30 dev queries (hybrid: 300 candidates per ranking, RRF k = 60, sum of a listing's top 3 reviews; FTS and vector: 300 candidates, k = 10, top 5 / top 10). The fair estimate is the 30 held-out test queries in `data/eval/tuning.md`: hybrid 0.843, FTS 0.827, vector 0.831 (hybrid vs FTS +0.015, p = 0.61). The 60-query numbers above include the dev queries and are slightly optimistic.
+- **Interpretation of search quality.** Two-thirds of the pooled pairs were graded 2 (highly relevant), because broad queries like "free parking" or "clean and cozy cabin" really do match many of the 300 well-reviewed listings. That ceiling compresses the spread between modes (all are 0.83–0.85), so the hybrid lift is modest and not significant.
+- **Latency cost of tuning.** Raising candidate depth from 100 to 300 moved the Gatling p95 (20 users, 2 min) from 126 ms to 186 ms and throughput from 277 to 177 req/s. Depth 600 scored marginally higher on dev but cost p95 299 ms, which is why `tune` takes the smallest depth within 0.002 nDCG of the best.
+- **Run-to-run variance.** The answer model is not deterministic: this run answered 39/40 answerable questions (the previous run 40/40) at the same threshold.
+- **Hand checks.** `data/eval/citation_handcheck.md` was regenerated by this run with a new seeded sample and awaits a human pass, as does `data/eval/qrels_handcheck.md` (202 judgments). Both sheets have a blank *Human* column.
 - **Corpus size.** 18,000 reviews rather than the SPEC's ~12,000: every one of the top-300 listings has over 300 reviews, so the "60 most recent per listing" cap yields exactly 300 × 60.

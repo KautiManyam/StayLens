@@ -193,3 +193,28 @@ Measurements:
 - **CI** (`.github/workflows/ci.yml`): green on GitHub for pushes `2051f99` onward (backend `mvn verify` with Testcontainers, frontend `npm ci && npm run build && npm test`, load-test compile).
 - **README:** screenshots from a live headless-Chrome click-through (`docs/screenshots/`), Mermaid architecture, 5-command run, eval table, design decisions, attribution, limitations. `DEMO.md` has the 6 demo flows.
 - Live end-to-end click-through (puppeteer-core against `npm run dev` + backend): search → 12 cards with 96 `<mark>` highlights → listing → "Is it noisy at night?" → 4 citation chips, chip click focuses the cited review → "Is there a hot tub?" → exact abstention text → compare 2 listings on parking → per-column chips and inline snippet. 0 console errors.
+
+### Eval run 2026-12-29T13:05
+
+Command: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval` (full report: `eval-report.md`)
+
+- nDCG@10 hybrid 0.852 / fts 0.826 / vector 0.830 (lift +0.026, p = 0.1745); MRR hybrid 0.842 / fts 0.900 / vector 0.827; 60 queries, 1538 judgments
+- Citation support 92.5% (99/107 claims)
+- Abstention at t = 0.775: unanswerable 20/20 abstained, answerable 40/40 answered (balanced 100.0%)
+- Live leak suite: 0 leaks / 173 citations over 40 cases; eval answers: 0 / 322
+
+### Eval run 2026-12-29T13:15
+
+Command: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval` (full report: `eval-report.md`)
+
+- nDCG@10 hybrid 0.847 / fts 0.826 / vector 0.829 (lift +0.021, p = 0.2504); MRR hybrid 0.833 / fts 0.900 / vector 0.827; 60 queries, 1542 judgments
+- Citation support 95.0% (95/100 claims)
+- Abstention at t = 0.775: unanswerable 20/20 abstained, answerable 39/40 answered (balanced 98.8%)
+- Live leak suite: 0 leaks / 168 citations over 40 cases; eval answers: 0 / 293
+
+### Ranking tuning 2026-12-29
+
+- Added weighted RRF (`Fusion(k, wFts, wVec)`), configurable candidate depth and listing roll-up (`SearchTuning`), and the `tune` CLI: 30/30 dev/test split (seed 2026), ~250 configurations scored on dev, 531 newly surfaced (query, listing) pairs judged with the same judge and rubric, report on test only (`data/eval/tuning.md`).
+- First pick (best dev score) was hybrid depth 600: test 0.851, but Gatling p95 299 ms / 112 req/s. Selection changed to the smallest depth within 0.002 dev nDCG of the best (a dev-only, latency-aware rule) and rerun: hybrid depth 300, k 60, top 3.
+- Held-out test nDCG@10, original → tuned: hybrid 0.837 → 0.843, FTS 0.815 → 0.827, vector 0.799 → 0.831. Hybrid vs FTS +0.015, p = 0.61: tuning helped the baselines most and did not make hybrid significantly better.
+- Gatling (20 users, 120 s) with tuned settings: 23,174 requests, 0 KO, p50 99 / p95 186 / p99 272 ms, 177 req/s.

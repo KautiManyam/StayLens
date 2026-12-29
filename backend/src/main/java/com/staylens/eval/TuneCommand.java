@@ -42,7 +42,8 @@ import java.util.concurrent.Semaphore;
  *   <li>For every configuration in a grid (candidate depth, RRF k and weights, listing roll-up),
  *       rank the dev queries; any top-10 listing not yet in {@code qrels.json} is graded by the same
  *       judge and rubric as {@code judge}, so no configuration is penalised for surfacing new listings.</li>
- *   <li>Choose each mode's best configuration on dev only (ties go to the original, then the cheaper).</li>
+ *   <li>Choose each mode's configuration on dev only: the smallest candidate depth within
+ *       {@link #TOLERANCE} of the best dev nDCG@10, since depth is what costs latency.</li>
  *   <li>Report the chosen and original configurations on the 30 held-out test queries.</li>
  * </ol>
  * Writes {@code data/eval/tuning.md} and the extra judgments into {@code qrels.json}.
@@ -53,6 +54,8 @@ public class TuneCommand implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(TuneCommand.class);
     static final long SPLIT_SEED = 2026;
     static final int K = 10;
+    /** Dev nDCG@10 within this of the best counts as a tie; the cheaper (smaller depth) config wins. */
+    static final double TOLERANCE = 0.002;
 
     private final HybridSearchService search;
     private final JudgeCommand judge;
@@ -119,13 +122,19 @@ public class TuneCommand implements ApplicationRunner {
             devScores.put(m, scored);
         }
 
-        // 2. Choose on dev only. Strictly better than the running best wins, so the original (first)
-        //    keeps ties, and among new configs the earlier (cheaper depth) one does.
+        // 2. Choose on dev only, latency-aware: among configs within TOLERANCE of the best dev nDCG,
+        //    take the smallest depth (depth drives latency), then the higher dev score, then grid
+        //    order (the original comes first, so it keeps exact ties).
         Map<SearchMode, SearchTuning> chosen = new EnumMap<>(SearchMode.class);
         for (SearchMode m : SearchMode.values()) {
-            Scored best = null;
-            for (Scored s : devScores.get(m)) if (best == null || s.mean() > best.mean() + 1e-9) best = s;
-            chosen.put(m, best.tuning());
+            double top = devScores.get(m).stream().mapToDouble(Scored::mean).max().orElseThrow();
+            Scored pick = null;
+            for (Scored s : devScores.get(m)) {
+                if (s.mean() < top - TOLERANCE) continue;
+                if (pick == null || s.tuning().depth() < pick.tuning().depth()
+                        || (s.tuning().depth() == pick.tuning().depth() && s.mean() > pick.mean() + 1e-9)) pick = s;
+            }
+            chosen.put(m, pick.tuning());
         }
 
         // 3. Test: chosen vs original, judged the same way.
@@ -258,8 +267,8 @@ public class TuneCommand implements ApplicationRunner {
                 .formatted(LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES), secs));
         b.append("""
                 **Protocol.** The 60 queries were split once (seed %d) into 30 *dev* and 30 *test* queries. \
-                Every configuration below was scored on dev only; each mode's best dev configuration was then \
-                measured once on test, which played no part in choosing it. FTS and vector get the same \
+                Every configuration below was scored on dev only; each mode's configuration was picked on dev as the smallest candidate depth within %s nDCG of the \
+                best dev score (depth drives latency), then measured once on test, which played no part in choosing it. FTS and vector get the same \
                 search over depth, k and roll-up as hybrid, so the comparison stays fair. Listings a \
                 configuration surfaced that had no judgment yet were graded by the same judge and rubric as \
                 `judge` (%d judgments before, %d after); unjudged still counts as 0.
@@ -267,7 +276,7 @@ public class TuneCommand implements ApplicationRunner {
                 Dev: %s
                 Test: %s
 
-                """.formatted(SPLIT_SEED, judgedBefore, judgedAfter,
+                """.formatted(SPLIT_SEED, TOLERANCE, judgedBefore, judgedAfter,
                 String.join(", ", dev.stream().map(Query::id).toList()),
                 String.join(", ", test.stream().map(Query::id).toList())));
 

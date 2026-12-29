@@ -3,8 +3,8 @@
     "judgeModel" : "gpt-5.4-mini",
     "rubric" : "You grade how well ONE short-term rental listing matches a traveler's search query, using only\nthe listing facts and guest review excerpts provided. Grades:\n  2 = highly relevant: the listing clearly satisfies the query's main need, with explicit support\n      in the reviews or description (e.g. several guests confirm it, or the description states it\n      and no review contradicts it).\n  1 = partially relevant: some evidence for part of the need, weak/indirect evidence, or mixed reports.\n  0 = not relevant: no evidence for the need, or the evidence contradicts it.\nJudge the need, not word overlap. Do not assume features that are not evidenced.\nReturn ONLY JSON: {\"grade\": 0|1|2, \"reason\": \"<one short sentence>\"}",
     "queries" : 60,
-    "pooledPairs" : 1009,
-    "pooling" : "top-10 union of fts, vector, hybrid; unjudged = 0",
+    "pooledPairs" : 1542,
+    "pooling" : "top-10 union of fts, vector, hybrid; unjudged = 0; plus the top-10 of every `tune` configuration on its query split",
     "secondJudge" : {
       "model" : "gpt-5.5",
       "sampled" : 202,
@@ -5060,5 +5060,2670 @@
     "listingId" : 16003488,
     "grade" : 2,
     "reason" : "Guests repeatedly describe it as super affordable, a good value, and a great deal for the price."
+  }, {
+    "queryId" : "q01",
+    "listingId" : 3868910,
+    "grade" : 2,
+    "reason" : "The listing allows pets and multiple guests confirm it has a fenced yard/backyard for dogs."
+  }, {
+    "queryId" : "q01",
+    "listingId" : 18929549,
+    "grade" : 2,
+    "reason" : "The listing is explicitly pet friendly and multiple reviews confirm a fully fenced yard that is great for dogs."
+  }, {
+    "queryId" : "q01",
+    "listingId" : 19326768,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and multiple reviews confirm a fully fenced/small fenced side yard."
+  }, {
+    "queryId" : "q01",
+    "listingId" : 47946151,
+    "grade" : 2,
+    "reason" : "The listing explicitly says pets are allowed and the description and reviews confirm a fully fenced yard for dogs."
+  }, {
+    "queryId" : "q01",
+    "listingId" : 908463326021223147,
+    "grade" : 2,
+    "reason" : "The listing allows pets and multiple reviews confirm the fenced backyard was suitable for dogs."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 12944995,
+    "grade" : 1,
+    "reason" : "It’s clean, quiet, and one review mentions a son and park time, but there’s no clear evidence it’s especially suitable for toddlers."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 13093505,
+    "grade" : 1,
+    "reason" : "The listing has a crib and Pack ’n play, and one review says it was comfortable for mom/dad and one child, but there’s no clear evidence it’s well suited for toddlers specifically."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 24280176,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it worked well for families with toddlers and young boys, and the listing includes a Pack ’n play/travel crib plus family-friendly space."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 24817711,
+    "grade" : 0,
+    "reason" : "The listing is for only 2 guests and has no evidence of toddler-friendly features or suitability for a family with young children."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 32301460,
+    "grade" : 2,
+    "reason" : "Guests describe it as family-friendly, spacious, and several reviews mention kids enjoying the hot tub and the home working well for families."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 36550199,
+    "grade" : 2,
+    "reason" : "Reviews mention stays with toddlers and small children, plus a crib, outdoor playground, and plenty of family-friendly space."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 47405082,
+    "grade" : 1,
+    "reason" : "Guests mention family stays, but there is no explicit evidence that it is especially suitable for toddlers."
+  }, {
+    "queryId" : "q03",
+    "listingId" : 660702,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is walkable to a local brewery and close to downtown."
+  }, {
+    "queryId" : "q03",
+    "listingId" : 31087353,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is steps from downtown breweries, and multiple reviews confirm it is walkable to breweries."
+  }, {
+    "queryId" : "q04",
+    "listingId" : 4448604,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the suite as quiet, private, and suitable for getting work done, with a desk/workspace and good Wi‑Fi."
+  }, {
+    "queryId" : "q04",
+    "listingId" : 5481195,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the place as quiet and several mention working remotely there, with a dedicated workspace also listed."
+  }, {
+    "queryId" : "q04",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the place as very quiet and peaceful, and it has a dedicated workspace for remote work."
+  }, {
+    "queryId" : "q04",
+    "listingId" : 35737803,
+    "grade" : 1,
+    "reason" : "It has fast Wi‑Fi and a dedicated workspace, and several reviews describe it as quiet/peaceful, but one review notes road noise so the fit is mixed."
+  }, {
+    "queryId" : "q04",
+    "listingId" : 39577589,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly describe the studio as quiet and peaceful, and one guest says it was nice to get remote work done there."
+  }, {
+    "queryId" : "q05",
+    "listingId" : 6290666,
+    "grade" : 0,
+    "reason" : "The listing has mountain views, but there is no evidence of a hot tub."
+  }, {
+    "queryId" : "q05",
+    "listingId" : 12763722,
+    "grade" : 2,
+    "reason" : "The listing explicitly mentions a hot tub and multiple guests confirm mountain views from the property."
+  }, {
+    "queryId" : "q05",
+    "listingId" : 27156940,
+    "grade" : 1,
+    "reason" : "The listing clearly has a private hot tub, but the views are of downtown and trees rather than explicit mountain views."
+  }, {
+    "queryId" : "q05",
+    "listingId" : 732570591669613613,
+    "grade" : 1,
+    "reason" : "The listing clearly has a hot tub, but there is no explicit evidence that it offers mountain views."
+  }, {
+    "queryId" : "q06",
+    "listingId" : 46562220,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes a private hot tub, and multiple guests confirm it was a major highlight."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 4 miles from a Blue Ridge Parkway entrance, and a review confirms Parkway access is just a few miles away."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 8443279,
+    "grade" : 1,
+    "reason" : "Guests confirm easy access to downtown and nearby attractions, but there is no explicit evidence it is close to the Blue Ridge Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 12543684,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is close to the Blue Ridge Parkway, including only one mile from an entrance and easy on for the Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 12944995,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 5 minutes from the Blue Ridge Parkway, and multiple guests confirm the proximity."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is close to the Blue Ridge Parkway and offer quick drives there."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 21013638,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 4 miles from the Blue Ridge Parkway, and multiple reviews confirm easy access to the Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 22486185,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it is “very close to the Blue Ridge Parkway,” and no review contradicts this."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 29902436,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly say it is close to the Blue Ridge Parkway and hiking there."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 32424479,
+    "grade" : 1,
+    "reason" : "A review says it was “part of the Blue Ridge Parkway,” but there is no clear evidence it is actually close to the Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 38101783,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is conveniently located near the Blue Ridge Parkway, and multiple guests confirm it."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 40087092,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the place is close to the Blue Ridge Parkway, and other reviews support its convenient East Asheville location."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 46277556,
+    "grade" : 2,
+    "reason" : "The listing explicitly says the Blue Ridge Parkway is a 10 minute drive away, and reviews confirm it’s good for visiting the Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 52149843,
+    "grade" : 1,
+    "reason" : "A review says it is close to the Blue Ridge Parkway, but the listing mainly supports proximity to downtown rather than the Parkway."
+  }, {
+    "queryId" : "q07",
+    "listingId" : 721993461963622015,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the stay is close to the Blue Ridge Parkway, which directly matches the query."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 11283225,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention walking trails leading to the Arts District and River Arts District being a short walk/bike ride away."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 15718256,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the listing is walkable or very close to the River Arts District."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 15867765,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the listing is within walking distance of the River Arts District."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 16003488,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it’s an easy walk to the River Arts District and the art district, confirming the location need."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 18017043,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly say it is walkable or a short walk to the River Arts District."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 31186872,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly say it is walkable to the River Arts District."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 34095689,
+    "grade" : 1,
+    "reason" : "Reviews mention it’s near the river and a short trip to downtown, but only indirect evidence supports walking to the River Arts District."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 46277556,
+    "grade" : 1,
+    "reason" : "The listing is clearly walkable to downtown Asheville, but there is no explicit evidence that the River Arts District is within walking distance."
+  }, {
+    "queryId" : "q08",
+    "listingId" : 47330330,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is an easy walk/centrally located for the River Arts District, and the description also notes it is close to the RAD."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 11947108,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is about a mile from Biltmore House, and multiple reviews confirm it is a short drive or close to the Biltmore Estate."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 23285263,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is minutes from and convenient to the Biltmore, so it clearly fits a short drive need."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 24797144,
+    "grade" : 2,
+    "reason" : "The listing explicitly says the Biltmore Estate is a 12-minute drive away, and multiple guests confirm it is an easy, convenient drive to Biltmore."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 29902436,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a 10 minute drive from the Biltmore Estate, and multiple reviews confirm easy access to Biltmore."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 30050870,
+    "grade" : 2,
+    "reason" : "A review explicitly says it is a short drive to Biltmore Estate, and the listing is in Asheville with easy downtown access."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 31693217,
+    "grade" : 1,
+    "reason" : "Reviews suggest it is fairly close to Asheville and attractions, including Biltmore, but there is no explicit evidence that it is a short drive to the Biltmore Estate."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 31902908,
+    "grade" : 1,
+    "reason" : "Reviews confirm a short drive to downtown Asheville, but there is no explicit evidence that Biltmore Estate is a short drive away."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 32415241,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 8 minutes to the Biltmore Estate, and multiple reviews confirm it is a short drive to Biltmore."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 32424479,
+    "grade" : 2,
+    "reason" : "Guests repeatedly confirm it is just minutes or a short drive from the Biltmore Estate/entrance."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 33362049,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say it’s a short drive or easy access to the Biltmore Estate."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 38413800,
+    "grade" : 2,
+    "reason" : "Reviews and description explicitly say it’s about an 8–10 minute or short drive to the Biltmore Estate."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 38849359,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s close to the Biltmore and about a 15-minute drive."
+  }, {
+    "queryId" : "q09",
+    "listingId" : 39577589,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 15 minutes from the Biltmore, and a guest review says it was perfect for a visit to Biltmore Estate."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 4108784,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and reviews describe it as easy to access and comfortable."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 4895765,
+    "grade" : 1,
+    "reason" : "The listing is a lower-level apartment, but guests report quite a few stairs, so it is not clearly accessible or single-level."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 14168464,
+    "grade" : 0,
+    "reason" : "The listing is a second-floor unit with a clawfoot tub/shower and a guest notes a high step, so it does not clearly meet a no-stairs single-level accessibility need."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 15510852,
+    "grade" : 1,
+    "reason" : "The listing is accessible and walkable downtown, but there is no explicit evidence that it has no stairs or is single level."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 16977918,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and no review contradicts that or suggests stairs are required."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 17157429,
+    "grade" : 1,
+    "reason" : "The listing is an apartment in a first-floor home, but reviews mention steps, stairs, and hills, so it is not clearly single-level or stair-free."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 17591050,
+    "grade" : 0,
+    "reason" : "Reviews mention stairs and the house being an old multi-level home, so it does not fit a no-stairs single-level accessible need."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 17634705,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and reviews describe easy access, a bottom-floor space with a no-step shower."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 20473937,
+    "grade" : 0,
+    "reason" : "The listing is an upper-floor home with a beautiful staircase, and reviews mention stairs, so it does not fit a no-stairs single-level need."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "The listing is a single-level home, but it is explicitly in a basement with steep/inclined access, so it does not clearly satisfy no-stairs accessibility."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 26910515,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and reviews confirm handicap/wheelchair accessibility with ramps and no stair barriers."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 26954553,
+    "grade" : 1,
+    "reason" : "The listing appears to be a single-level cottage, but there is no explicit evidence that it is fully accessible or stair-free."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 28466957,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and reviews say it was easy to access with no contradicting stairs concerns."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 32851430,
+    "grade" : 0,
+    "reason" : "Reviews mention steep driveway, broken/uneven steps, and awkward steps inside, so it is not supported as no-stairs or single-level accessible."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 39811858,
+    "grade" : 1,
+    "reason" : "It is a lower-level basement apartment with easy entrance and separate access, but there is no explicit evidence that it is fully single-level or stair-free."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 49900559,
+    "grade" : 1,
+    "reason" : "The listing says it is a single level home, but reviews mention a basement unit with a steep driveway and steps, so accessibility/no-stairs is only partly supported."
+  }, {
+    "queryId" : "q10",
+    "listingId" : 52149843,
+    "grade" : 0,
+    "reason" : "The reviews explicitly say the home is multi-level and has stairs to the entrance, which conflicts with a single-level, no-stairs need."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 155305,
+    "grade" : 1,
+    "reason" : "It’s a private cottage for two in a walkable, lively area, but there’s no clear evidence it’s especially suited to a couples’ getaway."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 7674957,
+    "grade" : 1,
+    "reason" : "The home is private and has a hot tub/pool, which can suit a couple’s getaway, but it is also marketed for larger groups and family stays rather than specifically couples."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 11609580,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is great for a couples getaway and describe a quiet, private, comfortable space."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 15371871,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly call it a great, cozy, romantic getaway for couples."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 16977918,
+    "grade" : 2,
+    "reason" : "Reviews consistently describe it as a peaceful, cozy, secluded getaway that couples enjoyed, while still being close to town."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s great for a couple and mention a quiet, private, comfortable stay for partners."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 19101996,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe it as perfect for a couples retreat and honeymoon getaway."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 22486185,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say it is perfect for couples or two people and a romantic getaway, with a private hot tub and cozy setting."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe it as a perfect couples getaway with privacy and a relaxing hot tub."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 25251626,
+    "grade" : 1,
+    "reason" : "The listing seems quiet, private, and comfortable for a small trip, but there’s no explicit evidence it’s especially ideal for a couples’ getaway."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 27853519,
+    "grade" : 2,
+    "reason" : "The listing explicitly says “Couples getaway,” and reviews describe a quiet, peaceful stay ideal for relaxing together."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 30853857,
+    "grade" : 2,
+    "reason" : "Reviews describe it as perfect for two people, quiet, cozy, and ideal for a couple’s stay."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 31087353,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as a perfect couples getaway with a cozy bed, balcony/patio, and walkable downtown location."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 32851430,
+    "grade" : 1,
+    "reason" : "The listing sounds peaceful and relaxing, but there is no explicit evidence it is especially suited to a couples' getaway."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 38448857,
+    "grade" : 2,
+    "reason" : "Guests describe it as a perfect getaway for two, and one review specifically says the couple enjoyed the privacy and quietness."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 47405082,
+    "grade" : 1,
+    "reason" : "The cabin is cozy, private, and well-liked for getaways, but there is no explicit evidence that it is especially suited to couples beyond a few pair stays."
+  }, {
+    "queryId" : "q11",
+    "listingId" : 49232318,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as a private, cozy getaway and specifically mention stays by couples/anniversary trips."
+  }, {
+    "queryId" : "q12",
+    "listingId" : 25518066,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention a fire pit and using it for s’mores and chilling."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 483384,
+    "grade" : 2,
+    "reason" : "A review explicitly says the wifi was reliable and fast, and the listing also includes Wifi and Ethernet connection."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 12543684,
+    "grade" : 1,
+    "reason" : "The listing says it has wifi, but there is no evidence it is fast or that guests specifically experienced fast internet."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 17591050,
+    "grade" : 1,
+    "reason" : "Wifi is available and one guest noted a Wi‑Fi failure was quickly resolved, but there is no evidence that it is fast."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 20801691,
+    "grade" : 2,
+    "reason" : "The listing includes WiFi, and a guest specifically says it was good for video meetings."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 25135803,
+    "grade" : 2,
+    "reason" : "A guest explicitly said the wifi was fast, and the listing includes wifi."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 32301460,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes Wifi, and multiple reviews confirm the stay was comfortable and well-suited, with no contrary evidence."
+  }, {
+    "queryId" : "q13",
+    "listingId" : 50304584,
+    "grade" : 2,
+    "reason" : "The listing explicitly advertises fast wifi at 344 Mbps, and multiple reviews confirm the WiFi is fast."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 5481195,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free street parking and free driveway parking, and reviews confirm parking was a plus."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 7947839,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free street parking, and reviews also confirm parking was easy/free."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 11609580,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free parking on premises and free street parking, and reviews confirm easy off-street parking."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 12286328,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free street parking and free parking on premises, and reviews confirm easy/free parking."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 15091721,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free parking on premises, and multiple guests confirm parking was easy or available."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 16003488,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free parking on premises, and reviews repeatedly confirm parking is available and convenient."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 17826503,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free street parking and free parking on premises, though one review notes parking was tricky."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 23285263,
+    "grade" : 2,
+    "reason" : "The listing explicitly says free parking on premises, and reviews also mention parking and check-in details."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 24098735,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it includes one free parking space and guests repeatedly confirm the parking spot."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 31407515,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free street parking and free parking on premises, and reviews confirm parking was convenient and free."
+  }, {
+    "queryId" : "q14",
+    "listingId" : 43615196,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free parking on premises, and multiple reviews confirm free onsite parking and easy parking."
+  }, {
+    "queryId" : "q15",
+    "listingId" : 483384,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the cottage as clean and cozy, which directly matches the query."
+  }, {
+    "queryId" : "q15",
+    "listingId" : 20855873,
+    "grade" : 1,
+    "reason" : "The listing is clearly clean and cozy, but it is an apartment in downtown Asheville rather than an actual cabin."
+  }, {
+    "queryId" : "q15",
+    "listingId" : 32819433,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the place as clean and cozy, so it clearly matches the query."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 3220474,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the place as quiet, peaceful, and in a quiet neighborhood/woods, with no signs of nighttime traffic noise."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the cottage as quiet, peaceful, and serene, with no mention of traffic noise at night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 15647883,
+    "grade" : 1,
+    "reason" : "Some guests found it quiet, but others reported loud nearby music and bar noise at night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 16476358,
+    "grade" : 1,
+    "reason" : "Guests describe the area as quiet and peaceful, but there is also mention of some traffic in the neighborhood, so low nighttime traffic is only partially supported."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Guests describe it as very quiet and private, with one noting only a bit of traffic noise that did not keep them up."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 20131746,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the cottage and neighborhood as very quiet, with no traffic noise reported at night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 20504787,
+    "grade" : 1,
+    "reason" : "Many reviews describe it as quiet and peaceful, but one review says it is not a very quiet area, so nighttime traffic noise is not clearly ruled out."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 23451262,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe the cottage as very quiet with no cars heard all night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 26038824,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the place as quiet, peaceful, and in a quiet neighborhood, with no indication of traffic noise at night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 31493518,
+    "grade" : 1,
+    "reason" : "Guests describe it as quiet and peaceful, but there is no explicit evidence about nighttime traffic noise."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 45765329,
+    "grade" : 2,
+    "reason" : "Multiple reviews say it is quiet, peaceful, and away from traffic and noise at night."
+  }, {
+    "queryId" : "q16",
+    "listingId" : 52149843,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the home as quiet at night in a peaceful neighborhood, with no indication of traffic noise."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 2072026,
+    "grade" : 2,
+    "reason" : "A guest explicitly reports reliable internet for video calls, and the listing includes Wi‑Fi and Ethernet connection."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 2411109,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers high speed Wi‑Fi and Ethernet, and no reviews suggest connection problems."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 3220474,
+    "grade" : 2,
+    "reason" : "The listing explicitly advertises fast wifi at 551 Mbps, and reviews describe the space as quiet and easy to use, supporting reliable all-day video calls."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 6290666,
+    "grade" : 1,
+    "reason" : "Guests report good wi-fi and remote work, but one review says they had to rely on a hotspot, so reliable all-day video calls are not clearly supported."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 7674957,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi, but there’s no explicit evidence it is stable enough for all-day video calls without dropping."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 12848084,
+    "grade" : 1,
+    "reason" : "The listing has Wifi and a dedicated workspace, but there’s no evidence it can reliably handle video calls all day without drops."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 14751215,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi, but there’s no evidence it’s strong or reliable enough for all-day video calls without dropping."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 17403585,
+    "grade" : 2,
+    "reason" : "The listing explicitly has Wifi and multiple reviews describe it as quiet and suitable for staying in, suggesting it can support video calls."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 17634705,
+    "grade" : 1,
+    "reason" : "It has Wi‑Fi and a dedicated workspace, but there’s no evidence the connection is reliable enough for all-day video calls."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 18918238,
+    "grade" : 1,
+    "reason" : "The listing has WiFi and a dedicated workspace, but there is no explicit evidence that the connection is reliable enough for all-day video calls without dropping."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 20454654,
+    "grade" : 0,
+    "reason" : "The listing and reviews mention location and quietness, but provide no evidence of reliable internet or connection quality for all-day video calls."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 20456656,
+    "grade" : 1,
+    "reason" : "The listing has wifi and a dedicated workspace, but there’s no explicit evidence it’s reliable enough for video calls all day without dropping."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 23523473,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi and a dedicated workspace, but there’s no evidence it’s reliable enough for all-day video calls without drops."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 25135803,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi and a dedicated workspace, but there’s no evidence it stays reliable enough for video calls all day."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 31493518,
+    "grade" : 1,
+    "reason" : "The listing has WiFi and several guests describe it as quiet and suitable for work, but there is no explicit evidence of a highly reliable connection for all-day video calls."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 31693217,
+    "grade" : 0,
+    "reason" : "There is WiFi listed, but no evidence it is reliable enough for all-day video calls without dropping."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 38101783,
+    "grade" : 2,
+    "reason" : "The listing explicitly advertises fast Wi‑Fi (267 Mbps), and reviews mention reliable host help with the TV signal but no recurring internet problems."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 38448857,
+    "grade" : 1,
+    "reason" : "The listing has WiFi and a dedicated workspace, but there’s no evidence it stays reliable enough for all-day video calls without drops."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 38597290,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi and a quiet setting, but there is no explicit evidence that the connection is reliable enough for video calls all day."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 43912375,
+    "grade" : 2,
+    "reason" : "Guests specifically say the internet was good for work, and nothing suggests connection problems."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 44018348,
+    "grade" : 1,
+    "reason" : "The listing has Wifi and Ethernet connection, but there is no evidence it supports all-day video calls without connection problems."
+  }, {
+    "queryId" : "q17",
+    "listingId" : 575371354475994344,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers fast wifi (345 Mbps), and a guest specifically praised the fast internet for work."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 7418991,
+    "grade" : 1,
+    "reason" : "The studio seems cozy and suitable for a couple, but there is no explicit evidence it is set up for a romantic anniversary trip."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 8193368,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention anniversary getaways with romantic touches like prosecco, wine, truffles, hot tub, and a cozy private setting."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 12763722,
+    "grade" : 1,
+    "reason" : "The listing looks cozy and scenic with a hot tub and fire pit, which could suit a romantic trip, but there is no explicit evidence it is geared toward anniversaries or romance."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 15867765,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe it as a romantic getaway and perfect for an anniversary-style trip with a beautiful, quiet, unique setting."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 16977918,
+    "grade" : 2,
+    "reason" : "The cabin is quiet, cozy, and romantic-feeling, with reviews describing it as a perfect relaxing getaway close to downtown."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 17591050,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention celebrating anniversaries here, and the cozy, charming home/location fit a romantic getaway."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 19561946,
+    "grade" : 1,
+    "reason" : "The listing is centrally located and walkable, which fits a getaway, but there is no explicit evidence of romantic or anniversary-specific features."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 20268605,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention anniversary, honeymoon, proposal, and wedding stays, showing it is well suited for a romantic trip."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe it as a romantic couples getaway and one review mentions celebrating an anniversary with serenity and a hot tub."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 23739741,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention an anniversary stay and describe the home as luxurious, peaceful, and great for a weekend away."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 24894370,
+    "grade" : 2,
+    "reason" : "Guests describe it as private, quiet, cozy, and a perfect romantic/anniversary getaway with a special gift left for one anniversary stay."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 24916446,
+    "grade" : 1,
+    "reason" : "The listing seems peaceful and cozy with a patio, but there is no explicit evidence it is especially suited to a romantic anniversary trip."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 26276337,
+    "grade" : 2,
+    "reason" : "The cabin is explicitly described and reviewed as a cozy, private, romantic-feeling getaway with hot tub, views, and couple-friendly stays."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 27156940,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is romantic and several reviews mention anniversary and honeymoon stays with couples enjoying the hot tub and downtown access."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 36727850,
+    "grade" : 1,
+    "reason" : "The listing feels cozy and romantic with a fireplace, porch, and thoughtful touches, but there’s no explicit evidence it is geared toward anniversary stays."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 38597290,
+    "grade" : 2,
+    "reason" : "Guests specifically describe it as ideal for anniversaries and a romantic, quiet getaway with privacy, views, and a firepit."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 41452911,
+    "grade" : 1,
+    "reason" : "The listing looks cozy and private for two, but there is no explicit evidence it is especially suited to a romantic anniversary trip."
+  }, {
+    "queryId" : "q18",
+    "listingId" : 43256573,
+    "grade" : 1,
+    "reason" : "The cabin sounds peaceful and romantic enough for a getaway, but there is no explicit evidence of anniversary-specific or especially couple-focused amenities."
+  }, {
+    "queryId" : "q19",
+    "listingId" : 17861930,
+    "grade" : 0,
+    "reason" : "The listing is downtown Asheville, but there is no evidence it is in West Asheville specifically."
+  }, {
+    "queryId" : "q19",
+    "listingId" : 18784621,
+    "grade" : 1,
+    "reason" : "The listing is clearly walkable to downtown restaurants and bars, but the evidence points to downtown Asheville rather than specifically West Asheville."
+  }, {
+    "queryId" : "q19",
+    "listingId" : 36241169,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say it is walkable to restaurants and bars in West Asheville/Haywood Rd."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 4994407,
+    "grade" : 1,
+    "reason" : "It feels quiet, remote, and somewhat secluded in the mountains, but it is also explicitly close to downtown Asheville rather than clearly in the woods."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 12144656,
+    "grade" : 1,
+    "reason" : "The listing is peaceful and wooded with wildlife, but it is also close to downtown, so it only partially fits a secluded cabin in the woods."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as secluded, tucked in the woods, and surrounded by a quiet wooded setting."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly confirm it is quiet, secluded, and tucked away in the woods with trails nearby."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 31241544,
+    "grade" : 1,
+    "reason" : "The listing has a secluded, wooded feel with mountain views, but it is also close to downtown and not clearly a true cabin deep in the woods."
+  }, {
+    "queryId" : "q20",
+    "listingId" : 31460257,
+    "grade" : 1,
+    "reason" : "The listing is private, quiet, and on a hill with a secluded feel, but it is a studio near town rather than an explicit cabin in the woods."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 12144656,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention enjoying coffee on the porch in the mornings, which strongly matches the query."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 15867765,
+    "grade" : 1,
+    "reason" : "The listing has a porch/back porch and guests praise it for coffee, but there’s no explicit evidence of rocking chairs."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 23859316,
+    "grade" : 1,
+    "reason" : "The listing has a screened porch and guests mention coffee on it, but there’s no evidence of rocking chairs."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 24280176,
+    "grade" : 1,
+    "reason" : "Guests mention a porch/deck and enjoying coffee there, but there’s no evidence of rocking chairs."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 24396068,
+    "grade" : 1,
+    "reason" : "The listing has porches and guests mention morning coffee there, but there’s no evidence of rocking chairs specifically."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 24945996,
+    "grade" : 0,
+    "reason" : "No evidence of a porch or rocking chairs; reviews only mention peaceful coffee mornings and sitting on a couch."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 32607516,
+    "grade" : 0,
+    "reason" : "The listing mentions a porch/patio, but there is no evidence of rocking chairs specifically."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 36727850,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a screened/back porch for coffee or morning drinks, though rocking chairs are not explicitly confirmed."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 44018348,
+    "grade" : 1,
+    "reason" : "The listing has a patio/balcony and a front porch, but there is no evidence of rocking chairs or that it suits morning coffee specifically."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 45765329,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention sitting on the porch and drinking coffee in the morning, matching the query well."
+  }, {
+    "queryId" : "q21",
+    "listingId" : 642676199912839483,
+    "grade" : 1,
+    "reason" : "The listing has a patio, outdoor furniture, hammock chairs, and coffee setup, but no evidence of a porch with rocking chairs."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 660702,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the kitchen as fully equipped and well stocked, clearly supporting cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 840696,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the kitchen is well equipped, well stocked, or fully stocked for cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 4241484,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe a full, well-stocked kitchen with everything needed for cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 5696919,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe a well stocked kitchen for cooking, and the listing includes cooking basics plus standard kitchen appliances."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 20663042,
+    "grade" : 1,
+    "reason" : "The listing has a kitchen and some cooking basics, but there is no clear evidence it is well stocked for cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 23285263,
+    "grade" : 1,
+    "reason" : "There is some kitchen equipment and a review mentions an actual kitchen, but the evidence is weak and doesn’t clearly show it is well stocked for cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 23451262,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the kitchen is well stocked and has everything needed for cooking meals."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 31460257,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe the kitchen as well stocked and the listing says the kitchenette is fully equipped."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly say the kitchen is well stocked and has cooking essentials, and guests confirm cooking meals there."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 11947108,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention hiking, DuPont trails and waterfalls, and easy access to hiking and the Blue Ridge Parkway."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 16476358,
+    "grade" : 1,
+    "reason" : "The listing is near hiking trails and several reviews confirm that, but there is no evidence it is near waterfalls."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 18521819,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention hiking opportunities nearby and easy access to Blue Ridge Parkway, with some noting many hiking trails within driving distance."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 18918238,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say it’s close to hiking trails and easy to access waterfalls/Blue Ridge Parkway hiking areas."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 21631995,
+    "grade" : 1,
+    "reason" : "Guests mention the Appalachian Trail and a walking trail, but there is no explicit evidence of nearby waterfalls."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 23343151,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville hiking access and the Blue Ridge Parkway, but waterfalls are not explicitly mentioned."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 27156940,
+    "grade" : 1,
+    "reason" : "Guests mention hiking and nearby trail recommendations, but there is no explicit evidence that the listing is near hiking trails or waterfalls."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 31834926,
+    "grade" : 1,
+    "reason" : "Reviews mention it is near hiking trails and the Blue Ridge Parkway, but there is no explicit evidence of waterfalls."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 33665924,
+    "grade" : 2,
+    "reason" : "Reviews mention proximity to hiking trails and access to outdoor attractions, with several guests using it as a base for exploring."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 38796139,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention close hiking trails, and the listing is in a mountainous area near the Blue Ridge Parkway."
+  }, {
+    "queryId" : "q23",
+    "listingId" : 39487580,
+    "grade" : 1,
+    "reason" : "Reviews mention nearby hiking trails and outdoor adventures, but waterfalls are not evidenced."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 3084395,
+    "grade" : 1,
+    "reason" : "Reviews mention a tight/steep mountain drive and tricky access, but it is not explicitly described as a steep driveway."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 20454654,
+    "grade" : 1,
+    "reason" : "Reviews confirm a very tight/narrow driveway, but they do not clearly indicate it is steep."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 22486185,
+    "grade" : 2,
+    "reason" : "A guest specifically mentions the parking spot is at the top of a steep driveway, directly matching the query."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 22984192,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly mention a gravel hill/driveway that is steep or challenging."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 31834926,
+    "grade" : 1,
+    "reason" : "Reviews mention a long private driveway and having to back down it, but steepness is not explicitly confirmed."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the home is up a steep driveway."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 45892156,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a steep drive/hill and steep access to the property."
+  }, {
+    "queryId" : "q24",
+    "listingId" : 49232318,
+    "grade" : 2,
+    "reason" : "A guest explicitly mentions a steep driveway, confirming the query."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 6724476,
+    "grade" : 0,
+    "reason" : "No review or description mentions winter road conditions or whether a regular car can handle the driveway in snow/ice."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 16977918,
+    "grade" : 1,
+    "reason" : "Guests say the road/driveway is steep, winding, and rough, but there’s no explicit winter or regular-car confirmation."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 31241544,
+    "grade" : 1,
+    "reason" : "Reviews mention a steep driveway and one winter stay with an SUV, but there’s no clear evidence the road is fine for a regular car in winter."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 31834926,
+    "grade" : 1,
+    "reason" : "There is evidence of a shoveled driveway and private road/driveway, but no clear confirmation that a regular car can handle the road in winter."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 34095689,
+    "grade" : 0,
+    "reason" : "No listing fact or review mentions winter road conditions or whether a regular car can make the drive."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 38101783,
+    "grade" : 1,
+    "reason" : "One review says the driveway was too steep and slippery in snowy/icy weather, though walking up from the road was possible."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 38849359,
+    "grade" : 1,
+    "reason" : "Reviews mention a driveway and winter weather, but there is no explicit evidence that the road is reliably fine for a regular car in winter."
+  }, {
+    "queryId" : "q25",
+    "listingId" : 45765329,
+    "grade" : 0,
+    "reason" : "There is no information about winter road conditions or whether a regular car can access the house safely."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 1332684,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly describe the bed as comfortable and the stay as restful/comfortable."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 4241484,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly confirm very comfortable beds and a great, restful stay."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 4394670,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly say the bed was comfortable and they slept well in this quiet, cozy place."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 5481195,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly describe the bed as comfortable and mention great sleep or a very peaceful stay."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 16003488,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly mention a very comfortable/comfy bed and quiet, great sleep conditions."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 16810083,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly praise the bed as comfortable and mention a great night’s sleep."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly say the bed is very comfy/comfortable and report great sleep-friendly comfort."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 22063379,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe a comfortable bed, memory foam mattress, and sleeping well with white noise/quiet conditions."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the beds are extremely comfortable and that guests slept well or had a great night’s sleep."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 24916446,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a comfortable bed and super comfy bed, with guests saying they slept well in a peaceful, quiet space."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 26954553,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly say the bed is very comfortable and they slept well, supporting great sleep."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 32851430,
+    "grade" : 2,
+    "reason" : "Guests explicitly say the beds were comfortable and the stay was good for sleeping."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 34095689,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly say the beds were very comfortable and the stay was comfortable overall."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 35079780,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the bed as comfy and the stay as very comfortable, cozy, and quiet, indicating good sleep conditions."
+  }, {
+    "queryId" : "q26",
+    "listingId" : 38448857,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the bed was comfortable/comfy and the stay was peaceful and quiet."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 155305,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes a keypad, self check-in, and reviews confirm check-in was easy."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 660702,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a keypad, and multiple guests say check-in was easy, supporting easy self check-in."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 4448604,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a smart lock, and guests repeatedly report easy, clear check-in and access."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 12286328,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a keypad and self check-in, and multiple guests confirm easy check-in/check-out."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 17403585,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention easy, straightforward check-in and the front-door keypad, which supports self check-in with a keypad."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 22095619,
+    "grade" : 1,
+    "reason" : "Guests report very easy/simple check-in, but there is no explicit evidence that it uses a keypad."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes a keypad and self check-in, and guests confirm check-in was easy with the keypad."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 26954553,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers self check-in and a keypad, and reviews confirm easy check-in with clear instructions."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 27566298,
+    "grade" : 2,
+    "reason" : "The listing explicitly says guests self check in and includes a keypad, and reviews confirm the check-in is super easy and seamless."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 32301460,
+    "grade" : 2,
+    "reason" : "The listing has a smart lock and multiple reviews say check-in/self check-in was easy and smooth."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 32851430,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers self check-in and a smart lock, and reviews say check-in was easy and smooth."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 38817764,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers self check-in and a smart lock, which strongly supports easy keypad-style entry."
+  }, {
+    "queryId" : "q27",
+    "listingId" : 43557709,
+    "grade" : 1,
+    "reason" : "The listing has a smart lock and a keypad code, but reviews show check-in can require an app and setup, so self check-in is only partially supported."
+  }, {
+    "queryId" : "q28",
+    "listingId" : 23739741,
+    "grade" : 1,
+    "reason" : "The listing fits a girls’ getaway and friend weekend, but it only sleeps 6 and there’s no evidence it suits a big bachelorette group."
+  }, {
+    "queryId" : "q28",
+    "listingId" : 39811858,
+    "grade" : 0,
+    "reason" : "The listing is for only 3 guests, so it does not fit a big bachelorette group."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 1332684,
+    "grade" : 0,
+    "reason" : "No evidence of a fireplace, and the listing instead only mentions heating."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 5850649,
+    "grade" : 0,
+    "reason" : "The listing mentions central heating but provides no evidence of a fireplace."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 6290666,
+    "grade" : 0,
+    "reason" : "The listing mentions a fire pit and warm living room, but there is no evidence of an indoor fireplace for a winter weekend."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 16810083,
+    "grade" : 0,
+    "reason" : "No fireplace is mentioned in the listing or reviews, so winter fireplace use is not supported."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 18918238,
+    "grade" : 0,
+    "reason" : "The listing mentions a fire pit and hot tub, but there is no evidence of an indoor fireplace for winter use."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "No listing evidence or reviews mention a fireplace, only cozy heating and winter comfort."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 23739741,
+    "grade" : 2,
+    "reason" : "The listing explicitly has an indoor gas fireplace, making it a strong fit for a winter weekend stay."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 25251626,
+    "grade" : 0,
+    "reason" : "No fireplace is mentioned in the listing or reviews, so it does not support a winter-weekend fireplace need."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 38448857,
+    "grade" : 0,
+    "reason" : "The listing has heating but no evidence of a fireplace, indoor or otherwise."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 43580801,
+    "grade" : 2,
+    "reason" : "The listing explicitly has heating and multiple reviews describe it as a cozy cabin perfect for a winter weekend, though no fireplace is mentioned."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 44018348,
+    "grade" : 0,
+    "reason" : "No fireplace is listed or mentioned in reviews, so winter fireplace use is not supported."
+  }, {
+    "queryId" : "q29",
+    "listingId" : 46579429,
+    "grade" : 2,
+    "reason" : "The listing explicitly has an indoor fireplace, and multiple guests mention cozy fireplaces, making it a strong winter-weekend fit."
+  }, {
+    "queryId" : "q30",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "The description and reviews explicitly mention a private deck with beautiful sunset/mountain views."
+  }, {
+    "queryId" : "q30",
+    "listingId" : 32851430,
+    "grade" : 1,
+    "reason" : "Guests mention a great view off the back deck, but there is no explicit evidence that it is a sunset view."
+  }, {
+    "queryId" : "q31",
+    "listingId" : 13093505,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers a Pack ’n play/Travel crib, and guests confirm it accommodates a child, though a high chair is not mentioned."
+  }, {
+    "queryId" : "q31",
+    "listingId" : 36958278,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers both a high chair and a Pack ’n play/travel crib, and a guest review confirms the host provided pack n plays and a baby gate."
+  }, {
+    "queryId" : "q31",
+    "listingId" : 49900559,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers a Pack ’n play/Travel crib, and a guest review confirms it was great for traveling with a little one."
+  }, {
+    "queryId" : "q32",
+    "listingId" : 20241154,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly confirm the home is very kid-friendly with toys, books, bunk beds, and safety gear, and the spacious wooded property gives kids room to run around."
+  }, {
+    "queryId" : "q32",
+    "listingId" : 22511514,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a yard, kid-friendly space, and plenty of room for kids to have their own space and run around."
+  }, {
+    "queryId" : "q32",
+    "listingId" : 36958278,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the kids loved the hot tub and arcade games, and that there was plenty of space for the family to hang out."
+  }, {
+    "queryId" : "q33",
+    "listingId" : 155305,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets, and a review directly says it is dog friendly."
+  }, {
+    "queryId" : "q33",
+    "listingId" : 16566334,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and several reviews confirm it is dog friendly with a fully fenced yard that guests used for their dogs."
+  }, {
+    "queryId" : "q33",
+    "listingId" : 51771518,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and multiple reviews confirm it is very dog friendly with a fenced backyard and dog accommodations."
+  }, {
+    "queryId" : "q33",
+    "listingId" : 721993461963622015,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is pet-friendly and allows pets, and multiple guests confirm it is dog friendly."
+  }, {
+    "queryId" : "q33",
+    "listingId" : 908463326021223147,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and multiple reviews mention dogs and a fenced backyard, confirming it is dog friendly."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 14751215,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the hosts were responsive, helpful, and made the stay feel very welcoming for guests’ dogs."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 14934441,
+    "grade" : 2,
+    "reason" : "A guest specifically said the host was more than welcoming to bring their fur babies, directly matching the pup-friendly welcome."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 17155164,
+    "grade" : 2,
+    "reason" : "Guests specifically said the host accepted dogs and made their puppy feel welcome, which matches the query."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 17591050,
+    "grade" : 0,
+    "reason" : "There is no evidence the host welcomed a pup or allows pets, only that the host was welcoming to human guests."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 20146236,
+    "grade" : 2,
+    "reason" : "Reviews describe the host as friendly, welcoming, kind, and accommodating, and some mention the dogs/pets felt comfortable on the property."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 22511514,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the host made them feel welcome and the place was perfect/welcoming for their dogs and pups."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the place is very dog/pet friendly, with treats, bags, fenced yard, and hosts being attentive and welcoming to pets."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 23558686,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the host was welcoming and made guests feel at home, which strongly supports bringing a pup and feeling welcome."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 27461996,
+    "grade" : 1,
+    "reason" : "The listing is dog friendly and reviews praise the host’s kindness, but there is no explicit evidence that the host specifically made the pup feel welcome."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the host made guests’ dogs feel welcome and was accommodating to them and their pups."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 29204619,
+    "grade" : 0,
+    "reason" : "The listing shows a welcoming host, but there is no evidence that pets were allowed or that a pup was specifically made welcome."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 29208295,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the hosts welcomed guests and their dogs, making them feel right at home."
+  }, {
+    "queryId" : "q34",
+    "listingId" : 31411568,
+    "grade" : 0,
+    "reason" : "There is no evidence the listing is pet-friendly or that the host welcomed a dog."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 1332684,
+    "grade" : 0,
+    "reason" : "The listing is described as being in West Asheville and near downtown, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 13582513,
+    "grade" : 1,
+    "reason" : "The listing is in West Asheville and a review says it is about a 20-minute drive to the airport, which suggests some proximity but not clearly close."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 15530268,
+    "grade" : 0,
+    "reason" : "The listing and reviews mention downtown Asheville, but provide no evidence that it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 17634705,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville and mentions downtown access, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 18521819,
+    "grade" : 0,
+    "reason" : "The listing is described as central North Asheville near downtown, but it provides no evidence that it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 20208429,
+    "grade" : 0,
+    "reason" : "The listing is described as downtown Asheville and reviews mention walkability to downtown, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 20454654,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and only about a 5-minute drive to downtown, but there’s no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 24797144,
+    "grade" : 1,
+    "reason" : "Reviews mention a regional airport and convenient access, but there is no explicit evidence that it is close to the Asheville airport specifically."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 29902436,
+    "grade" : 0,
+    "reason" : "The listing is close to downtown Asheville, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 31493518,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 32415241,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 33217597,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville’s River Arts District near New Belgium, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 36573403,
+    "grade" : 0,
+    "reason" : "The listing is in downtown Asheville, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 41452911,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 44018348,
+    "grade" : 0,
+    "reason" : "The listing is described as near downtown and UNCA, but there is no evidence it is close to the Asheville airport."
+  }, {
+    "queryId" : "q35",
+    "listingId" : 46584746,
+    "grade" : 1,
+    "reason" : "The listing is described as close to AVL and one review says it was conveniently located for Asheville Airport, but there’s no explicit evidence it is close to the airport itself."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 3529241,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes both a washer and a dryer, and a guest review confirms they are available."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 4448604,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free washer and free dryer in-unit, and guests confirm easy access to laundry."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 20663042,
+    "grade" : 0,
+    "reason" : "No washer or dryer is mentioned in the listing details or reviews."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers an in-unit washer and dryer, and a guest review confirms they were useful."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 23285263,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers free washer and free dryer in the building, and a guest review also confirms laundry use."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 26103338,
+    "grade" : 0,
+    "reason" : "There is no evidence of an in-unit washer and dryer, only a laundromat nearby."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 29026930,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes free washer and dryer in-unit, and multiple guests confirm laundry was available and useful."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 31693217,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers a free washer and free dryer in-unit, and a guest confirms it had a washer and dryer."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 32819433,
+    "grade" : 2,
+    "reason" : "The listing explicitly has both a washer and a dryer in the amenities."
+  }, {
+    "queryId" : "q36",
+    "listingId" : 39577589,
+    "grade" : 2,
+    "reason" : "The listing explicitly provides both an in-unit washer and in-unit dryer, and reviews confirm they are available."
+  }, {
+    "queryId" : "q37",
+    "listingId" : 16477857,
+    "grade" : 0,
+    "reason" : "There is evidence of a piano, but no evidence of board games or a record player."
+  }, {
+    "queryId" : "q37",
+    "listingId" : 44299517,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes board games, and reviews mention games provided; however, there is no evidence of a record player."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 3314819,
+    "grade" : 2,
+    "reason" : "The listing explicitly states a private entrance and multiple guests confirm it is private."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 15009504,
+    "grade" : 1,
+    "reason" : "The listing appears to have a separate basement entrance and guests mention using stairs to get in, but a true private entrance is not explicitly stated."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 15568000,
+    "grade" : 2,
+    "reason" : "The listing and reviews clearly describe the yurt as private and secluded, with guests repeatedly confirming a private entrance-like private setting."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 15718256,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a guest entrance behind the house and an “own entrance,” confirming a private entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes a private entrance, and multiple reviews confirm a separate/private entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 20268605,
+    "grade" : 1,
+    "reason" : "Guests describe the stay as private, but there is no explicit evidence of a private entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 22095619,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe the unit as private and mention a private entrance/access."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 22308959,
+    "grade" : 0,
+    "reason" : "There is no evidence that the listing has a private entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the stay had a private entrance, and the listing is for the entire home/apt."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 26753930,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it has a private entrance, and multiple guests confirm the private entrance and private feel."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 27156940,
+    "grade" : 2,
+    "reason" : "Reviews and description indicate a separate, hidden apartment with a private/quiet entrance and lots of privacy."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 27931927,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly describe a private, secluded place, and the room has self check-in with a smart lock."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 31621623,
+    "grade" : 1,
+    "reason" : "The listing is an entire home/apt and seems private, but there is no explicit evidence that it has a separate private entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 39440197,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes a private entrance and multiple reviews describe the stay as private."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 39811858,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it has its own private entrance, and guests confirm separate access/easy entrance."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 40087092,
+    "grade" : 1,
+    "reason" : "The listing has a shared main entrance, so a private entrance is not explicitly provided, though guests say it feels private and easy to enter."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 42831124,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the stay as very private and the description says you get all the privacy of a mountain retreat."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 49900559,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a private entrance and a private downstairs unit, confirming the listing fits this need."
+  }, {
+    "queryId" : "q38",
+    "listingId" : 877551972813715839,
+    "grade" : 1,
+    "reason" : "The listing mentions easy access and self check-in, but there is no explicit evidence of a private entrance."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 155305,
+    "grade" : 1,
+    "reason" : "Reviews describe the cottage as private and tucked away, but it is part of a hostel property and some guests noted sharing-related issues like hot water limits."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 6724476,
+    "grade" : 2,
+    "reason" : "It is an entire home with multiple reviews saying it felt private, quiet, and spacious, so it likely did not feel shared."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 11947108,
+    "grade" : 1,
+    "reason" : "The suite is separate with a locked door and several guests describe it as private, but one review says they were clearly sharing the host’s residence."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 15231248,
+    "grade" : 2,
+    "reason" : "The listing is an entire private suite with a separate entrance, and reviews describe it as quiet and not feeling like a shared space."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 17935396,
+    "grade" : 2,
+    "reason" : "Guests repeatedly said it felt private and like no one else was around, matching the need not to feel like they were sharing the place."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 21631995,
+    "grade" : 1,
+    "reason" : "Most guests describe a private, comfortable stay, but one review says the space was shared with occupants upstairs."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 29208295,
+    "grade" : 1,
+    "reason" : "The studio is described and reviewed as very private, but it is still a private room in a host’s home, so there’s only partial evidence they wouldn’t feel like sharing the place with anyone."
+  }, {
+    "queryId" : "q39",
+    "listingId" : 46584746,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the place as peaceful, private, secluded, and hidden, suggesting it didn’t feel shared with others."
+  }, {
+    "queryId" : "q40",
+    "listingId" : 15091721,
+    "grade" : 1,
+    "reason" : "One review says the walls are thin, but this is only mentioned once and the listing does not otherwise support it."
+  }, {
+    "queryId" : "q40",
+    "listingId" : 16977918,
+    "grade" : 0,
+    "reason" : "No reviews or description mention thin walls, and the listing instead emphasizes quiet and private."
+  }, {
+    "queryId" : "q40",
+    "listingId" : 46584746,
+    "grade" : 0,
+    "reason" : "No evidence suggests thin walls; reviews instead describe the place as quiet with no noise from neighbors."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 2072026,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention hearing footsteps or noise from upstairs, matching the query."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 4394670,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say you can hear the upstairs host/family walking around, matching the query."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 4994407,
+    "grade" : 0,
+    "reason" : "The listing is an entire private home, and there’s no evidence of upstairs neighbors or hearing them walk around."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 12944995,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the upstairs guests were extremely loud and made it hard to relax, matching the query."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 13093505,
+    "grade" : 2,
+    "reason" : "Guests explicitly say the walls are thin and you can hear residents walking around in other parts of the building."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 13206560,
+    "grade" : 2,
+    "reason" : "A guest explicitly mentioned hearing the tenants upstairs, which directly supports the query."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 15009504,
+    "grade" : 2,
+    "reason" : "A review explicitly says you could really hear the people upstairs walking and moving around."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 17095670,
+    "grade" : 0,
+    "reason" : "No review or description indicates you can hear upstairs neighbors walking around, and one review says the building was surprisingly quiet."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 19561946,
+    "grade" : 1,
+    "reason" : "The reviews mention the building can be noisy, but they do not specifically confirm hearing upstairs neighbors walking around."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 23451262,
+    "grade" : 0,
+    "reason" : "The listing is described as a quiet entire cottage, and reviews say they did not hear any neighbors."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 26038824,
+    "grade" : 0,
+    "reason" : "The listing describes a private, quiet home and no review mentions hearing upstairs neighbors."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 26753930,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention hearing footsteps/noise from the upstairs neighbors."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 27337463,
+    "grade" : 0,
+    "reason" : "The listing has no evidence of upstairs neighbors or noise from them, and reviews even describe it as quiet."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 31411568,
+    "grade" : 0,
+    "reason" : "No review or description mentions upstairs neighbors or hearing people walking overhead."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 39170705,
+    "grade" : 2,
+    "reason" : "A review explicitly says you can hear the family moving around upstairs, matching the query."
+  }, {
+    "queryId" : "q41",
+    "listingId" : 732570591669613613,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say this basement apartment lets you hear people walking around upstairs."
+  }, {
+    "queryId" : "q42",
+    "listingId" : 42115218,
+    "grade" : 0,
+    "reason" : "The listing is a full private house, not a tiny house, and nothing suggests it matches that specific type."
+  }, {
+    "queryId" : "q42",
+    "listingId" : 44018348,
+    "grade" : 0,
+    "reason" : "The listing describes a standard house, with no evidence that it is a tiny house."
+  }, {
+    "queryId" : "q42",
+    "listingId" : 45765329,
+    "grade" : 0,
+    "reason" : "The listing describes a round house, not a tiny house, and no review suggests it is a tiny home."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 3529241,
+    "grade" : 1,
+    "reason" : "Guests mention chickens nearby and fresh eggs are not mentioned, so it only partially matches a farm stay."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 3868910,
+    "grade" : 0,
+    "reason" : "The listing is an urban home in Asheville with no evidence of chickens, eggs, or a farm stay."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 4394670,
+    "grade" : 0,
+    "reason" : "The listing is a basement suite in a neighborhood, with no evidence of a farm, chickens, or fresh eggs."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 5114762,
+    "grade" : 0,
+    "reason" : "The listing is an urban West Asheville home with no evidence of chickens, eggs, or a farm stay."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 7001873,
+    "grade" : 0,
+    "reason" : "The listing is a wooded studio near Asheville, with no evidence of chickens or fresh eggs."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 15158878,
+    "grade" : 0,
+    "reason" : "The listing is a historic cottage near Asheville with no evidence of chickens or fresh eggs."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 16810083,
+    "grade" : 0,
+    "reason" : "This is an urban home in Asheville, with no evidence of a farm setting, chickens, or fresh eggs."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 20454654,
+    "grade" : 0,
+    "reason" : "The listing is an urban cottage in downtown Asheville with no evidence of chickens, eggs, or a farm stay."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 27566298,
+    "grade" : 0,
+    "reason" : "No evidence shows this is a farm stay or mentions chickens or fresh eggs."
+  }, {
+    "queryId" : "q43",
+    "listingId" : 46901035,
+    "grade" : 0,
+    "reason" : "The listing is a downtown studio apartment with chicken decor, not a farm stay, and there’s no evidence of chickens or fresh eggs."
+  }, {
+    "queryId" : "q44",
+    "listingId" : 29098489,
+    "grade" : 1,
+    "reason" : "The listing is on the French Broad River and near Zen tubing, but there is no explicit evidence that tubing is available directly from the property on the river."
+  }, {
+    "queryId" : "q44",
+    "listingId" : 30043315,
+    "grade" : 0,
+    "reason" : "The listing is near the river and River Arts District, but there is no evidence it offers tubing on the French Broad River."
+  }, {
+    "queryId" : "q44",
+    "listingId" : 39487580,
+    "grade" : 1,
+    "reason" : "The listing is near the French Broad River and river park, but there is no evidence it specifically supports tubing on the river."
+  }, {
+    "queryId" : "q44",
+    "listingId" : 908463326021223147,
+    "grade" : 0,
+    "reason" : "The listing is near the French Broad River, but there is no evidence it offers tubing on the river."
+  }, {
+    "queryId" : "q45",
+    "listingId" : 4394670,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is a great spot near Omni Grove Park Inn."
+  }, {
+    "queryId" : "q45",
+    "listingId" : 10360188,
+    "grade" : 1,
+    "reason" : "The listing is about 2 miles from Grove Park Inn per a review, so it’s somewhat nearby but not explicitly near it."
+  }, {
+    "queryId" : "q45",
+    "listingId" : 27759123,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville near a park, but there is no evidence it is near the Grove Park Inn."
+  }, {
+    "queryId" : "q45",
+    "listingId" : 43912375,
+    "grade" : 2,
+    "reason" : "Reviews say it’s about a 15 minute drive to Grove Park Inn, indicating it is near the Grove Park Inn."
+  }, {
+    "queryId" : "q47",
+    "listingId" : 3040444,
+    "grade" : 0,
+    "reason" : "No evidence that the listing has an EV charger, only parking and other amenities."
+  }, {
+    "queryId" : "q47",
+    "listingId" : 22308959,
+    "grade" : 0,
+    "reason" : "No EV charger is mentioned in the listing details or reviews."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 2326086,
+    "grade" : 0,
+    "reason" : "The listing is a downtown loft with no evidence of a garden, let alone a beautiful one for relaxing."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 3314819,
+    "grade" : 1,
+    "reason" : "Guests describe beautiful, relaxing outdoor scenery, but there is no explicit evidence of a garden."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 4448604,
+    "grade" : 1,
+    "reason" : "The listing mentions botanical gardens nearby and a peaceful outdoor setting, but it does not clearly show a beautiful garden specifically for relaxing in."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 7001873,
+    "grade" : 2,
+    "reason" : "Reviews describe a beautiful garden, yard, and relaxing outdoor space that guests used to relax in."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly mention a beautiful garden, courtyard, or floral patio as a relaxing outdoor space."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 22984192,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe a beautiful garden patio and a garden-surrounded setting that’s good for relaxing."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 23859316,
+    "grade" : 1,
+    "reason" : "The listing shows a backyard and relaxing outdoor spaces, but there is no explicit evidence of a beautiful garden."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 26276337,
+    "grade" : 0,
+    "reason" : "The listing mentions views and a private backyard, but there is no evidence of a beautiful garden to relax in."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 29073142,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention beautiful garden spaces and a peaceful place to relax."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 31902908,
+    "grade" : 1,
+    "reason" : "The listing has a backyard, outdoor furniture, and guests describe it as peaceful and surrounded by trees, but there is no clear evidence of a beautiful garden specifically for relaxing in."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 34095689,
+    "grade" : 1,
+    "reason" : "The listing is described as tranquil and relaxing near a river, but there is no evidence of a beautiful garden specifically."
+  }, {
+    "queryId" : "q48",
+    "listingId" : 39440197,
+    "grade" : 1,
+    "reason" : "The listing has a relaxing outdoor area and green, tree-filled surroundings, but there is no explicit evidence of a beautiful garden."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 840696,
+    "grade" : 1,
+    "reason" : "Reviews mention helpful local recommendations, but there is no evidence of a welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 2326086,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a binder/book of local recommendations and thoughtful host touches, including a welcome note."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 14805266,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention welcome notes/snacks and lots of local recommendations from the host."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 15647883,
+    "grade" : 1,
+    "reason" : "Reviews mention local recommendations and welcome snacks, but not a clearly thoughtful welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 16147877,
+    "grade" : 1,
+    "reason" : "Reviews confirm warm hosting and local recommendations, but there is no clear evidence of a welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 18521819,
+    "grade" : 1,
+    "reason" : "Reviews confirm thoughtful touches and lots of local recommendations, but there is no clear evidence of a welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 20801691,
+    "grade" : 1,
+    "reason" : "Guests mention local recommendations and a few thoughtful touches, but there is no clear evidence of a welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 21176027,
+    "grade" : 2,
+    "reason" : "Reviews mention thoughtful muffins and lots of local recommendations from the hosts."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 22063379,
+    "grade" : 1,
+    "reason" : "Guests mention welcome, tips, and local suggestions, but there is no evidence of a thoughtful welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 23150406,
+    "grade" : 1,
+    "reason" : "Guests confirm a friendly host who gave local recommendations, but there is no evidence of a welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 24894370,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a packet of recommendations/maps and thoughtful extra touches, including a welcoming host and local tips."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 26190390,
+    "grade" : 2,
+    "reason" : "Guests confirm the host left welcome treats and a handwritten book/list of local restaurant and attraction recommendations."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 34791824,
+    "grade" : 2,
+    "reason" : "Reviews confirm a welcome book with local recommendations and a thoughtful welcome treat, matching the query well."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 36727850,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention welcome goodies and the host’s local recommendations, matching both parts of the query."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 39085588,
+    "grade" : 2,
+    "reason" : "Reviews clearly confirm thoughtful welcome touches like snacks/drinks, a welcome note, and lots of info about the area."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 46562220,
+    "grade" : 1,
+    "reason" : "Guests mention helpful local recommendations, but there is no clear evidence of a thoughtful welcome basket."
+  }, {
+    "queryId" : "q49",
+    "listingId" : 721993461963622015,
+    "grade" : 1,
+    "reason" : "Guests praise the host as welcoming and helpful, but there is no evidence of a welcome basket or specific local recommendations."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 8443279,
+    "grade" : 2,
+    "reason" : "A guest explicitly said it was \"spotless,\" and several reviews describe the cottage as very clean and excellent overall."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 15231248,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly call it spotless, immaculate, very clean, and even the cleanest Airbnb they’ve seen."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 16587446,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly call it clean and even one of the cleanest places they’ve rented."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 26276337,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the cabin was spotless, impeccably clean, and the cleanest/very clean stay."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 31186872,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly describe the place as spotless, spotless and well-maintained, and extremely clean."
+  }, {
+    "queryId" : "q50",
+    "listingId" : 51771518,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly call the cottage spotless, immaculate, and one of the cleanest Airbnbs they’ve stayed in."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 10089256,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes air conditioning, and reviews say the stay was cozy and comfortable, supporting that it could keep the place cool in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 15422307,
+    "grade" : 1,
+    "reason" : "The listing shows portable fans and comfortable stays, but there is no explicit evidence of air conditioning keeping it cool in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 15718256,
+    "grade" : 2,
+    "reason" : "The listing explicitly has AC, and multiple guests say the space had great AC and stayed comfortable."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 17310280,
+    "grade" : 2,
+    "reason" : "The listing explicitly has central air conditioning, and multiple guests say the AC kept the space cool."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 20801691,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a split-type ductless AC, and a guest said the room was nice and cool in hot weather."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 22308959,
+    "grade" : 1,
+    "reason" : "A guest reported an AC issue that was fixed, but there’s no clear evidence that air conditioning reliably kept the house cool in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 23480306,
+    "grade" : 0,
+    "reason" : "A guest specifically says there is no A/C and would not choose it for a summer stay."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "The listing explicitly has AC, and a guest said it kept the place cool despite triple digit heat."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 29073142,
+    "grade" : 2,
+    "reason" : "Guests explicitly said the AC made the room cool and very comfortable in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 30043315,
+    "grade" : 2,
+    "reason" : "Guests specifically said the AC was easy to control on a very hot weekend, confirming it kept the space cool."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 38101783,
+    "grade" : 2,
+    "reason" : "A guest explicitly said the AC worked great, confirming it stayed cool in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 44018348,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention AC units in each room and the listing includes air conditioning."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 45438852,
+    "grade" : 2,
+    "reason" : "The listing includes air conditioning, and a guest review says it kept the bedroom cool in summer."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 47767006,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes AC and guests describe it as comfortable and relaxing, with no evidence it failed to keep the cottage cool."
+  }, {
+    "queryId" : "q51",
+    "listingId" : 50156368,
+    "grade" : 1,
+    "reason" : "The listing has air conditioning, but a review says the portable AC takes awhile to cool down in summer."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "Guests consistently describe it as quiet, peaceful, and relaxing while also being very close to downtown, matching the query well."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 5696919,
+    "grade" : 2,
+    "reason" : "Reviews consistently describe it as quiet, secluded, and peaceful while still being only minutes from downtown."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 7001873,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm it is peaceful, secluded, and only a short 8-10 minute drive to downtown."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 12543684,
+    "grade" : 2,
+    "reason" : "The listing is described as peaceful and quiet, and multiple reviews confirm it is only minutes from downtown while remaining convenient to town."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 12944995,
+    "grade" : 2,
+    "reason" : "The listing is explicitly described as tranquil and only 10 miles from downtown, and multiple reviews confirm it is peaceful yet minutes from town."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 15530268,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly describe a peaceful, quiet retreat that is only minutes from downtown Asheville."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 17935396,
+    "grade" : 2,
+    "reason" : "Reviews and description explicitly say it is peaceful/quiet and only minutes from downtown."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 20268605,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe a quiet, peaceful retreat that is also a short drive from downtown/town and local amenities."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 24945996,
+    "grade" : 2,
+    "reason" : "Guests consistently describe it as peaceful and quiet, and multiple reviews say it is close to town and local attractions."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 29798879,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm a peaceful, quiet setting that is still about 10–15 minutes from downtown/town."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 31621623,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the home as very peaceful/quiet while being just minutes or a short drive from downtown Asheville."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 31834926,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as peaceful/quiet while being about 15 minutes from downtown Asheville."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 34791824,
+    "grade" : 2,
+    "reason" : "The listing is described as a private, quiet nature retreat just 10 minutes from downtown, and multiple reviews confirm it is peaceful yet close to town."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 35737803,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as peaceful and secluded while still being close to town/civilization."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 39577589,
+    "grade" : 2,
+    "reason" : "The listing is explicitly quiet and tucked away, yet described and reviewed as just minutes from downtown Asheville."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 3314819,
+    "grade" : 1,
+    "reason" : "The listing has room-darkening shades, but blackout curtains are not explicitly mentioned."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 3649639,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the host provided blackout curtains, confirming the listing meets this need."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 8624659,
+    "grade" : 1,
+    "reason" : "Guests report the loft is bright at night and recommend eye masks, which suggests poor light blocking but does not explicitly confirm blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 11283225,
+    "grade" : 1,
+    "reason" : "One review says some windows had no drapes or coverage, but blackout curtains are not explicitly mentioned."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 12944995,
+    "grade" : 1,
+    "reason" : "The listing has room-darkening shades, but there is no explicit evidence of blackout curtains specifically."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 15718256,
+    "grade" : 2,
+    "reason" : "The listing explicitly says the king bedroom has blackout curtains, and no review contradicts that."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 19561946,
+    "grade" : 0,
+    "reason" : "There is no evidence the listing has blackout curtains, and the reviews do not mention them."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 20456656,
+    "grade" : 1,
+    "reason" : "The listing has room-darkening shades, but there is no explicit evidence of true blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 20663042,
+    "grade" : 0,
+    "reason" : "No listing details or reviews mention blackout curtains or equivalent window-darkening features."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 22511514,
+    "grade" : 1,
+    "reason" : "A guest mentions blinds and curtains, but there is no explicit evidence of blackout curtains specifically."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 24396068,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers room-darkening shades, and a review confirms the rooms stayed dark at night."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 25013010,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers room-darkening shades, which satisfy the blackout curtains need."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 25135803,
+    "grade" : 2,
+    "reason" : "The listing explicitly includes room-darkening shades, and a guest review confirms there are blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 26190390,
+    "grade" : 1,
+    "reason" : "One review mentions additional curtains to block morning sunlight, but blackout curtains are not explicitly confirmed."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 29798879,
+    "grade" : 0,
+    "reason" : "There is no evidence that the listing has blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 31407515,
+    "grade" : 1,
+    "reason" : "The listing has room-darkening shades, but there is no explicit evidence of true blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 38540766,
+    "grade" : 2,
+    "reason" : "The listing explicitly says both bedrooms have black out blinds, which directly matches the need for blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 38597290,
+    "grade" : 1,
+    "reason" : "The listing offers room-darkening shades, which may help, but there is no explicit evidence of blackout curtains."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers room-darkening shades, and a review confirms blackout shades for a peaceful night’s sleep."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 1332684,
+    "grade" : 2,
+    "reason" : "Guests consistently say it’s walkable to shops, restaurants, and West Asheville spots, supporting nearby coffee shops."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 8624659,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a fantastic coffee shop next door and right beside the entrance."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 15371871,
+    "grade" : 1,
+    "reason" : "The listing includes coffee and guests mention coffee, but there’s no evidence of nearby coffee shops."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention the apartment is walkable to cafes and coffee shops in West Asheville, with several coffee-related perks nearby."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 21693285,
+    "grade" : 0,
+    "reason" : "There is no evidence of nearby coffee shops in the listing or reviews."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 27853519,
+    "grade" : 1,
+    "reason" : "The listing is near downtown Asheville in a peaceful neighborhood, but there’s no evidence it has great coffee shops nearby."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a coffee shop in walking distance, confirming nearby coffee options."
+  }, {
+    "queryId" : "q54",
+    "listingId" : 47405082,
+    "grade" : 1,
+    "reason" : "Reviews mention shops, restaurants, and grocery stores nearby, but there is no explicit evidence of great coffee shops specifically."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 12848084,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as peaceful, comfortable, and a great place to relax and unwind after hiking."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 13093505,
+    "grade" : 1,
+    "reason" : "It seems like a comfortable, walkable place to return to after hiking, but there’s no explicit evidence of special unwind-focused amenities beyond being cozy and quiet."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 22486185,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as relaxing and cozy, with a private hot tub that was perfect after hiking."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 27156940,
+    "grade" : 2,
+    "reason" : "Guests repeatedly say the hot tub and peaceful setting are great for unwinding after hiking or exploring."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 27337463,
+    "grade" : 2,
+    "reason" : "Guests describe it as clean, quiet, comfortable, and a great place to relax after walking downtown, with several reviews confirming it stays quiet despite being central."
+  }, {
+    "queryId" : "q55",
+    "listingId" : 43256573,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as peaceful, quiet, and relaxing, and several mention the sauna as a great post-hike unwind feature."
+  }, {
+    "queryId" : "q56",
+    "listingId" : 11283225,
+    "grade" : 0,
+    "reason" : "The listing is on the French Broad River, but there is no evidence of a creek running by the cabin."
+  }, {
+    "queryId" : "q56",
+    "listingId" : 16566334,
+    "grade" : 0,
+    "reason" : "The listing mentions a quiet natural setting but gives no evidence of a creek running by the cabin."
+  }, {
+    "queryId" : "q56",
+    "listingId" : 26190390,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly say the cottage sits by a creek/brook, including guests describing a creek running behind the cottage."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 3314819,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and guests say it works well for travel work, but there is no evidence of a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 6290666,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and guests mention remote work, but there is no explicit evidence of a dedicated desk or a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 8624659,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and guests mention working remotely, but there is no evidence of a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 12944995,
+    "grade" : 0,
+    "reason" : "No evidence of a dedicated desk or monitor for working is provided in the listing or reviews."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 13582513,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and reviews mention it worked for a work trip, but there is no evidence of a dedicated desk or monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 14357005,
+    "grade" : 1,
+    "reason" : "Reviews suggest it works for work trips with fast internet, but there is no explicit dedicated desk or monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 15510852,
+    "grade" : 1,
+    "reason" : "The listing advertises a dedicated workspace, but reviews say there is no dedicated work space and no monitor is evidenced."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 17861930,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and one review mentions a large table for working, but there is no explicit evidence of a dedicated desk and monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 22984192,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and a review says it was good for getting work done, but there is no explicit mention of a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 24396068,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it has a full sized desk and monitor, and a guest confirms it was comfortable for work."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 25518066,
+    "grade" : 0,
+    "reason" : "There is no evidence of a dedicated desk or monitor for working."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 26103338,
+    "grade" : 0,
+    "reason" : "There is no evidence of a dedicated desk or a monitor for working."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 27931927,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace, but there is no evidence of a dedicated desk or monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 30183789,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and guests mention it is quiet for remote work, but there is no evidence of a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 35737803,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace, but there is no evidence of a monitor for working."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 38849359,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and one review mentions two dedicated work spaces, but there is no evidence of a dedicated desk or monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 39577589,
+    "grade" : 1,
+    "reason" : "Reviews suggest the studio is good for remote work, but there is no explicit evidence of a dedicated desk or monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 40274759,
+    "grade" : 0,
+    "reason" : "There is no evidence of a dedicated desk or monitor for working in the listing or reviews."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 46584746,
+    "grade" : 1,
+    "reason" : "The listing has a desk and dedicated workspace, but there is no evidence of a monitor for working."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 50304584,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and fast wifi, but a review says the desk is too small to work and there is no evidence of a monitor."
+  }, {
+    "queryId" : "q57",
+    "listingId" : 51706509,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace, but there is no evidence of a monitor for working."
+  }, {
+    "queryId" : "q58",
+    "listingId" : 942934,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the area as quiet, peaceful, and tucked in West Asheville, and one review specifically says it is perfect for a single woman traveling alone."
+  }, {
+    "queryId" : "q58",
+    "listingId" : 6054250,
+    "grade" : 1,
+    "reason" : "Guests describe the area as quiet, peaceful, and safe, but there is also mention of homeless people nearby, so safety for a solo female traveler is only partially supported."
+  }, {
+    "queryId" : "q58",
+    "listingId" : 18784621,
+    "grade" : 1,
+    "reason" : "Guests often say the area felt safe and quiet, but one review from a solo female traveler raised safety concerns, so evidence is mixed."
+  }, {
+    "queryId" : "q58",
+    "listingId" : 27853519,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe the neighborhood as quiet and safe, with peaceful surroundings and a safe feel for guests."
+  }, {
+    "queryId" : "q58",
+    "listingId" : 721993461963622015,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the neighborhood felt safe and that the solo female traveler felt safe the entire time."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 1332684,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville and close to downtown Asheville, but there is no evidence it is close to Black Mountain or Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 15568000,
+    "grade" : 1,
+    "reason" : "It’s clearly close to Black Mountain, but there’s no evidence it’s close to Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 18375617,
+    "grade" : 1,
+    "reason" : "It’s close to Black Mountain per reviews, but there’s no evidence it’s close to Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 20131746,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and reviews say it is close to downtown, but there is no evidence it is close to Black Mountain or Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 25471043,
+    "grade" : 1,
+    "reason" : "The listing is clearly close to downtown Asheville, but there is no evidence it is close to Black Mountain or Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 31493518,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville and mentions mountain access, but there is no evidence it is specifically close to Black Mountain or Weaverville."
+  }, {
+    "queryId" : "q59",
+    "listingId" : 44018348,
+    "grade" : 1,
+    "reason" : "The listing is close to Asheville, but there is no evidence it is close to Black Mountain or Weaverville."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 15158878,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly describe it as a great value, bargain, and great price."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 15371871,
+    "grade" : 1,
+    "reason" : "Guests praise the cottage as great and comfortable, but there is no explicit evidence that it is a great value for the price."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Several guests explicitly describe it as a great value or just enough space for the price."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 30853857,
+    "grade" : 2,
+    "reason" : "A guest explicitly called it the best value for the price, and several reviews describe it as great, clean, and convenient."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 42115218,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it was a great value, and the listing has many positive reviews plus strong amenities for the price."
+  }, {
+    "queryId" : "q60",
+    "listingId" : 47405082,
+    "grade" : 2,
+    "reason" : "Guests explicitly say the price was good and the stay was inexpensive, indicating strong value for the price."
+  }, {
+    "queryId" : "q02",
+    "listingId" : 39811858,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it worked well for families with toddlers and pack-n-play/young children, with family noise from upstairs noted but not a dealbreaker."
+  }, {
+    "queryId" : "q22",
+    "listingId" : 38849359,
+    "grade" : 2,
+    "reason" : "Multiple reviews say the kitchen is well stocked, great for cooking, and fully functional, matching the query directly."
+  }, {
+    "queryId" : "q52",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Reviews consistently describe a quiet, peaceful, secluded stay that is just minutes from downtown Asheville."
+  }, {
+    "queryId" : "q53",
+    "listingId" : 7418991,
+    "grade" : 0,
+    "reason" : "No listing facts or reviews mention blackout curtains or room-darkening window coverings."
   } ]
 }

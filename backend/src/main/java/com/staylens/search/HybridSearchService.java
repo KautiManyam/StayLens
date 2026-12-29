@@ -2,6 +2,7 @@ package com.staylens.search;
 
 import com.staylens.listing.ListingRepository;
 import com.staylens.listing.ListingRepository.ListingRow;
+import com.staylens.search.HybridSearchRepository.Fusion;
 import com.staylens.search.HybridSearchRepository.RankedReview;
 import com.staylens.search.HybridSearchRepository.Scope;
 import com.staylens.search.HybridSearchRepository.Snippet;
@@ -21,8 +22,8 @@ import java.util.Map;
 
 /**
  * Hybrid search: fuse review-level FTS and vector ranks with RRF (in SQL), then roll reviews up
- * to listings. A listing's score is the sum of its top 3 review RRF scores, and those 3 reviews
- * are its evidence.
+ * to listings. Per-mode knobs (candidate depth, RRF k, roll-up) come from {@link #tuning}; a
+ * listing's evidence is always its 3 best reviews.
  */
 @Service
 public class HybridSearchService {
@@ -84,9 +85,16 @@ public class HybridSearchService {
         return Math.round(v * 1e6) / 1e6;
     }
 
-    /** The tuning each mode runs with. */
+    /**
+     * The tuning each mode runs with: each mode's best configuration on the 30 dev queries, chosen by
+     * {@code tune} (see data/eval/tuning.md; reported there on the 30 held-out test queries).
+     */
     public static SearchTuning tuning(SearchMode mode) {
-        return SearchTuning.ORIGINAL;
+        return switch (mode) {
+            case HYBRID -> new SearchTuning(300, Fusion.STANDARD, 3, 1.0);
+            case FTS -> new SearchTuning(300, new Fusion(10, 1.0, 1.0), 5, 1.0);
+            case VECTOR -> new SearchTuning(300, new Fusion(10, 1.0, 1.0), 10, 1.0);
+        };
     }
 
     record Scored(long listingId, double score, List<RankedReview> evidence) {}
