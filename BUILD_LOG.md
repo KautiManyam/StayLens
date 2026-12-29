@@ -139,3 +139,57 @@ Real run against the local DB with `text-embedding-3-small`, using `mvn -f backe
 - **Total: 846,119 tokens ≈ $0.0169.** A few of run 1's failed batches may have been billed by OpenAI before their DB write failed; at most 1,700 reviews' worth, about 80k tokens or $0.002.
 - Clean-run throughput, extrapolated from run 2: about 100 reviews/s, so all 18,000 would take about 3 min.
 - `SELECT count(*) FROM reviews WHERE embedding IS NULL` → **0** (18,000 / 18,000 embedded). Indexes on `reviews`: pkey, `reviews_listing_idx`, `reviews_tsv_idx`, `reviews_embedding_hnsw`.
+
+### Eval run 2026-12-28T22:34
+
+Command: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval` (full report: `eval-report.md`)
+
+- nDCG@10 hybrid 0.856 / fts 0.835 / vector 0.819 (lift +0.021, p = 0.2144); MRR hybrid 0.838 / fts 0.851 / vector 0.805; 60 queries, 1009 judgments
+- Citation support 91.4% (96/105 claims)
+- Abstention at t = 0.775: unanswerable 20/20 abstained, answerable 40/40 answered (balanced 100.0%)
+- Live leak suite: 0 leaks / 171 citations over 40 cases; eval answers: 0 / 279
+
+## Phase 3: Hybrid search API
+
+- `POST /api/search` → `HybridSearchService` → `HybridSearchRepository`: review-level RRF in one SQL statement (fts CTE + vec CTE, `ROW_NUMBER()`, `UNION ALL`, `SUM(1/(60+rnk))`), rolled up in Java to listings (score = sum of the top-3 review RRF scores; those 3 are the evidence).
+- **Decision: OR-of-lexemes FTS** (`V3__search_functions.sql`, `staylens_or_tsquery`). `websearch_to_tsquery` ANDs every word, so "quiet place with fast wifi for remote work" matched almost nothing, making the FTS baseline artificially weak.
+- **Decision: `ts_rank`, not `ts_rank_cd`.** The OR query matches ~55% of reviews (9,912 of 18,000 for the demo query), and cover density cost 73 ms against 18 ms for `ts_rank` (`EXPLAIN ANALYZE` on the fts CTE).
+- **Decision: force HNSW for global vector search** (`SET LOCAL enable_seqscan = off`). The 1536-dim vectors are TOASTed and the planner doesn't charge for detoasting, so it chose a 246 ms seq scan over a 38 ms HNSW scan even after `ANALYZE`. Also `SET LOCAL hnsw.ef_search = 100` (the default 40 would cap the CTE at 40 rows) and `hnsw.iterative_scan = relaxed_order`, so filtered queries still fill the CTE.
+- Filters are applied inside both CTEs (materialised `allowed` listing set), so a filter never starves the candidate pool.
+- Snippets: `ts_headline` with control-character sentinels → HTML-escape in Java → sentinels become `<mark>`, so `<mark>` is the only tag that can ever appear. Vector-only hits get the first 200 characters.
+- Query embeddings are cached in Caffeine (1,000 entries, 1 h). There's a Micrometer timer `staylens.search.latency` with p50/p95/p99.
+- Listing and review ids are serialised as **JSON strings**: Inside Airbnb ids reach ~1.7e18, beyond JavaScript's 2^53, so the frontend would have silently rounded them.
+- Tests: `HybridSearchIntegrationTest` (9, Testcontainers): FTS exact phrase, vector paraphrase ("noisy street" → "traffic sounds at night", which FTS misses), hybrid = union with RRF = Σ 1/(60+rank) and sorted, filters, listing scope, roll-up with `<mark>` evidence, escaping, REST validation, ids as strings. `SnippetMarkupTest` (4).
+
+Measurements:
+- Example query, `curl -XPOST localhost:8080/api/search -d '{"query":"quiet place with fast wifi for remote work, walkable to restaurants","limit":10}'` → 10 listings, each with 3 evidence snippets. Cold 0.72 s (includes the OpenAI embedding call).
+- **Warm p50 23.1 ms, p95 31.6 ms** over 30 sequential curl calls of that query (loop: `for i in $(seq 1 30); do curl -s -o /dev/null -w "%{time_total}\n" -XPOST localhost:8080/api/search -H 'content-type: application/json' -d "$Q"; done | sort -n`), measured while the judge CLI was also loading the DB. Before the HNSW fix it was ~290 ms. In-process warm latency from `eval`: p50 12 ms, p95 21 ms (120 calls).
+
+## Phase 4: Ask the reviews (RAG with citations + abstention)
+
+- `POST /api/listings/{id}/ask` → `AskService`: listing-scoped hybrid retrieval (the listing's reviews are `MATERIALIZED` and scanned exactly, never a post-filtered HNSW scan) → top 8 → pre-check (abstain without the LLM if best distance > t **and** no FTS hit) → numbered excerpts `[R1]…[R8]` (the model never sees review ids) → JSON-only chat (`response_format: json_object`) → strict Jackson parse (trailing tokens rejected, typed fields), one retry → `CitationValidator` → `ask_log`.
+- The validator maps `R#` → review id, drops anything not among this request's excerpts or from another listing (raw ids, `R9`, `listing:…/review:…`), drops claims left with no citations, abstains if nothing survives, records identifiable dropped ids in `ask_log.dropped_ids`, and strips inline `[R1]` labels from the answer text.
+- The question is sanitised (control chars, NUL, which Postgres rejects, and fake `</question>` delimiters) and treated as untrusted in the system prompt.
+- `POST /api/compare` → `CompareService`: one ask per listing on virtual threads, each strictly scoped.
+- Tests: `CitationValidatorTest` (15 unit), `AskIntegrationTest` (12, scripted fake chat: hallucinated R9 dropped, uncited claim dropped, malformed JSON → 1 retry → abstain, retry success, pre-check skips the LLM, chat failure → abstain, 404/400, compare scoping), `LeakRegressionTest` (43: 40 `@ParameterizedTest` cases from `data/eval/leak_cases.json` with an adversarial fake model that cites other listings on every case, plus abstention and prompt-content checks), and `LiveLeakRegressionTest` (`@Tag("live")`, real model and real data).
+- Manual demo on listing 942934: "Is it noisy at night?" → cited answer, 3–4 claims each with citations. "Is there a hot tub?" → `abstained: true` (`model_abstained`).
+
+## Phase 6: Evaluation
+
+- Commands: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments=questions`, then `=judge`, then `=eval` → `eval-report.md`.
+- `questions`: 40 answerable (listing has ≥3 reviews matching the topic regex) + 20 unanswerable (0 matches, broad regex) over 60 distinct listings, seeded.
+- `judge`: pooled top-10 from fts/vector/hybrid per query → 1,009 pairs graded 0/1/2 by gpt-5.4-mini (0: 108, 1: 239, 2: 662). A second judge (gpt-5.5) on a seeded 20% sample (202 pairs) gave exact agreement 78.7%, binary 93.1%, κ = 0.608. Run three times (resumable) so the pool matches the final ranking code (ts_rank, HNSW).
+- **Hand checks:** the 202-pair relevance sample is in `data/eval/qrels_handcheck.md` and the 20-claim citation sample in `data/eval/citation_handcheck.md`, both with a blank *Human* column. Claude Code (an AI) reviewed the 20 claims and agreed with the judge 20/20 (18 supported, 2 partial). **A human hand check is still pending.**
+- Results (full table in `eval-report.md`): nDCG@10 hybrid 0.856 / fts 0.835 / vector 0.819; lift +0.021, p = 0.21 (not significant), per-query 24 wins / 17 ties / 19 losses. Citation support 91.4% (96/105; 9 partial, 0 unsupported). Abstention 20/20 and 40/40 at t = 0.775 (the plateau 0.65–0.775 is all 100%; at 0.55, 98.8%). Leaks 0/171 live, 0/279 across eval answers.
+- **Threshold:** `staylens.ask.abstain-distance` set to 0.775 from the sweep (pre-registered rule: best balanced accuracy, ties to the higher threshold). It was tuned and measured on the same 60 questions, so it's optimistic.
+- **Interpretation:** the hybrid gain is real but small here. With a generous judge, two-thirds of pooled pairs are "highly relevant" (broad queries like "free parking" match many listings), so nDCG saturates near 0.83 for every mode. Hybrid helps most on paraphrastic queries and loses on some keyword-exact ones. I didn't tune RRF parameters on these queries, since that would overfit the test set.
+
+## Phase 7: Load test, CI, README
+
+- **Gatling** (`loadtest/`, Java DSL): 20 concurrent users, 10 s ramp then 120 s steady, `POST /api/search` rotating through the 60 eval queries, hybrid mode, limit 10. The backend ran locally (`mvn -f backend spring-boot:run`) against Docker Postgres on an Apple-silicon Mac, with the real OpenAI embeddings.
+  - **Cold** (backend restarted first, empty embedding cache): `mvn -f loadtest gatling:test -Dusers=20 -Dduration=120 -DbaseUrl=http://localhost:8080` → 35,951 requests, 0 KO, **p50 62 ms, p95 130 ms, p99 183 ms**, max 750 ms, 274 rps.
+  - **Warm** (same command, same process): 36,339 requests, 0 KO, **p50 63 ms, p95 126 ms, p99 163 ms**, max 314 ms, 277 rps.
+  - Cold and warm are close because only the first pass over the 60 distinct queries pays for OpenAI embeddings (visible in the cold max). After that the cache is warm, and the load is pure Postgres (FTS + HNSW).
+- **CI** (`.github/workflows/ci.yml`): green on GitHub for pushes `2051f99` onward (backend `mvn verify` with Testcontainers, frontend `npm ci && npm run build && npm test`, load-test compile).
+- **README:** screenshots from a live headless-Chrome click-through (`docs/screenshots/`), Mermaid architecture, 5-command run, eval table, design decisions, attribution, limitations. `DEMO.md` has the 6 demo flows.
+- Live end-to-end click-through (puppeteer-core against `npm run dev` + backend): search → 12 cards with 96 `<mark>` highlights → listing → "Is it noisy at night?" → 4 citation chips, chip click focuses the cited review → "Is there a hot tub?" → exact abstention text → compare 2 listings on parking → per-column chips and inline snippet. 0 console errors.

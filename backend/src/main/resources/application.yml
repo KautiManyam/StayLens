@@ -40,7 +40,7 @@ staylens:
   cors-origins: http://localhost:5173
   ask:
     top-k: 8
-    abstain-distance: 0.55
+    abstain-distance: 0.775   # tuned by `eval` (eval-report.md §3); started at 0.55
 
 management:
   endpoints:

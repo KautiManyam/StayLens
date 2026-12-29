@@ -23,7 +23,17 @@ Java 21 · Spring Boot 3.5 · PostgreSQL 16 + pgvector · React 18 + TypeScript 
 
 Measured by the evaluation harness (`eval-report.md`, which has the full tables and exact commands):
 
-<!-- EVAL_TABLE -->
+| Metric | Result | Dataset |
+|---|---|---|
+| nDCG@10: hybrid / keyword (FTS) / vector | **0.856** / 0.835 / 0.819 | 60 queries, 1,009 graded (query, listing) pairs |
+| Hybrid lift over FTS | +0.021 nDCG@10 (+2.5%), wins 24 / ties 17 / losses 19; not significant (p = 0.21) | same |
+| Citation support | **91.4%** of claims fully supported, 8.6% partial, **0% unsupported** | 105 claims, 40 answerable questions |
+| Abstention accuracy | **20/20** unanswerable abstained, **40/40** answerable answered | 60 questions |
+| Cross-listing leaks | **0** of 171 citations (live adversarial suite), 0 of 279 (all eval answers) | 40 leak cases |
+| Search latency (warm) | **p50 12 ms**, p95 21 ms in-process; p50 23 ms over HTTP | 60 queries |
+| Load test, 20 concurrent users | **p95 126 ms** (p50 63, p99 163), 277 req/s, 0 errors over 36K requests (warm); cold p95 130 ms | Gatling, 2 min steady state |
+
+Relevance labels are LLM judgments (gpt-5.4-mini, fixed rubric, pooled from all three modes). A second model (gpt-5.5) agreed exactly on 78.7% and on relevant/not-relevant on 93.1% of a 20% sample (κ = 0.61). Two-thirds of pooled pairs were graded highly relevant, a ceiling that compresses differences between modes. See `eval-report.md` §1 and the limitations below.
 
 ## Architecture
 
