@@ -1,0 +1,104 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.skip:focus {
+  top: var(--space-3);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 60px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--color-text);
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  color: var(--color-accent);
+}
+
+.tagline {
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+@media (min-width: 760px) {
+  .tagline {
+    display: inline;
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.mockBadge {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-mark-bg);
+  color: var(--color-mark-text);
+}
+
+.main {
+  flex: 1;
+  padding-block: var(--space-6) var(--space-8);
+}
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-5);
+  font-size: var(--text-sm);
+  /* leave room for the sticky compare tray */
+  padding-bottom: calc(var(--space-5) + 84px);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+}

@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: staylens
+  config:
+    # Local secrets (OPENAI_API_KEY) live in a gitignored .env at the repo root.
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/staylens}
+    username: ${DB_USER:staylens}
+    password: ${DB_PASSWORD:staylens}
+    hikari:
+      maximum-pool-size: 20
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    out-of-order: true
+  mvc:
+    problemdetails:
+      enabled: true
+  threads:
+    virtual:
+      enabled: true
+  cache:
+    type: caffeine
+
+server:
+  port: 8080
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  base-url: https://api.openai.com
+  embedding-model: text-embedding-3-small
+  embedding-dimensions: 1536
+  chat-model: gpt-5.4-mini
+  timeout-seconds: 20
+
+staylens:
+  cors-origins: http://localhost:5173
+  ask:
+    top-k: 8
+    abstain-distance: 0.55
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        staylens.search.latency: true
+      percentiles:
+        staylens.search.latency: 0.5,0.95,0.99
+
+logging:
+  level:
+    com.staylens: INFO

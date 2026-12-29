@@ -1,0 +1,111 @@
+package com.staylens.search;
+
+import com.staylens.listing.ListingRepository;
+import com.staylens.listing.ListingRepository.ListingRow;
+import com.staylens.search.HybridSearchRepository.RankedReview;
+import com.staylens.search.HybridSearchRepository.Scope;
+import com.staylens.search.HybridSearchRepository.Snippet;
+import com.staylens.search.SearchApi.Evidence;
+import com.staylens.search.SearchApi.ListingHit;
+import com.staylens.search.SearchApi.SearchRequest;
+import com.staylens.search.SearchApi.SearchResponse;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Hybrid search: fuse review-level FTS and vector ranks with RRF (in SQL), then roll reviews up
+ * to listings. A listing's score is the sum of its top 3 review RRF scores, and those 3 reviews
+ * are its evidence.
+ */
+@Service
+public class HybridSearchService {
+
+    /** Candidates each ranking contributes before fusion. */
+    static final int DEPTH = 100;
+    /** Max fused reviews considered for the listing roll-up. */
+    static final int FUSED_LIMIT = 300;
+    static final int EVIDENCE_PER_LISTING = 3;
+
+    private final HybridSearchRepository repo;
+    private final ListingRepository listings;
+    private final QueryEmbedder embedder;
+    private final Timer timer;
+
+    public HybridSearchService(HybridSearchRepository repo, ListingRepository listings,
+                               QueryEmbedder embedder, MeterRegistry meters) {
+        this.repo = repo;
+        this.listings = listings;
+        this.embedder = embedder;
+        this.timer = Timer.builder("staylens.search.latency")
+                .description("End-to-end /api/search latency, embedding included")
+                .publishPercentiles(0.5, 0.95, 0.99)
+                .register(meters);
+    }
+
+    public SearchResponse search(SearchRequest req) {
+        long start = System.nanoTime();
+        SearchResponse resp = timer.record(() -> doSearch(req, start));
+        return resp;
+    }
+
+    private SearchResponse doSearch(SearchRequest req, long start) {
+        String query = req.query().strip();
+        SearchMode mode = req.modeOrDefault();
+        String qvec = mode == SearchMode.FTS ? null : embedder.embedLiteral(query);
+
+        List<RankedReview> ranked = repo.rank(query, qvec, mode,
+                new Scope.Global(req.filtersOrEmpty()), DEPTH, FUSED_LIMIT);
+
+        // Roll up: group by listing (reviews arrive best-first), keep top 3 per listing.
+        Map<Long, List<RankedReview>> byListing = new LinkedHashMap<>();
+        for (RankedReview r : ranked) {
+            List<RankedReview> top = byListing.computeIfAbsent(r.listingId(), k -> new ArrayList<>(3));
+            if (top.size() < EVIDENCE_PER_LISTING) top.add(r);
+        }
+        record Scored(long listingId, double score, List<RankedReview> evidence) {}
+        List<Scored> top = byListing.entrySet().stream()
+                .map(e -> new Scored(e.getKey(),
+                        e.getValue().stream().mapToDouble(RankedReview::rrf).sum(), e.getValue()))
+                .sorted(Comparator.comparingDouble(Scored::score).reversed()
+                        .thenComparingLong(Scored::listingId))
+                .limit(req.limitOrDefault())
+                .toList();
+
+        List<Long> listingIds = top.stream().map(Scored::listingId).toList();
+        List<Long> reviewIds = top.stream().flatMap(s -> s.evidence().stream()).map(RankedReview::reviewId).toList();
+        Map<Long, ListingRow> rows = listings.findByIds(listingIds);
+        Map<Long, Snippet> snippets = repo.snippets(query, reviewIds);
+
+        List<ListingHit> hits = new ArrayList<>(top.size());
+        for (Scored s : top) {
+            ListingRow l = rows.get(s.listingId());
+            if (l == null) continue;
+            List<Evidence> evidence = s.evidence().stream()
+                    .map(r -> snippets.get(r.reviewId()))
+                    .filter(java.util.Objects::nonNull)
+                    .map(sn -> new Evidence(sn.reviewId(), sn.snippetHtml(), sn.date()))
+                    .toList();
+            hits.add(new ListingHit(l.id(), l.name(), l.neighbourhood(), l.roomType(), l.priceCents(),
+                    l.rating(), l.reviewCount(), l.pictureUrl(), round(s.score()), evidence));
+        }
+        long ms = (System.nanoTime() - start) / 1_000_000;
+        return new SearchResponse(query, mode, hits, ms);
+    }
+
+    private static double round(double v) {
+        return Math.round(v * 1e6) / 1e6;
+    }
+
+    /** Ranked listing ids only, for the evaluation harness (no snippets). */
+    public List<Long> rankListings(String query, SearchMode mode, int limit) {
+        return search(new SearchRequest(query, null, limit, mode)).results().stream()
+                .map(ListingHit::listingId).toList();
+    }
+}

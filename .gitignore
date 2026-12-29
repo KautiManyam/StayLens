@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+# data
+data/raw/
+# build output
+target/
+node_modules/
+dist/
+loadtest/target/
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

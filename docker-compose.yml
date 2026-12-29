@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: staylens-postgres
+    environment:
+      POSTGRES_DB: staylens
+      POSTGRES_USER: staylens
+      POSTGRES_PASSWORD: staylens
+    ports:
+      - "5432:5432"
+    volumes:
+      - staylens-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staylens -d staylens"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Optional: run the backend in a container too.
+  #   docker compose --profile app up -d --build
+  # Plain `docker compose up` still starts only postgres.
+  app:
+    profiles: ["app"]
+    build:
+      context: ./backend
+    image: staylens-backend:local
+    container_name: staylens-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/staylens
+      DB_USER: staylens
+      DB_PASSWORD: staylens
+      # Taken from your shell (or the gitignored .env); never commit a literal key.
+      # Empty → the app falls back to the fake embedding client.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  staylens-pgdata:

@@ -1,0 +1,45 @@
+# Proper nouns that contain a first name but are places, businesses or landmarks, not people.
+# Words inside these phrases are never replaced with [NAME] (matched case-insensitively,
+# on word boundaries). [GUEST]/[HOST] and contact-detail redaction still apply.
+# One phrase per line. Lines starting with # are comments.
+Trader Joe
+Trader Joe's
+Papa John's
+Ben & Jerry's
+Ben and Jerry's
+Jack in the Box
+Jack of the Wood
+Max Patch
+Lake Julian
+Mount Mitchell
+Mt Mitchell
+Mt. Mitchell
+Sierra Nevada
+Grove Park
+Grove Arcade
+Grandfather Mountain
+Carl Sandburg
+Thomas Wolfe
+Vance Monument
+Lake Lure
+Chimney Rock
+Biltmore Estate
+Jackson Park
+Tommy Bahama
+Martin Luther King
+Saint Patrick
+St. Patrick
+Victoria's Secret
+Mr. Coffee
+Murphy bed
+Harris Teeter
+Bryson City
+Maggie Valley
+Myrtle Beach
+Hurricane Helene
+Wes Anderson
+Warren Wilson
+Christmas Eve
+New Year's Eve
+New Years Eve
+Wendy's

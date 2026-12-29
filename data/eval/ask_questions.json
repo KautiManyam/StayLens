@@ -1,0 +1,421 @@
+[ {
+  "id" : "a01",
+  "listingId" : 31834926,
+  "question" : "How is the parking?",
+  "answerable" : true,
+  "topic" : "parking",
+  "matchingReviews" : 5
+}, {
+  "id" : "a02",
+  "listingId" : 8443279,
+  "question" : "Is it quiet at night, or is there noise?",
+  "answerable" : true,
+  "topic" : "noise",
+  "matchingReviews" : 8
+}, {
+  "id" : "a03",
+  "listingId" : 21631995,
+  "question" : "Is the wifi reliable?",
+  "answerable" : true,
+  "topic" : "wifi",
+  "matchingReviews" : 3
+}, {
+  "id" : "a04",
+  "listingId" : 32760750,
+  "question" : "Is the kitchen well equipped for cooking?",
+  "answerable" : true,
+  "topic" : "kitchen",
+  "matchingReviews" : 5
+}, {
+  "id" : "a05",
+  "listingId" : 17157429,
+  "question" : "Are the beds comfortable?",
+  "answerable" : true,
+  "topic" : "beds",
+  "matchingReviews" : 11
+}, {
+  "id" : "a06",
+  "listingId" : 17310280,
+  "question" : "Was check-in easy?",
+  "answerable" : true,
+  "topic" : "checkin",
+  "matchingReviews" : 5
+}, {
+  "id" : "a07",
+  "listingId" : 17649947,
+  "question" : "How close is it to downtown?",
+  "answerable" : true,
+  "topic" : "downtown",
+  "matchingReviews" : 15
+}, {
+  "id" : "a08",
+  "listingId" : 2411109,
+  "question" : "Is the place clean?",
+  "answerable" : true,
+  "topic" : "clean",
+  "matchingReviews" : 12
+}, {
+  "id" : "a09",
+  "listingId" : 16003488,
+  "question" : "How responsive is the host?",
+  "answerable" : true,
+  "topic" : "host",
+  "matchingReviews" : 12
+}, {
+  "id" : "a10",
+  "listingId" : 24894370,
+  "question" : "Is it good for families with kids?",
+  "answerable" : true,
+  "topic" : "kids",
+  "matchingReviews" : 3
+}, {
+  "id" : "a11",
+  "listingId" : 20241154,
+  "question" : "Are there good views?",
+  "answerable" : true,
+  "topic" : "views",
+  "matchingReviews" : 34
+}, {
+  "id" : "a12",
+  "listingId" : 38849359,
+  "question" : "Is it a good place to bring a dog?",
+  "answerable" : true,
+  "topic" : "dogs",
+  "matchingReviews" : 29
+}, {
+  "id" : "a13",
+  "listingId" : 22517744,
+  "question" : "How is the hot tub?",
+  "answerable" : true,
+  "topic" : "hottub",
+  "matchingReviews" : 24
+}, {
+  "id" : "a14",
+  "listingId" : 50156368,
+  "question" : "Is coffee provided?",
+  "answerable" : true,
+  "topic" : "coffee",
+  "matchingReviews" : 4
+}, {
+  "id" : "a15",
+  "listingId" : 45784291,
+  "question" : "How is the parking?",
+  "answerable" : true,
+  "topic" : "parking",
+  "matchingReviews" : 7
+}, {
+  "id" : "a16",
+  "listingId" : 33217597,
+  "question" : "Is it quiet at night, or is there noise?",
+  "answerable" : true,
+  "topic" : "noise",
+  "matchingReviews" : 3
+}, {
+  "id" : "a17",
+  "listingId" : 12144656,
+  "question" : "Is the wifi reliable?",
+  "answerable" : true,
+  "topic" : "wifi",
+  "matchingReviews" : 3
+}, {
+  "id" : "a18",
+  "listingId" : 12543684,
+  "question" : "Is the kitchen well equipped for cooking?",
+  "answerable" : true,
+  "topic" : "kitchen",
+  "matchingReviews" : 4
+}, {
+  "id" : "a19",
+  "listingId" : 19101996,
+  "question" : "Are the beds comfortable?",
+  "answerable" : true,
+  "topic" : "beds",
+  "matchingReviews" : 4
+}, {
+  "id" : "a20",
+  "listingId" : 31087353,
+  "question" : "Was check-in easy?",
+  "answerable" : true,
+  "topic" : "checkin",
+  "matchingReviews" : 3
+}, {
+  "id" : "a21",
+  "listingId" : 29098489,
+  "question" : "How close is it to downtown?",
+  "answerable" : true,
+  "topic" : "downtown",
+  "matchingReviews" : 7
+}, {
+  "id" : "a22",
+  "listingId" : 18521819,
+  "question" : "Is the place clean?",
+  "answerable" : true,
+  "topic" : "clean",
+  "matchingReviews" : 21
+}, {
+  "id" : "a23",
+  "listingId" : 26954553,
+  "question" : "How responsive is the host?",
+  "answerable" : true,
+  "topic" : "host",
+  "matchingReviews" : 7
+}, {
+  "id" : "a24",
+  "listingId" : 36958278,
+  "question" : "Is it good for families with kids?",
+  "answerable" : true,
+  "topic" : "kids",
+  "matchingReviews" : 5
+}, {
+  "id" : "a25",
+  "listingId" : 29798879,
+  "question" : "Are there good views?",
+  "answerable" : true,
+  "topic" : "views",
+  "matchingReviews" : 12
+}, {
+  "id" : "a26",
+  "listingId" : 27931927,
+  "question" : "Is it a good place to bring a dog?",
+  "answerable" : true,
+  "topic" : "dogs",
+  "matchingReviews" : 17
+}, {
+  "id" : "a27",
+  "listingId" : 7674957,
+  "question" : "How is the hot tub?",
+  "answerable" : true,
+  "topic" : "hottub",
+  "matchingReviews" : 24
+}, {
+  "id" : "a28",
+  "listingId" : 721993461963622015,
+  "question" : "Is coffee provided?",
+  "answerable" : true,
+  "topic" : "coffee",
+  "matchingReviews" : 3
+}, {
+  "id" : "a29",
+  "listingId" : 43835750,
+  "question" : "How is the parking?",
+  "answerable" : true,
+  "topic" : "parking",
+  "matchingReviews" : 4
+}, {
+  "id" : "a30",
+  "listingId" : 10360188,
+  "question" : "Is it quiet at night, or is there noise?",
+  "answerable" : true,
+  "topic" : "noise",
+  "matchingReviews" : 6
+}, {
+  "id" : "a31",
+  "listingId" : 27853519,
+  "question" : "Is the wifi reliable?",
+  "answerable" : true,
+  "topic" : "wifi",
+  "matchingReviews" : 3
+}, {
+  "id" : "a32",
+  "listingId" : 43580801,
+  "question" : "Is the kitchen well equipped for cooking?",
+  "answerable" : true,
+  "topic" : "kitchen",
+  "matchingReviews" : 3
+}, {
+  "id" : "a33",
+  "listingId" : 45892156,
+  "question" : "Are the beds comfortable?",
+  "answerable" : true,
+  "topic" : "beds",
+  "matchingReviews" : 3
+}, {
+  "id" : "a34",
+  "listingId" : 12848084,
+  "question" : "Was check-in easy?",
+  "answerable" : true,
+  "topic" : "checkin",
+  "matchingReviews" : 3
+}, {
+  "id" : "a35",
+  "listingId" : 29026930,
+  "question" : "How close is it to downtown?",
+  "answerable" : true,
+  "topic" : "downtown",
+  "matchingReviews" : 6
+}, {
+  "id" : "a36",
+  "listingId" : 32819433,
+  "question" : "Is the place clean?",
+  "answerable" : true,
+  "topic" : "clean",
+  "matchingReviews" : 18
+}, {
+  "id" : "a37",
+  "listingId" : 36573403,
+  "question" : "How responsive is the host?",
+  "answerable" : true,
+  "topic" : "host",
+  "matchingReviews" : 6
+}, {
+  "id" : "a38",
+  "listingId" : 40784083,
+  "question" : "Is it good for families with kids?",
+  "answerable" : true,
+  "topic" : "kids",
+  "matchingReviews" : 12
+}, {
+  "id" : "a39",
+  "listingId" : 21013638,
+  "question" : "Are there good views?",
+  "answerable" : true,
+  "topic" : "views",
+  "matchingReviews" : 5
+}, {
+  "id" : "a40",
+  "listingId" : 33522770,
+  "question" : "Is it a good place to bring a dog?",
+  "answerable" : true,
+  "topic" : "dogs",
+  "matchingReviews" : 7
+}, {
+  "id" : "u01",
+  "listingId" : 12286328,
+  "question" : "Is there a hot tub?",
+  "answerable" : false,
+  "topic" : "hottub_absent",
+  "matchingReviews" : 0
+}, {
+  "id" : "u02",
+  "listingId" : 39487580,
+  "question" : "Is there a sauna?",
+  "answerable" : false,
+  "topic" : "sauna",
+  "matchingReviews" : 0
+}, {
+  "id" : "u03",
+  "listingId" : 18375617,
+  "question" : "Is there a piano?",
+  "answerable" : false,
+  "topic" : "piano",
+  "matchingReviews" : 0
+}, {
+  "id" : "u04",
+  "listingId" : 15510852,
+  "question" : "Is there an EV charger?",
+  "answerable" : false,
+  "topic" : "ev",
+  "matchingReviews" : 0
+}, {
+  "id" : "u05",
+  "listingId" : 40087092,
+  "question" : "Is there a swimming pool?",
+  "answerable" : false,
+  "topic" : "pool",
+  "matchingReviews" : 0
+}, {
+  "id" : "u06",
+  "listingId" : 3084395,
+  "question" : "Is there a gym or exercise equipment?",
+  "answerable" : false,
+  "topic" : "gym",
+  "matchingReviews" : 0
+}, {
+  "id" : "u07",
+  "listingId" : 21693285,
+  "question" : "Can you see the ocean from the house?",
+  "answerable" : false,
+  "topic" : "ocean",
+  "matchingReviews" : 0
+}, {
+  "id" : "u08",
+  "listingId" : 47330330,
+  "question" : "Is there a home theater or projector?",
+  "answerable" : false,
+  "topic" : "theater",
+  "matchingReviews" : 0
+}, {
+  "id" : "u09",
+  "listingId" : 16810083,
+  "question" : "Is there an elevator?",
+  "answerable" : false,
+  "topic" : "elevator",
+  "matchingReviews" : 0
+}, {
+  "id" : "u10",
+  "listingId" : 2072026,
+  "question" : "Is there a ping pong table?",
+  "answerable" : false,
+  "topic" : "pingpong",
+  "matchingReviews" : 0
+}, {
+  "id" : "u11",
+  "listingId" : 29902436,
+  "question" : "Is there a hot tub?",
+  "answerable" : false,
+  "topic" : "hottub_absent",
+  "matchingReviews" : 0
+}, {
+  "id" : "u12",
+  "listingId" : 33665924,
+  "question" : "Is there a sauna?",
+  "answerable" : false,
+  "topic" : "sauna",
+  "matchingReviews" : 0
+}, {
+  "id" : "u13",
+  "listingId" : 732570591669613613,
+  "question" : "Is there a piano?",
+  "answerable" : false,
+  "topic" : "piano",
+  "matchingReviews" : 0
+}, {
+  "id" : "u14",
+  "listingId" : 19118629,
+  "question" : "Is there an EV charger?",
+  "answerable" : false,
+  "topic" : "ev",
+  "matchingReviews" : 0
+}, {
+  "id" : "u15",
+  "listingId" : 15867765,
+  "question" : "Is there a swimming pool?",
+  "answerable" : false,
+  "topic" : "pool",
+  "matchingReviews" : 0
+}, {
+  "id" : "u16",
+  "listingId" : 15568000,
+  "question" : "Is there a gym or exercise equipment?",
+  "answerable" : false,
+  "topic" : "gym",
+  "matchingReviews" : 0
+}, {
+  "id" : "u17",
+  "listingId" : 38217215,
+  "question" : "Can you see the ocean from the house?",
+  "answerable" : false,
+  "topic" : "ocean",
+  "matchingReviews" : 0
+}, {
+  "id" : "u18",
+  "listingId" : 20473937,
+  "question" : "Is there a home theater or projector?",
+  "answerable" : false,
+  "topic" : "theater",
+  "matchingReviews" : 0
+}, {
+  "id" : "u19",
+  "listingId" : 16977918,
+  "question" : "Is there an elevator?",
+  "answerable" : false,
+  "topic" : "elevator",
+  "matchingReviews" : 0
+}, {
+  "id" : "u20",
+  "listingId" : 38935174,
+  "question" : "Is there a ping pong table?",
+  "answerable" : false,
+  "topic" : "pingpong",
+  "matchingReviews" : 0
+} ]
