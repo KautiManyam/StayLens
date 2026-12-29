@@ -131,6 +131,17 @@ class CitationValidatorTest {
     }
 
     @Test
+    void inlineLabelsAreStrippedFromAnswerAndClaims() {
+        Result r = run("""
+                {"abstain": false, "answer": "Parking is a plus. [R1][R2]", "claims": [
+                  {"text": "Designated parking (R1, R2) is easy [R3]", "citations": ["R1"]}]}""");
+        assertThat(r.answer()).isEqualTo("Parking is a plus.");
+        assertThat(r.claims().getFirst().text()).isEqualTo("Designated parking is easy");
+        assertThat(Prompts.stripInlineLabels("Quiet [R1 and R4].")).isEqualTo("Quiet.");
+        assertThat(Prompts.stripInlineLabels("Room 1R is fine")).isEqualTo("Room 1R is fine");
+    }
+
+    @Test
     void codeFencedJsonIsTolerated() {
         assertThat(validator.parse("```json\n{\"abstain\": true}\n```")).isPresent();
     }

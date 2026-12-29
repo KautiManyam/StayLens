@@ -114,11 +114,11 @@ public class CitationValidator {
                 }
             }
             if (!cited.isEmpty()) {
-                kept.add(new ValidClaim(claim.text().strip(), List.copyOf(cited.values())));
+                kept.add(new ValidClaim(Prompts.stripInlineLabels(claim.text()), List.copyOf(cited.values())));
             }
         }
         boolean abstained = kept.isEmpty();
-        return new Result(abstained, false, abstained ? null : model.answer(), kept,
+        return new Result(abstained, false, abstained ? null : Prompts.stripInlineLabels(model.answer()), kept,
                 droppedLabels, List.copyOf(droppedIds));
     }
 

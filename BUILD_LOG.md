@@ -67,3 +67,75 @@ Commands:
 - `npm --prefix frontend test` → vitest, `src/lib/sanitize.test.ts` 12/12 passed. It covers `<img src=x onerror=alert(1)>`, `<mark onclick=…>`, `<mark >` and `<mark/onclick>`, a tag split around a mark, script and svg tags, and entity preservation.
 - `npm --prefix frontend run dev` → `curl localhost:5173` returned 200 and the StayLens `<title>`. The server was stopped afterwards.
 - The backend was not running (`curl localhost:8080/api/health` → connection refused), so the proxied `POST /api/search` returned HTTP 500 from the Vite proxy. The UI shows its "server unavailable" error state for that.
+
+## Phase 1: Ingestion + PII redaction
+
+Built (`com.staylens.ingest`):
+- `IngestCommand` is an `ApplicationRunner` that only acts when the first non-option arg is `ingest`. Options: `--listings`, `--reviews`, `--max-listings` (300), `--min-reviews` (15), `--reviews-per-listing` (60).
+- `IngestService` streams both CSVs with commons-csv (`CSVFormat.DEFAULT` + header; it detects gzip from the magic bytes, so `.csv` or `.csv.gz` both work).
+  - **Listings:** keeps `number_of_reviews >= 15` with an English description, then the top 300 by `number_of_reviews` (ties broken by id). `price` "$1,234.00" becomes cents, `amenities` is parsed with Jackson into `TEXT[]`, the name and description are stripped of HTML, and `neighbourhood` comes from `neighbourhood_cleansed`.
+  - **Reviews:** keeps reviews for the selected listings and skips empty, auto-generated ("The host canceled…"/"automated posting") and non-English ones. A bounded min-heap per listing keeps the 60 most recent (by date, then id).
+  - **Insert:** multi-row `INSERT … ON CONFLICT (id) DO NOTHING` through `JdbcClient`, 500 rows per statement. Raw text lives only in memory between parsing and redaction. Logs show counts only.
+- `HtmlText` turns `<br/>`/`<p>` into newlines, drops other tags and unescapes named and numeric entities.
+- `LanguageDetector` (pure Java): checks the share of Latin script, then the share of English function words plus about 200 common English review words. Short telegraphic reviews like "Great location, super clean" have almost no function words, so the review words are needed for those. The English count must beat ES/FR/DE/IT/PT/NL function-word lists, which have English homographs such as "a", "in" and "is" removed.
+- `Redactor` (pure Java, no network, immutable), passes in order:
+  1. `[EMAIL]`, including the `(at)`/`dot` forms.
+  2. `[URL]`: http(s), www., bare domains.
+  3. `[PHONE]`: NANP in all common formats, international `+CC …`, and 7-digit local numbers.
+  4. `[ADDRESS]`: number + capitalised street name + street type, optional Apt/Unit, plus PO Box.
+  5. The review's `reviewer_name` becomes `[GUEST]` and the listing's `host_name` becomes `[HOST]`. Matching is case-insensitive on whole words, with these rules:
+     - Multi-person hosts ("Jim And Pam", "Jen & AJ") are split.
+     - Company hosts ("Blue Ridge Getaways") are matched only as a whole phrase, so "Blue Ridge Parkway" survives.
+     - Hosts named like common lower-case words (Will, Pat, Drew…) match only when capitalised.
+     - Contractions ("Don't") are never names.
+  6. `[NAME]`: any capitalised word in `first_names.txt`.
+- Resource word lists:
+  - `first_names.txt`: exactly 5,000 names, the top US given names by cumulative popularity in SSA baby-name data 1880–2008 (public domain, via github.com/hadley/data-baby-names). SSA artefacts like "Unknown", "Infant" and "Baby" were removed.
+  - `name_common_words.txt`: 270 first names that are also common words, months, places or brands (Grace, May, Will, Rose, Summer, Bill, Queen, King, West, River, Charlotte, Haywood, French, Helene…). These are never redacted on their own, only with a strong cue: "host Will", "Thanks, Grace!", "Mr. King", or "[NAME] and Rose". Sentence-initial common words are also skipped.
+  - `name_protected_phrases.txt`: place and brand phrases whose words are never `[NAME]` (Trader Joe's, Max Patch, Harris Teeter, Sierra Nevada, Warren Wilson, Wes Anderson…).
+- **Tuning was data-driven but text-free.** An offline audit tool (in the scratchpad, not shipped) printed only aggregate word counts. It showed which capitalised name-words were redacted and kept across all 154,864 English reviews of the 300 listings. It found false positives like Haywood (Rd), French (Broad), Harris (Teeter), Helene (the 2024 hurricane), January, Arden and Fletcher, which were added to the lists above. A second audit found the first language detector was rejecting about 1,250 short telegraphic English reviews. The fix took rejections from 2,043 to 792, and the remaining rejections are dominated by es/de/fr words.
+
+Run: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments="ingest --listings=data/raw/listings.csv.gz --reviews=data/raw/reviews.csv.gz --max-listings=300"` (about 23 s). The local DB was truncated once before the final run so that every row uses the final redactor.
+- **Listings:** 2,865 read → 2,067 with ≥15 reviews → 2,022 with an English description → **300 selected and inserted**. 281 have a price; they average 47 amenities.
+- **Reviews:** 351,068 rows read → 156,907 for the selected listings. Skipped: 0 empty, 0 auto-generated (this scrape contains none; `grep -ci "automated posting"` = 0), 792 non-English. **18,000 selected and inserted, exactly 60 for each of the 300 listings** (dates 2019-08-26 … 2026-09-19).
+  - **This is above the SPEC's 10,000–14,000 target and was not tuned.** Every top-300 listing has far more than 60 English reviews (`number_of_reviews` ranges from 331 to 1,588), so 300 × 60 = 18,000 is the deterministic result of the SPEC's own rules. To land in range you would need, for example, `--reviews-per-listing=40` (12,000).
+- **Redactions:** 9,481 total in 6,599 reviews. By type: HOST 8,121, NAME 1,294, GUEST 65, ADDRESS 1, EMAIL 0, URL 0, PHONE 0. Inside Airbnb or Airbnb already strips contact details from reviews; across the full file, the contact-detail patterns found almost nothing.
+- **PII scan on the real DB** (the same SQL as the integration test), run with `docker exec staylens-postgres psql -U staylens -d staylens -c "…"`:
+  - `SELECT count(*) FROM reviews WHERE comments_redacted ~ '@[A-Za-z0-9-]+\.[A-Za-z]{2,}'` → **0**
+  - `SELECT count(*) FROM reviews WHERE comments_redacted ~ '\(?[0-9]{3}\)?[-. ]?[0-9]{3}[-. ]?[0-9]{4}'` → **0**
+  - `… ~* '(https?://|www\.)'` → **0**
+  - Rows containing `[HOST]`: 6,220. `[NAME]`: 1,066. `[GUEST]`: 62.
+- Re-running `ingest` is idempotent: 0 inserted, as asserted in the test.
+
+Tests: `mvn -f backend test -Dtest='RedactorTest,LanguageDetectorTest,HtmlTextTest,IngestServiceTest,EmbedServiceTest' -Dsurefire.failIfNoSpecifiedTests=false` → all green (69 tests).
+- `RedactorTest`: 46 cases, covering names, host/guest variants, emails, phones, URLs and addresses. 16 false-positive cases stay unchanged, including "Grace period…", "May was lovely…", "Will definitely return!", "Rose garden…", "Summer…", "Bill for…", "King bed", "Trader Joe's", "West Asheville", "Charlotte and Raleigh" and "Mount Mitchell".
+- `IngestServiceTest` (`@IntegrationTest`): ingests `src/test/resources/fixtures/listings.csv` and `reviews.csv.gz`. The fixtures have multiline quoted fields, HTML, entities, an auto review, a Spanish review, an empty review, PII and a company host. The test asserts the selection, the 3-per-listing cap, the parsed price/amenities/HTML, exact redacted strings, `redaction_count`, zero email and 10-digit-phone matches, that no raw names remain, and an idempotent rerun.
+
+Not redacted: listing descriptions and names. They are the host's public listing copy, and the SPEC only requires redacting reviews.
+
+## Phase 2: Embeddings backfill
+
+Built:
+- `EmbedCommand` (`embed [--batch-size=100] [--concurrency=4]`) and `EmbedService`.
+  - **Load:** loads `id, comments_redacted` where `embedding IS NULL`, ordered by id.
+  - **Embed:** batches of 100 run on `Executors.newVirtualThreadPerTaskExecutor()`, with a `Semaphore(4)` capping in-flight batches.
+  - **Write:** each batch is written as soon as it returns, in one statement: `UPDATE reviews r SET embedding = v.emb FROM (VALUES (CAST(? AS bigint), CAST(? AS vector)), …) v(id, emb) WHERE r.id = v.id AND r.embedding IS NULL`. Vectors are bound as `'[..]'` strings.
+  - **Errors:** a failed batch is logged with ids only and counted, and the command exits non-zero with "rerun `embed` to fill the remaining gaps". It is resumable by construction.
+  - **Logs:** total tokens (from the API `usage`) and the cost at $0.02 / 1M tokens.
+  - Only the redacted text is embedded.
+- The existing `OpenAiEmbeddingClient`/`OpenAiHttp` were reviewed and left unchanged. They already do 100-input batches, a 20 s read timeout and exponential backoff on 429/5xx/I/O errors.
+- **HNSW: shipped as `V2__vector_index.sql`** (`CREATE INDEX IF NOT EXISTS reviews_embedding_hnsw ON reviews USING hnsw (embedding vector_cosine_ops)`), not as a separate `index` command. Flyway `outOfOrder` plus the fact that HNSW maintains itself on UPDATE make this the simplest correct option: rows with NULL embeddings are just not indexed. At 18k rows, incremental maintenance costs seconds. It was applied locally as v2 (alongside another agent's V3).
+- `EmbedServiceTest` (`@IntegrationTest`, `FakeEmbeddingClient`):
+  - 250 seeded reviews (3 batches) all get embedded.
+  - The stored vector equals the fake vector of the redacted text (cosine distance < 1e-5).
+  - A 2nd run has 0 pending and embeds 0.
+  - Nulling 5 rows and rerunning embeds exactly 5.
+  - The HNSW index exists.
+
+Real run against the local DB with `text-embedding-3-small`, using `mvn -f backend spring-boot:run -Dspring-boot.run.arguments="embed"`:
+- **Run 1:** Docker Desktop crashed mid-run (host memory pressure; all containers exited 255) and the DB went away. It embedded 16,300 of 18,000 in 180 batches, with 17 batches failing on the DB connection. 765,487 tokens, $0.01531, 280.9 s wall, most of it waiting through the outage. Exit code non-zero, as designed.
+- **Run 2 (resume):** 1,700 pending → 1,700 embedded in 17 batches, 0 failed. 80,632 tokens, $0.00161, **17.6 s wall**.
+- **Run 3:** "embedded 0 of 0 reviews in 0 batches", 12 ms.
+- **Total: 846,119 tokens ≈ $0.0169.** A few of run 1's failed batches may have been billed by OpenAI before their DB write failed; at most 1,700 reviews' worth, about 80k tokens or $0.002.
+- Clean-run throughput, extrapolated from run 2: about 100 reviews/s, so all 18,000 would take about 3 min.
+- `SELECT count(*) FROM reviews WHERE embedding IS NULL` → **0** (18,000 / 18,000 embedded). Indexes on `reviews`: pkey, `reviews_listing_idx`, `reviews_tsv_idx`, `reviews_embedding_hnsw`.

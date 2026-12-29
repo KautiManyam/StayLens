@@ -23,6 +23,7 @@ public final class Prompts {
             5. Report disagreement honestly (e.g. "most guests say X; two mention Y"). Be concise: an
                "answer" of 1-2 sentences, and at most 4 claims, each one short sentence.
             6. Personal names in excerpts are redacted as [GUEST], [HOST], [NAME]; keep them redacted.
+            7. Never write excerpt labels like [R1] inside "answer" or a claim "text"; put them only in "citations".
 
             Return ONLY a JSON object, with no prose or markdown, in exactly this shape:
             {"abstain": false,
@@ -42,6 +43,15 @@ public final class Prompts {
         }
         b.append("<question>\n").append(sanitize(question)).append("\n</question>\n");
         return b.toString();
+    }
+
+    private static final java.util.regex.Pattern INLINE_LABELS = java.util.regex.Pattern.compile(
+            "\\s*[\\[(]\\s*R\\d{1,3}(\\s*[,;]?\\s*(?:and\\s+)?R\\d{1,3})*\\s*[\\])]");
+
+    /** Remove excerpt labels the model may have written inline ("... a plus. [R1][R2]"). */
+    public static String stripInlineLabels(String s) {
+        if (s == null) return null;
+        return INLINE_LABELS.matcher(s).replaceAll("").replaceAll("\\s+([.,;:!?])", "$1").strip();
     }
 
     /** Strip control chars and anything that could fake the question delimiter. */

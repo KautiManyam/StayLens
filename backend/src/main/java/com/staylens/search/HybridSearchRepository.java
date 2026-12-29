@@ -97,7 +97,7 @@ public class HybridSearchRepository {
             sql.append("""
                     fts AS (
                       SELECT r.id, r.listing_id,
-                             ROW_NUMBER() OVER (ORDER BY ts_rank_cd(r.tsv, q.tsq, 1) DESC, r.id) AS rnk,
+                             ROW_NUMBER() OVER (ORDER BY ts_rank(r.tsv, q.tsq, 1) DESC, r.id) AS rnk,
                              NULL::float8 AS dist
                       FROM %s r, q
                       WHERE r.tsv @@ q.tsq
@@ -140,6 +140,9 @@ public class HybridSearchRepository {
                 // filter; iterative scan keeps searching until `depth` rows are found.
                 jdbc.sql("SET LOCAL hnsw.ef_search = " + Math.max(depth, 100)).update();
                 jdbc.sql("SET LOCAL hnsw.iterative_scan = relaxed_order").update();
+                // 1536-dim vectors are TOASTed, and the planner doesn't charge for detoasting, so it
+                // wrongly prefers a seq scan (~250 ms) over HNSW (~10-40 ms) on this table size.
+                jdbc.sql("SET LOCAL enable_seqscan = off").update();
             }
             return jdbc.sql(sql.toString())
                     .params(params)
