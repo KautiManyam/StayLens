@@ -27,10 +27,6 @@ import java.util.Map;
 @Service
 public class HybridSearchService {
 
-    /** Candidates each ranking contributes before fusion. */
-    static final int DEPTH = 100;
-    /** Max fused reviews considered for the listing roll-up. */
-    static final int FUSED_LIMIT = 300;
     static final int EVIDENCE_PER_LISTING = 3;
 
     private final HybridSearchRepository repo;
@@ -58,25 +54,10 @@ public class HybridSearchService {
     private SearchResponse doSearch(SearchRequest req, long start) {
         String query = req.query().strip();
         SearchMode mode = req.modeOrDefault();
+        SearchTuning t = tuning(mode);
         String qvec = mode == SearchMode.FTS ? null : embedder.embedLiteral(query);
 
-        List<RankedReview> ranked = repo.rank(query, qvec, mode,
-                new Scope.Global(req.filtersOrEmpty()), DEPTH, FUSED_LIMIT);
-
-        // Roll up: group by listing (reviews arrive best-first), keep top 3 per listing.
-        Map<Long, List<RankedReview>> byListing = new LinkedHashMap<>();
-        for (RankedReview r : ranked) {
-            List<RankedReview> top = byListing.computeIfAbsent(r.listingId(), k -> new ArrayList<>(3));
-            if (top.size() < EVIDENCE_PER_LISTING) top.add(r);
-        }
-        record Scored(long listingId, double score, List<RankedReview> evidence) {}
-        List<Scored> top = byListing.entrySet().stream()
-                .map(e -> new Scored(e.getKey(),
-                        e.getValue().stream().mapToDouble(RankedReview::rrf).sum(), e.getValue()))
-                .sorted(Comparator.comparingDouble(Scored::score).reversed()
-                        .thenComparingLong(Scored::listingId))
-                .limit(req.limitOrDefault())
-                .toList();
+        List<Scored> top = rank(query, qvec, mode, req.filtersOrEmpty(), req.limitOrDefault(), t);
 
         List<Long> listingIds = top.stream().map(Scored::listingId).toList();
         List<Long> reviewIds = top.stream().flatMap(s -> s.evidence().stream()).map(RankedReview::reviewId).toList();
@@ -101,6 +82,39 @@ public class HybridSearchService {
 
     private static double round(double v) {
         return Math.round(v * 1e6) / 1e6;
+    }
+
+    /** The tuning each mode runs with. */
+    public static SearchTuning tuning(SearchMode mode) {
+        return SearchTuning.ORIGINAL;
+    }
+
+    record Scored(long listingId, double score, List<RankedReview> evidence) {}
+
+    /** Fuse, then roll reviews up to listings (reviews arrive best-first). */
+    private List<Scored> rank(String query, String qvec, SearchMode mode, SearchApi.Filters filters, int limit,
+                              SearchTuning t) {
+        List<RankedReview> ranked = repo.rank(query, qvec, mode, new Scope.Global(filters),
+                t.depth(), t.fusedLimit(), t.fusion());
+        int keep = Math.max(t.rollupN(), EVIDENCE_PER_LISTING);
+        Map<Long, List<RankedReview>> byListing = new LinkedHashMap<>();
+        for (RankedReview r : ranked) {
+            List<RankedReview> best = byListing.computeIfAbsent(r.listingId(), k -> new ArrayList<>(keep));
+            if (best.size() < keep) best.add(r);
+        }
+        return byListing.entrySet().stream()
+                .map(e -> new Scored(e.getKey(),
+                        t.rollup(e.getValue().stream().mapToDouble(RankedReview::rrf).toArray()),
+                        e.getValue().subList(0, Math.min(EVIDENCE_PER_LISTING, e.getValue().size()))))
+                .sorted(Comparator.comparingDouble(Scored::score).reversed().thenComparingLong(Scored::listingId))
+                .limit(limit)
+                .toList();
+    }
+
+    /** Ranked listing ids under an explicit tuning, for the `tune` command (no snippets, no timer). */
+    public List<Long> rankListings(String query, SearchMode mode, int limit, SearchTuning t) {
+        String qvec = mode == SearchMode.FTS ? null : embedder.embedLiteral(query);
+        return rank(query, qvec, mode, null, limit, t).stream().map(Scored::listingId).toList();
     }
 
     /** Ranked listing ids only, for the evaluation harness (no snippets). */

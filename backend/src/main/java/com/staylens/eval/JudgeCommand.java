@@ -141,8 +141,18 @@ public class JudgeCommand implements ApplicationRunner {
         double kappa = Metrics.cohensKappa(java.util.Arrays.copyOf(r1, n), java.util.Arrays.copyOf(r2, n), 2);
         Files.writeString(EvalFiles.dir().resolve("qrels_handcheck.md"), sheet.toString());
 
+        // Keep judgments added by `tune` (listings outside this pool) instead of dropping them.
+        Set<String> pooled = new java.util.HashSet<>();
+        judgments.forEach(j -> pooled.add(key(j.queryId(), j.listingId())));
+        boolean extra = done.values().stream().anyMatch(j -> !pooled.contains(key(j.queryId(), j.listingId())));
+        done.values().stream()
+                .filter(j -> !pooled.contains(key(j.queryId(), j.listingId())))
+                .sorted(java.util.Comparator.comparing(Judgment::queryId).thenComparingLong(Judgment::listingId))
+                .forEach(judgments::add);
+
         var meta = new Qrels.Meta(judges.relevanceModel(), Judges.RELEVANCE_RUBRIC, queries.size(), judgments.size(),
-                "top-" + POOL_DEPTH + " union of fts, vector, hybrid; unjudged = 0",
+                "top-" + POOL_DEPTH + " union of fts, vector, hybrid; unjudged = 0"
+                        + (extra ? "; plus the top-10 of every `tune` configuration on its query split" : ""),
                 new Qrels.SecondJudge(judges.secondModel(), n, SAMPLE_FRACTION,
                         n == 0 ? 0 : (double) exact / n, n == 0 ? 0 : (double) binary / n, kappa,
                         "Independent LLM re-grade of a seeded sample. Not a human check: see qrels_handcheck.md."));

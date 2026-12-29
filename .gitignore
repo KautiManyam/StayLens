@@ -6,6 +6,7 @@
 data/raw/
 # build output
 target/
+target-*/
 node_modules/
 dist/
 loadtest/target/

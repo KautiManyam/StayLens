@@ -53,6 +53,19 @@ public class HybridSearchRepository {
      * @param limit max fused reviews returned, best first
      */
     public List<RankedReview> rank(String query, String qvec, SearchMode mode, Scope scope, int depth, int limit) {
+        return rank(query, qvec, mode, scope, depth, limit, Fusion.STANDARD);
+    }
+
+    /**
+     * Weighted RRF: score = wFts / (k + ftsRank) + wVec / (k + vecRank). {@link Fusion#STANDARD} is
+     * plain RRF (k = 60, equal weights).
+     */
+    public record Fusion(int k, double wFts, double wVec) {
+        public static final Fusion STANDARD = new Fusion(RRF_K, 1.0, 1.0);
+    }
+
+    public List<RankedReview> rank(String query, String qvec, SearchMode mode, Scope scope, int depth, int limit,
+                                   Fusion fusion) {
         boolean useFts = mode != SearchMode.VECTOR;
         boolean useVec = mode != SearchMode.FTS;
         if (useVec && qvec == null) {
@@ -124,7 +137,7 @@ public class HybridSearchRepository {
         sql.append("""
                 fused AS (
                   SELECT id, listing_id,
-                         SUM(1.0 / (%d + rnk))              AS rrf,
+                         SUM(CASE WHEN src = 'f' THEN %s ELSE %s END / (%d + rnk)) AS rrf,
                          MIN(rnk) FILTER (WHERE src = 'f')::int AS fts_rank,
                          MIN(rnk) FILTER (WHERE src = 'v')::int AS vec_rank,
                          MIN(dist)                          AS dist
@@ -132,7 +145,8 @@ public class HybridSearchRepository {
                   GROUP BY id, listing_id
                 )
                 SELECT * FROM fused ORDER BY rrf DESC, id LIMIT :limit
-                """.formatted(RRF_K, String.join(" UNION ALL ", parts)));
+                """.formatted(Double.toString(fusion.wFts()), Double.toString(fusion.wVec()), fusion.k(),
+                String.join(" UNION ALL ", parts)));
 
         return tx.execute(status -> {
             if (useVec && scope instanceof Scope.Global) {

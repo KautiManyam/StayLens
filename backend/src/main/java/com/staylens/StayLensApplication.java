@@ -14,7 +14,7 @@ import java.util.Set;
 public class StayLensApplication {
 
     /** First-argument commands that run as a one-shot CLI instead of the web server. */
-    public static final Set<String> CLI_COMMANDS = Set.of("ingest", "embed", "index", "eval", "judge", "questions");
+    public static final Set<String> CLI_COMMANDS = Set.of("ingest", "embed", "index", "eval", "judge", "questions", "tune");
 
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(StayLensApplication.class);

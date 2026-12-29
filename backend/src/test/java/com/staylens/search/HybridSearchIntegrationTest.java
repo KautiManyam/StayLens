@@ -78,6 +78,21 @@ class HybridSearchIntegrationTest {
     }
 
     @Test
+    void weightedFusionAppliesPerRankingWeightsAndK() {
+        String q = "quiet place with fast wifi";
+        var fusion = new HybridSearchRepository.Fusion(10, 1.0, 2.0);
+        List<RankedReview> hybrid = repo.rank(q, embedder.embedLiteral(q), SearchMode.HYBRID,
+                new Scope.Global(Filters.NONE), 100, 300, fusion);
+        assertThat(hybrid).isNotEmpty();
+        for (RankedReview r : hybrid) {
+            double expected = (r.ftsRank() == null ? 0 : 1.0 / (10 + r.ftsRank()))
+                    + (r.vecRank() == null ? 0 : 2.0 / (10 + r.vecRank()));
+            assertThat(r.rrf()).isCloseTo(expected, org.assertj.core.data.Offset.offset(1e-9));
+        }
+        assertThat(hybrid).extracting(RankedReview::rrf).isSortedAccordingTo((a, b) -> Double.compare(b, a));
+    }
+
+    @Test
     void ftsMissesParaphraseButVectorFindsIt() {
         // "noisy street" shares no lexeme with "Lots of traffic sounds at night from the main road."
         assertThat(rank("noisy street", SearchMode.FTS, Filters.NONE))
