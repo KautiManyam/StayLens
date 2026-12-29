@@ -7,7 +7,7 @@ import type { ListingDetail } from '../api';
  */
 export const MOCK_LISTINGS: ListingDetail[] = [
   {
-    id: 1001,
+    id: '1001',
     name: 'Light-filled bungalow, walk to downtown',
     description:
       'A 1920s craftsman bungalow on a quiet tree-lined street in Montford. Two bedrooms, a dedicated desk with a monitor, and gigabit fiber. Downtown restaurants and breweries are a 12-minute walk.\n\nThe front porch has rocking chairs and a view of the mountains in winter. Fully stocked kitchen, washer/dryer, off-street parking for one car.\n\nNo parties or events. Quiet hours 10pm–8am.',
@@ -23,16 +23,16 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: 'https://a0.muscache.com/pictures/mock-1001.jpg',
     amenities: ['Wifi', 'Dedicated workspace', 'Kitchen', 'Washer', 'Dryer', 'Free parking on premises', 'Coffee maker', 'Air conditioning'],
     reviews: [
-      { reviewId: 50011, date: '2026-08-30', text: 'Super quiet street at night and the wifi was fast enough for back-to-back video calls. The walk to downtown restaurants is easy and pretty.' },
-      { reviewId: 50012, date: '2026-08-02', text: 'The desk setup with the monitor made remote work painless. Coffee on the porch every morning was the highlight.' },
-      { reviewId: 50013, date: '2026-07-14', text: 'Clean, bright and exactly as pictured. Walkable to everything downtown — we never moved the car.' },
-      { reviewId: 50014, date: '2026-06-21', text: 'Lovely house but the bedroom upstairs gets warm in summer; the AC unit helps but is a bit loud.' },
-      { reviewId: 50015, date: '2026-05-09', text: 'Parking was simple, check-in instructions were clear, and the host left local restaurant recommendations.' },
-      { reviewId: 50016, date: '2026-03-28', text: 'Kitchen had everything we needed to cook. Neighborhood felt safe for evening walks.' },
+      { reviewId: '50011', date: '2026-08-30', text: 'Super quiet street at night and the wifi was fast enough for back-to-back video calls. The walk to downtown restaurants is easy and pretty.' },
+      { reviewId: '50012', date: '2026-08-02', text: 'The desk setup with the monitor made remote work painless. Coffee on the porch every morning was the highlight.' },
+      { reviewId: '50013', date: '2026-07-14', text: 'Clean, bright and exactly as pictured. Walkable to everything downtown — we never moved the car.' },
+      { reviewId: '50014', date: '2026-06-21', text: 'Lovely house but the bedroom upstairs gets warm in summer; the AC unit helps but is a bit loud.' },
+      { reviewId: '50015', date: '2026-05-09', text: 'Parking was simple, check-in instructions were clear, and the host left local restaurant recommendations.' },
+      { reviewId: '50016', date: '2026-03-28', text: 'Kitchen had everything we needed to cook. Neighborhood felt safe for evening walks.' },
     ],
   },
   {
-    id: 1002,
+    id: '1002',
     name: 'Treehouse studio with hot tub & mountain views',
     description:
       'Perched on a wooded ridge 15 minutes from downtown. Private cedar hot tub, king bed, wood stove, and floor-to-ceiling windows facing the Blue Ridge.\n\nThe last half-mile is a steep gravel road — 4WD recommended in winter. Starlink wifi.',
@@ -48,15 +48,15 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: null,
     amenities: ['Hot tub', 'Wifi', 'Indoor fireplace', 'Mountain view', 'Free parking on premises', 'Fire pit', 'BBQ grill'],
     reviews: [
-      { reviewId: 50021, date: '2026-09-04', text: 'The hot tub under the stars was magical. Totally silent at night except for the owls.' },
-      { reviewId: 50022, date: '2026-08-11', text: 'Gorgeous views. The gravel driveway is steep — our little sedan made it but slowly.' },
-      { reviewId: 50023, date: '2026-07-19', text: 'Wifi was decent for streaming but dropped a couple of times during a work call.' },
-      { reviewId: 50024, date: '2026-06-02', text: 'Romantic and private. The wood stove made it cozy even in a rainy week.' },
-      { reviewId: 50025, date: '2026-04-15', text: 'Not walkable to anything, you will need a car, but that is the point — total seclusion.' },
+      { reviewId: '50021', date: '2026-09-04', text: 'The hot tub under the stars was magical. Totally silent at night except for the owls.' },
+      { reviewId: '50022', date: '2026-08-11', text: 'Gorgeous views. The gravel driveway is steep — our little sedan made it but slowly.' },
+      { reviewId: '50023', date: '2026-07-19', text: 'Wifi was decent for streaming but dropped a couple of times during a work call.' },
+      { reviewId: '50024', date: '2026-06-02', text: 'Romantic and private. The wood stove made it cozy even in a rainy week.' },
+      { reviewId: '50025', date: '2026-04-15', text: 'Not walkable to anything, you will need a car, but that is the point — total seclusion.' },
     ],
   },
   {
-    id: 1003,
+    id: '1003',
     name: 'Private room in West Asheville arts district',
     description:
       'A bright private bedroom with its own bathroom in our home on Haywood Road. Shared kitchen. Walk to coffee shops, tacos, and live music.',
@@ -72,14 +72,14 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: 'https://a0.muscache.com/pictures/mock-1003.jpg',
     amenities: ['Wifi', 'Private entrance', 'Shared kitchen', 'Coffee maker', 'Street parking'],
     reviews: [
-      { reviewId: 50031, date: '2026-08-25', text: 'Great value and walkable to restaurants on Haywood. Some street noise on Friday night from the bar nearby.' },
-      { reviewId: 50032, date: '2026-07-30', text: 'The host was friendly and gave us tips for hiking. Room was spotless.' },
-      { reviewId: 50033, date: '2026-06-18', text: 'Wifi was fast and reliable. Bed was comfortable. Bathroom is small but private.' },
-      { reviewId: 50034, date: '2026-05-01', text: 'Loved the neighborhood — murals, coffee, a great taco spot two blocks away.' },
+      { reviewId: '50031', date: '2026-08-25', text: 'Great value and walkable to restaurants on Haywood. Some street noise on Friday night from the bar nearby.' },
+      { reviewId: '50032', date: '2026-07-30', text: 'The host was friendly and gave us tips for hiking. Room was spotless.' },
+      { reviewId: '50033', date: '2026-06-18', text: 'Wifi was fast and reliable. Bed was comfortable. Bathroom is small but private.' },
+      { reviewId: '50034', date: '2026-05-01', text: 'Loved the neighborhood — murals, coffee, a great taco spot two blocks away.' },
     ],
   },
   {
-    id: 1004,
+    id: '1004',
     name: 'Family farmhouse near Biltmore, sleeps 8',
     description:
       'Spacious four-bedroom farmhouse on two acres, five minutes from the Biltmore Estate. Big kitchen, game room, fenced yard for dogs, and a long dining table for family dinners.',
@@ -95,14 +95,14 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: null,
     amenities: ['Wifi', 'Kitchen', 'Pets allowed', 'Fenced yard', 'Washer', 'Dryer', 'Crib', 'High chair', 'Free parking on premises', 'Game room'],
     reviews: [
-      { reviewId: 50041, date: '2026-09-10', text: 'Perfect for our two families with kids. The fenced yard meant the dog could run around.' },
-      { reviewId: 50042, date: '2026-08-07', text: 'Five minutes to Biltmore, very convenient. The kitchen is huge and well stocked.' },
-      { reviewId: 50043, date: '2026-07-04', text: 'Quiet at night, you can hear the crickets. The wifi was okay but slow upstairs.' },
-      { reviewId: 50044, date: '2026-05-22', text: 'Beds were comfortable and there were plenty of towels. Game room kept the teenagers happy.' },
+      { reviewId: '50041', date: '2026-09-10', text: 'Perfect for our two families with kids. The fenced yard meant the dog could run around.' },
+      { reviewId: '50042', date: '2026-08-07', text: 'Five minutes to Biltmore, very convenient. The kitchen is huge and well stocked.' },
+      { reviewId: '50043', date: '2026-07-04', text: 'Quiet at night, you can hear the crickets. The wifi was okay but slow upstairs.' },
+      { reviewId: '50044', date: '2026-05-22', text: 'Beds were comfortable and there were plenty of towels. Game room kept the teenagers happy.' },
     ],
   },
   {
-    id: 1005,
+    id: '1005',
     name: 'Downtown loft above the Grove Arcade',
     description:
       'Exposed-brick loft in the heart of downtown. Steps from restaurants, galleries and the Saturday market. Note: this is a city location — expect some street noise on weekend nights.',
@@ -118,15 +118,15 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: 'https://a0.muscache.com/pictures/mock-1005.jpg',
     amenities: ['Wifi', 'Kitchen', 'Elevator', 'Air conditioning', 'Paid parking off premises', 'Self check-in'],
     reviews: [
-      { reviewId: 50051, date: '2026-09-01', text: 'Location cannot be beaten — every restaurant downtown is within a five minute walk.' },
-      { reviewId: 50052, date: '2026-08-15', text: 'It does get noisy on Friday and Saturday night with people leaving the bars. Earplugs were provided.' },
-      { reviewId: 50053, date: '2026-07-20', text: 'Fast wifi, worked remotely for a week without problems.' },
-      { reviewId: 50054, date: '2026-06-06', text: 'Parking is in a garage a block away, which was a bit expensive.' },
-      { reviewId: 50055, date: '2026-04-28', text: 'Beautiful loft, very clean, the self check-in was smooth.' },
+      { reviewId: '50051', date: '2026-09-01', text: 'Location cannot be beaten — every restaurant downtown is within a five minute walk.' },
+      { reviewId: '50052', date: '2026-08-15', text: 'It does get noisy on Friday and Saturday night with people leaving the bars. Earplugs were provided.' },
+      { reviewId: '50053', date: '2026-07-20', text: 'Fast wifi, worked remotely for a week without problems.' },
+      { reviewId: '50054', date: '2026-06-06', text: 'Parking is in a garage a block away, which was a bit expensive.' },
+      { reviewId: '50055', date: '2026-04-28', text: 'Beautiful loft, very clean, the self check-in was smooth.' },
     ],
   },
   {
-    id: 1006,
+    id: '1006',
     name: 'Cozy cabin on the creek — dog friendly',
     description:
       'A small log cabin beside a rushing creek in Haw Creek. Screened porch, fire pit, and trails from the door. Dogs welcome (up to two).',
@@ -142,9 +142,9 @@ export const MOCK_LISTINGS: ListingDetail[] = [
     pictureUrl: null,
     amenities: ['Wifi', 'Pets allowed', 'Fire pit', 'Kitchen', 'Free parking on premises', 'Heating'],
     reviews: [
-      { reviewId: 50061, date: '2026-08-28', text: 'Falling asleep to the sound of the creek was the best. Our dog loved the trails.' },
-      { reviewId: 50062, date: '2026-07-10', text: 'Very peaceful and quiet. Wifi was fine for email, a bit slow for video.' },
-      { reviewId: 50063, date: '2026-05-30', text: 'Cabin is rustic but clean. Fire pit evenings were a highlight.' },
+      { reviewId: '50061', date: '2026-08-28', text: 'Falling asleep to the sound of the creek was the best. Our dog loved the trails.' },
+      { reviewId: '50062', date: '2026-07-10', text: 'Very peaceful and quiet. Wifi was fine for email, a bit slow for video.' },
+      { reviewId: '50063', date: '2026-05-30', text: 'Cabin is rustic but clean. Fire pit evenings were a highlight.' },
     ],
   },
 ];

@@ -221,7 +221,9 @@ public class HybridSearchRepository {
     static String markup(String headline) {
         return Html.escape(headline)
                 .replace(String.valueOf(START), "<mark>")
-                .replace(String.valueOf(STOP), "</mark>");
+                .replace(String.valueOf(STOP), "</mark>")
+                // ts_headline fragments can start right after a "[", leaving "HOST]"; restore it.
+                .replaceAll("(?<!\\[)\\b(GUEST|HOST|NAME|EMAIL|PHONE|URL|ADDRESS)]", "[$1]");
     }
 
     static String truncate(String text, int max) {

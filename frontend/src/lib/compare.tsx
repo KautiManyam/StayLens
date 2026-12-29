@@ -3,15 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export const MAX_COMPARE = 3;
 
 export interface CompareItem {
-  id: number;
+  id: string;
   name: string;
 }
 
 interface CompareState {
   items: CompareItem[];
-  has(id: number): boolean;
+  has(id: string): boolean;
   toggle(item: CompareItem): void;
-  remove(id: number): void;
+  remove(id: string): void;
   clear(): void;
   isFull: boolean;
 }
@@ -25,7 +25,7 @@ function load(): CompareItem[] {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((x): x is CompareItem => typeof x?.id === 'number' && typeof x?.name === 'string')
+      .filter((x): x is CompareItem => typeof x?.id === 'string' && typeof x?.name === 'string')
       .slice(0, MAX_COMPARE);
   } catch {
     return [];
@@ -53,7 +53,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
           : [...cur, item],
     );
   }, []);
-  const remove = useCallback((id: number) => setItems((cur) => cur.filter((x) => x.id !== id)), []);
+  const remove = useCallback((id: string) => setItems((cur) => cur.filter((x) => x.id !== id)), []);
   const clear = useCallback(() => setItems([]), []);
 
   const value = useMemo<CompareState>(
@@ -76,6 +76,6 @@ export function useCompare(): CompareState {
   return v;
 }
 
-export function compareHref(ids: number[]): string {
+export function compareHref(ids: string[]): string {
   return `/compare?ids=${ids.join(',')}`;
 }

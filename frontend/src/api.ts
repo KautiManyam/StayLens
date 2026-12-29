@@ -5,7 +5,7 @@
  *   backend/src/main/java/com/staylens/listing/ListingApi.java
  *
  * Conventions: Java LocalDate -> ISO "YYYY-MM-DD" string; boxed Integer/Double/String -> `T | null`;
- * primitive long/int/double/boolean -> non-null. Java `long` ids fit safely in a JS number.
+ * primitive long/int/double/boolean -> non-null. Listing and review ids are strings (Inside Airbnb ids exceed 2^53, beyond exact JS numbers).
  *
  * Set VITE_MOCK=1 (e.g. `npm run dev:mock`) to serve realistic sample data from src/mocks instead of
  * calling the network. The default build always calls the real API.
@@ -13,6 +13,9 @@
 
 /** ISO-8601 calendar date, "YYYY-MM-DD" (Java LocalDate). */
 export type IsoDate = string;
+
+/** Listing / review id. Serialised as a string by the backend: the ids exceed Number.MAX_SAFE_INTEGER. */
+export type Id = string;
 
 // ---------- search (SearchApi.java) ----------
 
@@ -39,13 +42,13 @@ export interface SearchRequest {
 
 /** snippetHtml is HTML-escaped review text whose only tags are <mark>...</mark>. Always sanitise before rendering. */
 export interface Evidence {
-  reviewId: number;
+  reviewId: Id;
   snippetHtml: string;
   date: IsoDate | null;
 }
 
 export interface ListingHit {
-  listingId: number;
+  listingId: Id;
   name: string;
   neighbourhood: string | null;
   roomType: string | null;
@@ -72,7 +75,7 @@ export interface AskRequest {
 
 /** snippet is plain text (not HTML). */
 export interface Citation {
-  reviewId: number;
+  reviewId: Id;
   date: IsoDate | null;
   snippet: string;
 }
@@ -89,7 +92,7 @@ export type AbstainReason =
   | 'model_error';
 
 export interface AskResponse {
-  listingId: number;
+  listingId: Id;
   listingName: string;
   question: string;
   /** null when abstained */
@@ -104,7 +107,7 @@ export interface AskResponse {
 
 export interface CompareRequest {
   /** 2..3 ids */
-  listingIds: number[];
+  listingIds: Id[];
   question: string;
 }
 
@@ -118,13 +121,13 @@ export interface CompareResponse {
 
 /** text is plain (redacted) text, not HTML. */
 export interface Review {
-  reviewId: number;
+  reviewId: Id;
   date: IsoDate | null;
   text: string;
 }
 
 export interface ListingDetail {
-  id: number;
+  id: Id;
   name: string;
   /** plain text */
   description: string | null;
@@ -180,9 +183,9 @@ export class ApiError extends Error {
 
 export interface StayLensApi {
   search(req: SearchRequest, signal?: AbortSignal): Promise<SearchResponse>;
-  ask(listingId: number, req: AskRequest, signal?: AbortSignal): Promise<AskResponse>;
+  ask(listingId: Id, req: AskRequest, signal?: AbortSignal): Promise<AskResponse>;
   compare(req: CompareRequest, signal?: AbortSignal): Promise<CompareResponse>;
-  listing(id: number, signal?: AbortSignal): Promise<ListingDetail>;
+  listing(id: Id, signal?: AbortSignal): Promise<ListingDetail>;
   filters(signal?: AbortSignal): Promise<FilterOptions>;
 }
 

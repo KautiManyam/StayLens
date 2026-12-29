@@ -30,7 +30,7 @@ type AskState =
 
 export function ListingPage() {
   const { id: rawId } = useParams();
-  const id = rawId && /^\d+$/.test(rawId) ? Number(rawId) : null;
+  const id = rawId && /^\d+$/.test(rawId) ? rawId : null;
   const [retry, setRetry] = useState(0);
   const state = useAsync<ListingDetail>(id === null ? null : `${id}#${retry}`, (signal) => api.listing(id!, signal));
 
@@ -75,7 +75,7 @@ function ListingView({ listing }: { listing: ListingDetail }) {
   const [allAmenities, setAllAmenities] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [ask, setAsk] = useState<AskState>({ status: 'idle' });
-  const [active, setActive] = useState<{ reviewId: number; nonce: number } | null>(null);
+  const [active, setActive] = useState<{ reviewId: string; nonce: number } | null>(null);
   const askAbort = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -86,7 +86,7 @@ function ListingView({ listing }: { listing: ListingDetail }) {
   const price = formatPrice(listing.priceCents);
   const inCompare = compare.has(listing.id);
   const answer = ask.status === 'success' ? ask.data : null;
-  const nums = useMemo(() => (answer ? citationNumbers(answer) : new Map<number, number>()), [answer]);
+  const nums = useMemo(() => (answer ? citationNumbers(answer) : new Map<string, number>()), [answer]);
 
   const activeIndex = active ? listing.reviews.findIndex((r) => r.reviewId === active.reviewId) : -1;
   const reviewsShown =

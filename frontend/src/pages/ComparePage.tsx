@@ -20,12 +20,12 @@ import styles from './ComparePage.module.css';
 
 const SUGGESTED = ['Is it quiet at night?', 'How is the wifi for remote work?', 'Is it walkable to restaurants?', 'Is it good for kids?'];
 
-/** Parse ?ids=1,2,3 → 2–3 unique positive integers, or null if invalid. */
-export function parseIds(raw: string | null): number[] | null {
+/** Parse ?ids=1,2,3 → 2–3 unique numeric id strings (kept as strings: ids exceed 2^53), or null if invalid. */
+export function parseIds(raw: string | null): string[] | null {
   if (!raw) return null;
   const parts = raw.split(',').map((s) => s.trim()).filter(Boolean);
   if (!parts.every((p) => /^\d+$/.test(p))) return null;
-  const ids = [...new Set(parts.map(Number))];
+  const ids = [...new Set(parts.map((p) => p.replace(/^0+(?=\d)/, "")))];
   return ids.length >= 2 && ids.length <= 3 ? ids : null;
 }
 
@@ -98,7 +98,7 @@ export function ComparePage() {
   const headerFor = (i: number): Header =>
     headers.status === 'success' ? headers.data[i] : headers.status === 'error' ? { status: 'error', error: headers.error } : { status: 'loading' };
 
-  const answerFor = (id: number, i: number): AskResponse | undefined => {
+  const answerFor = (id: string, i: number): AskResponse | undefined => {
     if (cmp.status !== 'success') return undefined;
     return cmp.data.results.find((r) => r.listingId === id) ?? cmp.data.results[i];
   };
@@ -166,7 +166,7 @@ export function ComparePage() {
   );
 }
 
-function ColumnHeader({ id, header, name, headingId }: { id: number; header: Header; name: string; headingId: string }) {
+function ColumnHeader({ id, header, name, headingId }: { id: string; header: Header; name: string; headingId: string }) {
   if (header.status === 'loading') {
     return (
       <div className={styles.colHead} aria-hidden="true">

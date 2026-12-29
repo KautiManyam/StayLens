@@ -1,5 +1,7 @@
 package com.staylens.ask;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -15,7 +17,7 @@ public final class AskApi {
     public record AskRequest(@NotBlank @Size(max = 500) String question) {}
 
     public record AskResponse(
-            long listingId,
+            @JsonSerialize(using = ToStringSerializer.class) long listingId,
             String listingName,
             String question,
             String answer,          // null when abstained
@@ -27,7 +29,7 @@ public final class AskApi {
     public record Claim(String text, List<Citation> citations) {}
 
     /** snippet is plain text (not HTML). */
-    public record Citation(long reviewId, LocalDate date, String snippet) {}
+    public record Citation(@JsonSerialize(using = ToStringSerializer.class) long reviewId, LocalDate date, String snippet) {}
 
     public record CompareRequest(
             @NotEmpty @Size(min = 2, max = 3) List<Long> listingIds,

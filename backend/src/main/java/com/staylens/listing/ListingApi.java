@@ -1,5 +1,8 @@
 package com.staylens.listing;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -9,7 +12,7 @@ public final class ListingApi {
     private ListingApi() {}
 
     public record ListingDetail(
-            long id,
+            @JsonSerialize(using = ToStringSerializer.class) long id,
             String name,
             String description,       // plain text (HTML from the source data stripped at ingest)
             String neighbourhood,
@@ -26,7 +29,7 @@ public final class ListingApi {
             List<Review> reviews) {}  // stored (redacted) reviews, newest first
 
     /** text is plain (redacted) text, not HTML. */
-    public record Review(long reviewId, LocalDate date, String text) {}
+    public record Review(@JsonSerialize(using = ToStringSerializer.class) long reviewId, LocalDate date, String text) {}
 
     public record FilterOptions(List<String> neighbourhoods, List<String> roomTypes, int maxPriceCents) {}
 }

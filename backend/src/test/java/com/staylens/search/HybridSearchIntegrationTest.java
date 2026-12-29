@@ -162,6 +162,10 @@ class HybridSearchIntegrationTest {
         assertThat(ok.getBody().results()).isNotEmpty();
         assertThat(ok.getBody().mode()).isEqualTo(SearchMode.HYBRID);
 
+        // ids are JSON strings: Inside Airbnb ids exceed 2^53 (JS Number.MAX_SAFE_INTEGER)
+        String raw = rest.postForEntity("/api/search", Map.of("query", "hot tub"), String.class).getBody();
+        assertThat(raw).contains("\"listingId\":\"1\"").contains("\"reviewId\":\"101\"");
+
         var bad = rest.postForEntity("/api/search", Map.of("query", " "), String.class);
         assertThat(bad.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
     }

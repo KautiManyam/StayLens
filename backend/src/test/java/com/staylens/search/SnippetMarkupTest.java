@@ -14,6 +14,12 @@ class SnippetMarkupTest {
     }
 
     @Test
+    void restoresRedactionTokenCutByHeadlineFragment() {
+        assertThat(HybridSearchRepository.markup("HOST]’s house … ask NAME] and [GUEST]"))
+                .isEqualTo("[HOST]’s house … ask [NAME] and [GUEST]");
+    }
+
+    @Test
     void truncatesOnWordBoundaryWithEllipsis() {
         String text = "word ".repeat(100);
         String t = HybridSearchRepository.truncate(text, 200);

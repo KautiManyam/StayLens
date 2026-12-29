@@ -1,5 +1,7 @@
 package com.staylens.search;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -9,7 +11,10 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Request/response records for POST /api/search. Mirrored in frontend/src/api.ts. */
+/** Request/response records for POST /api/search. Mirrored in frontend/src/api.ts.
+ *
+ * <p>Listing and review ids are serialised as JSON strings: Inside Airbnb ids exceed 2^53, which
+ * JavaScript numbers cannot represent exactly. Requests accept ids as strings or numbers. */
 public final class SearchApi {
 
     private SearchApi() {}
@@ -42,7 +47,7 @@ public final class SearchApi {
             long latencyMs) {}
 
     public record ListingHit(
-            long listingId,
+            @JsonSerialize(using = ToStringSerializer.class) long listingId,
             String name,
             String neighbourhood,
             String roomType,
@@ -54,5 +59,5 @@ public final class SearchApi {
             List<Evidence> evidence) {}
 
     /** snippetHtml is HTML-escaped review text whose only tags are &lt;mark&gt;...&lt;/mark&gt;. */
-    public record Evidence(long reviewId, String snippetHtml, LocalDate date) {}
+    public record Evidence(@JsonSerialize(using = ToStringSerializer.class) long reviewId, String snippetHtml, LocalDate date) {}
 }

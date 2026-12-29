@@ -59,7 +59,7 @@ function problem(status: number, title: string, detail: string): ApiError {
   return new ApiError(status, detail, { type: 'about:blank', title, status, detail });
 }
 
-function find(id: number): ListingDetail {
+function find(id: string): ListingDetail {
   const l = MOCK_LISTINGS.find((x) => x.id === id);
   if (!l) throw problem(404, 'Not Found', `Listing ${id} not found`);
   return l;

@@ -5,8 +5,8 @@ import styles from './AnswerView.module.css';
 export const ABSTAIN_MESSAGE = "The reviews don't say. Try asking about something guests would mention.";
 
 /** Stable [1], [2], … numbering per distinct cited review, in order of first appearance. */
-export function citationNumbers(res: AskResponse): Map<number, number> {
-  const nums = new Map<number, number>();
+export function citationNumbers(res: AskResponse): Map<string, number> {
+  const nums = new Map<string, number>();
   for (const claim of res.claims) {
     for (const c of claim.citations) if (!nums.has(c.reviewId)) nums.set(c.reviewId, nums.size + 1);
   }
@@ -18,8 +18,8 @@ type Props =
       response: AskResponse;
       /** Listing page: chip jumps to the review in the list below. */
       variant: 'scroll';
-      onCite: (reviewId: number) => void;
-      activeReviewId?: number | null;
+      onCite: (reviewId: string) => void;
+      activeReviewId?: string | null;
       idPrefix: string;
     }
   | {
