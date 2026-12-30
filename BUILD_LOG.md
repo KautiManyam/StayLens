@@ -218,3 +218,8 @@ Command: `mvn -f backend spring-boot:run -Dspring-boot.run.arguments=eval` (full
 - First pick (best dev score) was hybrid depth 600: test 0.851, but Gatling p95 299 ms / 112 req/s. Selection changed to the smallest depth within 0.002 dev nDCG of the best (a dev-only, latency-aware rule) and rerun: hybrid depth 300, k 60, top 3.
 - Held-out test nDCG@10, original → tuned: hybrid 0.837 → 0.843, FTS 0.815 → 0.827, vector 0.799 → 0.831. Hybrid vs FTS +0.015, p = 0.61: tuning helped the baselines most and did not make hybrid significantly better.
 - Gatling (20 users, 120 s) with tuned settings: 23,174 requests, 0 KO, p50 99 / p95 186 / p99 272 ms, 177 req/s.
+
+### Hard-query benchmark 2026-12-30
+
+- `data/eval/queries_hard.json`: 40 queries (14 paraphrase, 13 exact place names each mentioned in ≥3 listings' reviews, 13 mixed), written and fixed before any search ran on them. New `hard` CLI pools top-10 of all modes at production settings, judges with the same judge (699 pairs; second judge on 20%: 72.9% exact, 80.7% binary, κ = 0.579), writes `data/eval/hard-report.md`.
+- nDCG@10: hybrid 0.737, FTS 0.752, vector 0.711. Paraphrase: hybrid best (0.785). Exact: hybrid 0.641 vs FTS 0.759 (p = 0.09). Equal-weight RRF lets vector noise crowd out rare-term keyword hits (e.g. "Folk Art Center": hybrid 0.000, FTS 0.467). Not tuned on; reported as is.

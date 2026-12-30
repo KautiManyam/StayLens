@@ -28,6 +28,7 @@ Measured by the evaluation harness (`eval-report.md`, which has the full tables 
 | nDCG@10 on 30 held-out queries: hybrid / keyword (FTS) / vector | **0.843** / 0.827 / 0.831, each mode with its own tuned settings | 30 test queries never used for tuning (`data/eval/tuning.md`) |
 | Hybrid lift over FTS, held-out | +0.015 nDCG@10, wins 14 / ties 5 / losses 11; not significant (p = 0.61) | same |
 | nDCG@10 on all 60 queries | 0.847 / 0.826 / 0.829 (lift +0.021, p = 0.25) | 60 queries, 1,542 graded (query, listing) pairs |
+| Hard-query benchmark (40 queries written to separate the modes) | hybrid 0.737 / FTS 0.752 / vector 0.711. Hybrid best on paraphrases (0.785 vs 0.746), well behind FTS on exact place names (0.641 vs 0.759) | `data/eval/hard-report.md`, 699 graded pairs |
 | Citation support | **95.0%** of claims fully supported, 5% partial, **0% unsupported** | 100 claims, 40 answerable questions |
 | Abstention accuracy | **20/20** unanswerable abstained, **39/40** answerable answered | 60 questions |
 | Cross-listing leaks | **0** of 168 citations (live adversarial suite), 0 of 293 (all eval answers) | 40 leak cases |
@@ -124,7 +125,7 @@ mvn -f backend test -Dgroups=live -DexcludedGroups= -Dtest=LiveLeakRegressionTes
 ## Repository layout
 
 ```
-backend/   Spring Boot app + CLI (ingest, embed, questions, judge, tune, eval)
+backend/   Spring Boot app + CLI (ingest, embed, questions, judge, tune, hard, eval)
 frontend/  Vite + React + TS
 loadtest/  Gatling (Java DSL)
 data/eval/ queries, judgments, ask questions, leak cases, hand-check sheets
@@ -136,7 +137,7 @@ SPEC.md    build spec · BUILD_LOG.md decisions and measurements · eval-report.
 - One city (Asheville), 300 listings, at most 60 most recent reviews each. Scores reflect this corpus.
 - Relevance judgments and citation-support verdicts come from LLM judges. They're checked against a second model, but the hand checks in `data/eval/*_handcheck.md` are the real ground truth.
 - The abstention threshold was tuned and measured on the same 60 questions, so that number is optimistic. (Search settings, by contrast, are reported on held-out queries.)
-- On this benchmark hybrid search is not significantly better than keyword or vector search alone. Most queries are broad enough that many listings satisfy them, so all three modes score 0.83–0.85. A harder query set would be needed to show where fusion matters.
+- On this benchmark hybrid search is not significantly better than keyword or vector search alone. Most queries are broad enough that many listings satisfy them, so all three modes score 0.83–0.85. On a harder 40-query set (`data/eval/hard-report.md`) hybrid wins on paraphrases but loses to keyword search on exact place names, because equal-weight RRF lets unrelated vector results crowd out the few precise keyword hits. Adaptive fusion weights are the obvious next step.
 - Redaction is rule-based: it catches the common patterns (and the tests cover false positives), but it can't promise to catch every personal detail in free text.
 - Answers summarise what guests said, which can be outdated or wrong. Every claim links to its source for that reason.
 - Without an `OPENAI_API_KEY`, semantic search falls back to a non-semantic hash embedder, and asking always abstains.

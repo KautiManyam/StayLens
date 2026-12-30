@@ -1,0 +1,3514 @@
+{
+  "meta" : {
+    "judgeModel" : "gpt-5.4-mini",
+    "rubric" : "You grade how well ONE short-term rental listing matches a traveler's search query, using only\nthe listing facts and guest review excerpts provided. Grades:\n  2 = highly relevant: the listing clearly satisfies the query's main need, with explicit support\n      in the reviews or description (e.g. several guests confirm it, or the description states it\n      and no review contradicts it).\n  1 = partially relevant: some evidence for part of the need, weak/indirect evidence, or mixed reports.\n  0 = not relevant: no evidence for the need, or the evidence contradicts it.\nJudge the need, not word overlap. Do not assume features that are not evidenced.\nReturn ONLY JSON: {\"grade\": 0|1|2, \"reason\": \"<one short sentence>\"}",
+    "queries" : 40,
+    "pooledPairs" : 699,
+    "pooling" : "top-10 union of fts, vector, hybrid (production settings); unjudged = 0",
+    "secondJudge" : {
+      "model" : "gpt-5.5",
+      "sampled" : 140,
+      "sampleFraction" : 0.2,
+      "exactAgreement" : 0.7285714285714285,
+      "binaryAgreement" : 0.8071428571428572,
+      "cohensKappa" : 0.5791805094130675,
+      "note" : "Independent LLM re-grade of a seeded sample. Not a human check: see qrels_hard_handcheck.md."
+    }
+  },
+  "judgments" : [ {
+    "queryId" : "h01",
+    "listingId" : 45784291,
+    "grade" : 1,
+    "reason" : "The listing is on the second floor and several reviews mention stairs, so it may not suit elderly parents who can’t climb stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 12543684,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention a first-floor bedroom/bath that let elderly parents avoid stairs, though there are also comments noting steep stairs elsewhere."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 14934441,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single-level ranch-style home, and reviews confirm it as a one-level, easy-to-stay-in house."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 27156940,
+    "grade" : 1,
+    "reason" : "The listing is an apartment/loft with at least some stairs, and one review explicitly says guests need to climb a few uneven stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 40784083,
+    "grade" : 2,
+    "reason" : "A guest specifically said two elderly mothers stayed downstairs and didn’t have to worry about the stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 27931927,
+    "grade" : 1,
+    "reason" : "The listing has a suite on a hill and no explicit evidence of stairs, so it doesn’t clearly meet the no-stairs need."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 23558686,
+    "grade" : 1,
+    "reason" : "The listing has a private entrance and one review notes the unit is on a basement level, but another review warns the stairs can be steep, so it’s not clearly stair-free for elderly parents."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 20241154,
+    "grade" : 1,
+    "reason" : "The listing mentions stairs and stair gates, but there is no evidence it is stair-free or suitable for parents who cannot climb stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 33362049,
+    "grade" : 1,
+    "reason" : "The listing is a second-floor apartment, so stairs are likely required, and there’s no evidence of step-free access or an elevator."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 15867765,
+    "grade" : 0,
+    "reason" : "The listing is an upstairs room, so it does not suit guests who need to avoid stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 15009504,
+    "grade" : 0,
+    "reason" : "Reviews say the entrance requires navigating stairs/stone staircase and is not suitable for people with mobility issues."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 13093505,
+    "grade" : 1,
+    "reason" : "The listing is on the second floor with a steep stairway, so it may not suit elderly parents who cannot climb stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 23451262,
+    "grade" : 0,
+    "reason" : "The cottage has a spiral staircase to the bedroom, and reviews say the stairs could be tough for people with mobility challenges."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 32851430,
+    "grade" : 1,
+    "reason" : "There are several steps and awkward stairs mentioned, so it may not suit elderly parents who can't climb stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 33217597,
+    "grade" : 2,
+    "reason" : "The listing is a lower-level, single-level home, and a review notes only a few steps to the entrance, which is manageable."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 17935396,
+    "grade" : 1,
+    "reason" : "It’s a lower-level apartment, but a guest noted the stairs are challenging for people with mobility issues."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 23523473,
+    "grade" : 1,
+    "reason" : "It has single-level home and some guests say mobility issues were manageable, but reviews also note an uneven/sloped path to the entrance."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "The listing is a basement unit and reviews mention a steep driveway/incline, so it may not suit someone avoiding stairs, though a single-level layout is also listed."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 15158878,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a single level home, and reviews confirm the cottage is suitable for guests with mobility concerns."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 31186872,
+    "grade" : 1,
+    "reason" : "There are stairs at the entrance and no handrails, so it may not suit elderly parents who should avoid climbing stairs."
+  }, {
+    "queryId" : "h01",
+    "listingId" : 6054250,
+    "grade" : 1,
+    "reason" : "There are some accessibility concerns because reviews mention steep stairs, so it may not suit elderly guests who can’t climb stairs."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 22308959,
+    "grade" : 1,
+    "reason" : "It offers mountain views and a spacious property that some guests found peaceful, but reviews also note it is near downtown Asheville and don’t clearly show it is far from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 21693285,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the place as quiet, peaceful, and far from city noise while still being close to town."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 5850649,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly describe it as quiet, secluded, peaceful, and a relaxing getaway away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 908463326021223147,
+    "grade" : 1,
+    "reason" : "Guests describe it as quiet and peaceful with a backyard and nature, but it is also centrally located and close to roads/downtown rather than clearly far from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 18918238,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as quiet, secluded, and away from city noise, making it a good place to recharge."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 15685101,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm a quiet neighborhood, making it a good place to rest away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 15530268,
+    "grade" : 1,
+    "reason" : "The listing is described as a peaceful wooded retreat and reviews confirm it is quiet and relaxing, but it is still close to downtown rather than clearly far from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 20268605,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm a very quiet, peaceful, woods setting ideal for relaxing away from city bustle."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 16003488,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the place as quiet and peaceful, far enough from busy roads and nightlife to avoid noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 32301460,
+    "grade" : 2,
+    "reason" : "Reviews describe the home as quiet, peaceful, and a great getaway, supporting a place to recharge away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as quiet, peaceful, secluded, and wooded, offering a restorative stay away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 18375617,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as quiet, private, peaceful, secluded, and a good place to relax or recharge away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the place as peaceful, quiet, and a private retreat, fitting a recharge away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 26038824,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as private, quiet, cozy, and peaceful, with relaxing amenities like a hot tub and views, fitting a getaway away from city noise."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 2072026,
+    "grade" : 1,
+    "reason" : "Guests describe it as quiet and peaceful with a respite to recharge, but it is also mins from downtown and some reviews mention noise from upstairs."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as peaceful, quiet, private, and a retreat away from downtown/city bustle."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 32424479,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as quiet, peaceful, and relaxing, with the listing emphasizing a peaceful retreat and private bungalow."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 31902908,
+    "grade" : 1,
+    "reason" : "Reviews describe it as quiet and peaceful with trees, but it is also close to downtown/Tunnel Rd, so far-from-city-noise is only partly supported."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 31834926,
+    "grade" : 2,
+    "reason" : "The listing is repeatedly described as quiet, peaceful, secluded, and away from the city while still offering a tranquil mountain setting."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 43349933,
+    "grade" : 2,
+    "reason" : "The listing and reviews clearly describe a quiet, peaceful, nature-leaning getaway away from city noise, while still being convenient to town."
+  }, {
+    "queryId" : "h02",
+    "listingId" : 35737803,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as secluded, peaceful, and a mountain retreat away from noise, with nature views and a cozy atmosphere."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 40784083,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly mention a fenced yard, outdoor playset, zip line, and plenty of space for kids to run around outside."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 21947972,
+    "grade" : 1,
+    "reason" : "The listing has a fenced backyard and many reviews say dogs can run and play outside, but it doesn’t clearly show a kid-specific outdoor play space."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 16476358,
+    "grade" : 1,
+    "reason" : "There is evidence of a fenced backyard and outdoor space for dogs to run, but nothing explicitly shows a safe area for children to run around outside."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 25068792,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm a large yard and ample outdoor space where kids can run around, plus trampoline and treehouse."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 33362049,
+    "grade" : 2,
+    "reason" : "Guests consistently mention an outdoor area/green space where children could run around and play."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 22511514,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a yard/backyard and say it was perfect for kids to play in."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 14751215,
+    "grade" : 2,
+    "reason" : "Guests repeatedly confirm a large fenced backyard where kids and dogs can run around, so it clearly fits the need for outdoor play space."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 19118629,
+    "grade" : 2,
+    "reason" : "Guests repeatedly say kids loved running, exploring, and playing on the property grounds, treehouse, and creek."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 39849897,
+    "grade" : 2,
+    "reason" : "Reviews and description show a backyard with a yard, pool, and outdoor space where kids could play and run around."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 36550199,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a yard, outdoor playground, and multiple reviews say the kids loved playing outside in the yard and outdoor space."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 17403585,
+    "grade" : 2,
+    "reason" : "The listing has a backyard/patio and multiple reviews say the outdoor space was perfect for children and great for kids to play."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 3649639,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a backyard, outdoor play areas, and plenty of outdoor space for kids to play."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 20241154,
+    "grade" : 1,
+    "reason" : "The listing has a large wooded acre and outdoor deck, but there is no explicit evidence of a safe open outdoor area for kids to run around."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 12763722,
+    "grade" : 1,
+    "reason" : "There is some evidence of outdoor space and a yard/grass for kids to play, but nothing clearly confirms a roomy area for kids to run around outside."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 17826503,
+    "grade" : 1,
+    "reason" : "There is some evidence of a private backyard entrance and family-friendly stays, but no explicit proof of an outdoor area where kids can run around."
+  }, {
+    "queryId" : "h03",
+    "listingId" : 22308959,
+    "grade" : 1,
+    "reason" : "There is a spacious backyard/yard and several reviews mention kids enjoying the outdoor areas, but there is no explicit evidence of a safe open space specifically for kids to run around outside."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 42831124,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly describe it as a romantic, private couple’s getaway ideal for anniversaries."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 46562220,
+    "grade" : 2,
+    "reason" : "The cabin is explicitly described and reviewed as private, quiet, cozy, and ideal for anniversary and romantic couple getaways, with hot tub and fire pit support."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 39440197,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as romantic, private, peaceful, and ideal for anniversaries or couples getaways with hot tub/sauna amenities."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 8193368,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly mention anniversary, romantic, and getaway stays, with thoughtful extras like wine/chocolates and a hot tub supporting a romantic anniversary trip."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 20268605,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention anniversary, proposal, wedding, and honeymoon stays, showing it suits a romantic getaway."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 6290666,
+    "grade" : 1,
+    "reason" : "The listing looks cozy and scenic, which fits a romantic trip, but there is no explicit evidence that it is especially suited to anniversaries or romance."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 16977918,
+    "grade" : 2,
+    "reason" : "The cabin is described and reviewed as quiet, cozy, and romantic-feeling, making it a strong fit for an anniversary getaway."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 47767006,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as a romantic, anniversary, couples getaway with hot tub and thoughtful touches."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "The listing explicitly describes a romantic mountain bungalow with a two-person jacuzzi tub, and reviews call it peaceful, beautiful, and perfect for a getaway."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 15371871,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe it as a cozy, romantic weekend getaway for a couple, with privacy and a peaceful setting."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 43580801,
+    "grade" : 2,
+    "reason" : "The cabin is repeatedly described as cozy, private, peaceful, and perfect for couples, including a mini honeymoon stay."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 18151750,
+    "grade" : 2,
+    "reason" : "The cottage is repeatedly described as cozy and romantic for couples, with anniversary and getaway stays explicitly praised by guests."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 642676199912839483,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention anniversary trips, romantic getaways, and staying with a significant other, which fits the query well."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 16566334,
+    "grade" : 1,
+    "reason" : "The cottage is quiet, private, and convenient for a getaway, but there is no explicit evidence of a romantic or anniversary-focused setting."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "Guests specifically describe it as a perfect romantic/couples getaway and mention anniversary stays with serenity and the hot tub."
+  }, {
+    "queryId" : "h04",
+    "listingId" : 29098489,
+    "grade" : 1,
+    "reason" : "The listing is quiet, cozy, and secluded, but there’s no explicit evidence of a romantic or anniversary-focused setup."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 38597290,
+    "grade" : 2,
+    "reason" : "Guests specifically mention beautiful drives on the parkway and fall foliage, making it a strong base for scenic fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 21947972,
+    "grade" : 1,
+    "reason" : "Reviews suggest it is a quiet, well-located home base for exploring Asheville with short drives, but there is no explicit evidence about scenic fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 36972360,
+    "grade" : 1,
+    "reason" : "The listing is a good base for exploring Asheville and nearby areas, but it does not explicitly mention scenic fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 8443279,
+    "grade" : 1,
+    "reason" : "It’s a convenient Asheville base with easy access to the Blue Ridge Parkway, but there’s no explicit evidence it’s especially suited for fall-color scenic drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 31902908,
+    "grade" : 1,
+    "reason" : "It seems like a good base for exploring Asheville and hikes, but there is no explicit evidence about scenic drives or fall colors."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 27461996,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it was a great jumping off point for seeing fall colors in the mountains, and it’s close to Asheville and nearby hiking/driving areas."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 23874576,
+    "grade" : 1,
+    "reason" : "The listing is a good base for Asheville area exploring and trailheads, but there is no explicit evidence it is suited for scenic drives to see fall colors."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 31087353,
+    "grade" : 1,
+    "reason" : "It’s a good Asheville base with easy driving access to nearby destinations, but there’s no specific evidence that it’s especially suited for scenic fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 15718256,
+    "grade" : 1,
+    "reason" : "The listing is a good base for exploring Asheville by car, but there is no explicit evidence that it’s a base for scenic fall-color drives specifically."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 29208295,
+    "grade" : 2,
+    "reason" : "It is near the Blue Ridge Parkway and guests mention great fall colors and access to scenic mountain drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "It’s close to the Blue Ridge Parkway and Asheville, making it a good base for scenic fall-color drives, with guests noting mountain views and easy access to the parkway."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 36958278,
+    "grade" : 1,
+    "reason" : "The listing is a scenic mountain base near Asheville, but there’s no specific evidence it’s suited to fall-color scenic drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 43349933,
+    "grade" : 1,
+    "reason" : "The listing is a mountain-area base near Asheville with scenic views, but there’s no explicit evidence it’s suited for scenic fall-color drives specifically."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention easy access to the Blue Ridge Parkway and beautiful drives, making it a good base for scenic fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 49232318,
+    "grade" : 1,
+    "reason" : "It’s a good Asheville base with easy access to scenic drives like the Blue Ridge Parkway, but fall colors are only mentioned indirectly and not specifically confirmed."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 12763722,
+    "grade" : 1,
+    "reason" : "The listing is near scenic mountain areas and Asheville, but there is no explicit evidence it is a base specifically for fall-color drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 4994407,
+    "grade" : 1,
+    "reason" : "It’s a scenic Asheville base close to downtown and hikes, but there’s no explicit evidence it’s especially suited for fall foliage scenic drives."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 33522770,
+    "grade" : 1,
+    "reason" : "It’s a good Asheville base with nearby mountains and hiking, but there’s no explicit evidence it’s specifically for scenic drives to fall colors."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 43912375,
+    "grade" : 2,
+    "reason" : "It’s explicitly near the Blue Ridge Parkway and guests mention easy drives to scenic mountain areas and fall-color sightseeing routes."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 1066156,
+    "grade" : 2,
+    "reason" : "The listing is minutes from the Blue Ridge Parkway and guests say it’s great for driving the parkway and exploring the surrounding area."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 21013638,
+    "grade" : 2,
+    "reason" : "It is a mountain cottage near the Blue Ridge Parkway, and reviews mention fall foliage and scenic drives, making it a strong fit for a base to see fall colors."
+  }, {
+    "queryId" : "h05",
+    "listingId" : 32415241,
+    "grade" : 2,
+    "reason" : "It’s explicitly near the Blue Ridge Parkway and mountain scenic drives, making it a strong base for fall-color drives."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 51706509,
+    "grade" : 1,
+    "reason" : "The listing has Wifi and a dedicated workspace, but there is no explicit evidence of a strong, reliable connection suitable for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 2072026,
+    "grade" : 2,
+    "reason" : "A review explicitly says they worked remotely for a week with a reliable internet connection for video calls."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 45892156,
+    "grade" : 1,
+    "reason" : "The listing includes Wi‑Fi and a dedicated workspace, but there’s no explicit evidence it provides a reliably strong connection suitable for all-week video calls."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 25471043,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers fast wifi and Ethernet, and a review says it was quiet enough to take calls for a week-long stay."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 20016326,
+    "grade" : 1,
+    "reason" : "The listing has WiFi and a dedicated workspace, and reviews say it was perfect for WFH, but there is no explicit evidence that the connection was reliably strong for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 27853519,
+    "grade" : 1,
+    "reason" : "Wi‑Fi is listed and some guests found it good, but others reported weak or intermittent internet, so reliability for all-week video calls isn’t clearly supported."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers wifi and an ethernet connection, and reviews praise the host’s prompt communication, supporting reliable internet for video calls."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 16147877,
+    "grade" : 1,
+    "reason" : "The listing has Wi‑Fi and several guests mention remote work, but there’s no explicit evidence that the connection is reliably strong for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 15685101,
+    "grade" : 1,
+    "reason" : "The listing says it has wifi and a dedicated workspace, but there is no explicit evidence that the connection is reliable enough for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 24817711,
+    "grade" : 1,
+    "reason" : "The listing has a dedicated workspace and guests describe it as good for work, but there is no explicit evidence of reliable Wi‑Fi or video-call quality all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 14357005,
+    "grade" : 2,
+    "reason" : "Guests explicitly report fast, efficient internet and good work-trip conditions, supporting reliable video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 31493518,
+    "grade" : 1,
+    "reason" : "The listing has WiFi, but there is no explicit evidence that the connection is reliable enough for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 20801691,
+    "grade" : 2,
+    "reason" : "A guest explicitly said the wifi was good for video meetings, and there are no reviews indicating connectivity problems."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 20456656,
+    "grade" : 1,
+    "reason" : "The listing includes WiFi and a dedicated workspace, but there’s no explicit evidence it’s reliable enough for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 44018348,
+    "grade" : 1,
+    "reason" : "The listing has Wifi and an Ethernet connection, but there’s no explicit evidence it provides a reliably strong connection suitable for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 4448604,
+    "grade" : 1,
+    "reason" : "Reviews mention a nice Wi‑Fi connection, but there is no explicit evidence it is reliable for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 41800927,
+    "grade" : 1,
+    "reason" : "Fast wifi is listed and some guests managed to work, but reviews also mention internet outages and only mediocre speed, so reliability for all-week video calls is uncertain."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 5850649,
+    "grade" : 1,
+    "reason" : "Wifi is listed and one review mentions internet for work, but there’s no strong evidence it was reliable enough for video calls all week."
+  }, {
+    "queryId" : "h06",
+    "listingId" : 20504787,
+    "grade" : 1,
+    "reason" : "WiFi is listed and most stays went well, but one review reports no WiFi and trouble working, so reliability for all-week video calls is not clearly supported."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 32301460,
+    "grade" : 2,
+    "reason" : "Reviews describe a well-stocked kitchen and mention making meals/BBQ for family gatherings, suggesting it suits cooking big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 20146236,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the kitchen is well-equipped, nicely furnished, and well stocked, supporting cooking for family meals."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 38817764,
+    "grade" : 1,
+    "reason" : "The listing has a full kitchen with oven, stove, microwave, dishwasher, and dining table, but reviews suggest limited cooking supplies and no clear evidence it suits big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 34095689,
+    "grade" : 1,
+    "reason" : "It has a kitchen with stove, oven, dishwasher, and dining table, but reviews only weakly support cooking and mention the stove had an issue."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 12944995,
+    "grade" : 1,
+    "reason" : "The kitchen is well-equipped for cooking, but the listing is an entire home for 2 guests, so there’s no evidence it’s suitable for big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 27853519,
+    "grade" : 0,
+    "reason" : "The listing is a private room with a microwave and mini fridge, not evidence of a kitchen suitable for cooking big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 39849897,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe a well-stocked, fully stocked, large kitchen suitable for cooking meals for big family groups."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 24817711,
+    "grade" : 1,
+    "reason" : "The kitchen is described as fully equipped and well stocked, but the listing only shows a 2-guest home, so there’s no clear evidence it can handle big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 3220474,
+    "grade" : 0,
+    "reason" : "This is a small private room with a mini-fridge and kettle, and there is no evidence of a full kitchen or cooking space for big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 20801691,
+    "grade" : 0,
+    "reason" : "This is a small studio for two, and the evidence only supports basic cooking, not a kitchen suitable for big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 31693217,
+    "grade" : 1,
+    "reason" : "The listing has a full, well-equipped kitchen and reviews praise it, but there is no evidence it is large enough for big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 16977918,
+    "grade" : 2,
+    "reason" : "Guests repeatedly say the kitchen is well stocked and even handled a Thanksgiving dinner for six, so it appears suitable for big family meals."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 44299517,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the kitchen was great, fully equipped, and used for large family dinners and holiday meals."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 4241484,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the kitchen is great and has everything needed for cooking meals, supporting family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 36550199,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the kitchen is well equipped, fully furnished, and well stocked for large groups, with a dishwasher and everything needed to cook."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 40784083,
+    "grade" : 2,
+    "reason" : "Guests explicitly describe an extensive, well-equipped kitchen for home-cooked meals and large family gatherings."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 22517744,
+    "grade" : 1,
+    "reason" : "It has a full, well-equipped kitchen, but the reviews only confirm basic cooking and do not show it is sized for big family dinners."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 17826503,
+    "grade" : 1,
+    "reason" : "Guests say the kitchen/kitchenette is useful and has cooking basics, but one review notes there is no oven and it may not be good for heavy cooking, so big family dinners aren’t clearly supported."
+  }, {
+    "queryId" : "h07",
+    "listingId" : 38935174,
+    "grade" : 2,
+    "reason" : "Reviews say the kitchen and living area handled 7 adults and a toddler well, and the home has a full kitchen with stove, oven, dishwasher, and cooking basics."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 20146236,
+    "grade" : 2,
+    "reason" : "Reviews confirm a quiet, suburban feel with a short drive to town/downtown Asheville."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 31241544,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it feels secluded/quiet while still being only 10–15 minutes or a short drive from downtown Asheville."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 18375617,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly describe it as private, secluded, and still only about a 10-minute short drive to downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 32415241,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm a secluded, peaceful setting while being only a short drive from downtown Asheville."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 38849359,
+    "grade" : 2,
+    "reason" : "Reviews and description say it feels private/secluded and is only a short drive to downtown Asheville."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 5850649,
+    "grade" : 2,
+    "reason" : "Reviews and description clearly say it feels secluded/wooded while being minutes from downtown and other town amenities."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 42115218,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is on 10 private acres and under 10 minutes to downtown, and multiple reviews confirm it feels secluded yet close to town."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 52142496,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it feels remote but is only 15–20 minutes from downtown, and multiple reviews confirm it is secluded yet easy to get to town."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 35737803,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe it as secluded or tucked away while also being close/quick to town."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 1586906,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the place feels secluded/quiet and is still a short drive or walk to downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 15568000,
+    "grade" : 2,
+    "reason" : "The listing and reviews clearly say it feels secluded/remote while still being about 15-20 minutes from downtown Asheville."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 4448604,
+    "grade" : 2,
+    "reason" : "Guests describe it as peaceful, private, isolated from noise, and still close to downtown/town."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 43349933,
+    "grade" : 2,
+    "reason" : "Guests consistently describe it as peaceful, secluded/country-like, yet only a short drive to Asheville and close to town."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "The cottage is described as quiet and private on a hillside, and multiple guests say it feels peaceful/wooded while still being only a short drive from downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 15530268,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as quiet, secluded, and still a short/easy drive to downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 4994407,
+    "grade" : 2,
+    "reason" : "Reviews consistently say it feels secluded or remote while still being only a few minutes to about a 10-minute drive from downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 50893805,
+    "grade" : 2,
+    "reason" : "Reviews describe the bungalow as quiet, private, and tucked away, yet only about 10 minutes from downtown and other town amenities."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 22511514,
+    "grade" : 2,
+    "reason" : "Reviews describe it as peaceful, quiet, and remote while still being an easy 10–15 minute drive to downtown."
+  }, {
+    "queryId" : "h08",
+    "listingId" : 47405082,
+    "grade" : 2,
+    "reason" : "Guests describe it as feeling secluded/country-like while also being a short drive or close to downtown Asheville and town."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 23285263,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the host went above and beyond with thoughtful touches like welcome gifts, personalized treats, and helpful check-ins."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 14805266,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the host as thoughtful, helpful, and going above and beyond with welcome notes, snacks, coffee, local tips, and personalized service."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 575371354475994344,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the host thought of everything and went above and beyond with thoughtful touches like snacks, umbrellas, coffee, and early check-in."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 23558686,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the host goes above and beyond and mention thoughtful touches like snacks, bottled water, personalized notes, and recommendations."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 52408697,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the host was thoughtful and went above and beyond with many thoughtful touches."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 24797144,
+    "grade" : 2,
+    "reason" : "Multiple reviews say the hosts thought of every detail, provided everything needed and then some, and even went above and beyond with extra thoughtful touches like the welcome book and a dog photo."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 5850649,
+    "grade" : 2,
+    "reason" : "Multiple guests say the host went above and beyond, was thoughtful, and accommodated special needs and early check-in."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 8193368,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the host goes above and beyond with thoughtful personal touches and extras."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "Reviews explicitly call the host thoughtful and say he went out of his way to be helpful, indicating above-and-beyond touches."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 47767006,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the hosts go above and beyond and mention thoughtful extras like wine, cookie cake, snacks, drinks, and other small touches."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 20456656,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly praise the hosts for thoughtful details, proactive hospitality, and going above and beyond."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 31460257,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly mention thoughtful touches like cookies, stocked drinks, helpful notes, gifts, and extra care from the host."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 15867765,
+    "grade" : 2,
+    "reason" : "Guests repeatedly say the hosts thought of everything and added many thoughtful touches, extra amenities, and personalized details."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 24894370,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly say the host goes above and beyond and adds thoughtful extra touches."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 50382189,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly describe the host as thoughtful and full of little touches, including snacks, drinks, flowers, and helpful recommendations."
+  }, {
+    "queryId" : "h09",
+    "listingId" : 23523473,
+    "grade" : 2,
+    "reason" : "Multiple reviews say the hosts were thoughtful, went above and beyond, and included many extra touches and proactive communication."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 3220474,
+    "grade" : 1,
+    "reason" : "Most reviews describe the place as quiet, but one review mentions noisy other guests, so there is only mixed evidence about neighbor-related sleep disturbance."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 32301460,
+    "grade" : 1,
+    "reason" : "The reviews suggest a quiet area, but there is no evidence that neighbors kept guests awake."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 20208429,
+    "grade" : 1,
+    "reason" : "Some guests reported neighborhood noise and needing earplugs, but others said it was quiet and they slept well, so the issue is mixed."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 40274759,
+    "grade" : 2,
+    "reason" : "Reviews mention loud, incessant talking guests and noise making rest impossible, directly matching the problem with neighbors."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 40784083,
+    "grade" : 0,
+    "reason" : "Reviews describe the home as quiet and peaceful, with no evidence of disruptive neighbors or sleep problems."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 39811858,
+    "grade" : 2,
+    "reason" : "Guests repeatedly report upstairs/family noise and mention difficulty sleeping due to it, which directly matches the query."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 20146236,
+    "grade" : 1,
+    "reason" : "There is evidence of a neighbor and a separate rental on the property, but no clear indication of noisy neighbors causing sleep problems."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 6724476,
+    "grade" : 0,
+    "reason" : "Reviews describe the neighborhood as quiet and the neighbors as friendly, with no evidence of sleep problems from neighbors."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 43615196,
+    "grade" : 1,
+    "reason" : "There is some evidence of quiet stays, but one review mentions loud floorboards above the bedroom, so the neighbor-related sleep issue is only weakly supported."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 575371354475994344,
+    "grade" : 1,
+    "reason" : "There are complaints about noise from upstairs/neighbor and a reviewer specifically said it was not a place to get sleep, but other reviews describe a quiet neighborhood."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 15718256,
+    "grade" : 0,
+    "reason" : "Reviews repeatedly mention noise from upstairs/other guests, so this does not fit a need for avoiding neighbor noise."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 15009504,
+    "grade" : 1,
+    "reason" : "There is some evidence of noise from upstairs neighbors, but reviews also say it is quiet overall, so the complaint is only partially supported."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 19561946,
+    "grade" : 1,
+    "reason" : "Some guests reported noisy floors and a bad night’s sleep, but the reviews don’t clearly show neighbor noise specifically."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 25013010,
+    "grade" : 0,
+    "reason" : "The reviews mention some noise at night, but they do not indicate neighbor noise preventing sleep."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 27566298,
+    "grade" : 1,
+    "reason" : "There is one review mentioning a neighbor’s dog barking in the evening, but most reviews describe the place as quiet and peaceful."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 12944995,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention loud upstairs guests and noise affecting sleep, matching the concern about neighbors."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 3084395,
+    "grade" : 1,
+    "reason" : "One review reports a problem with the neighbors causing disruption, but most other reviews describe the place as quiet and peaceful."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 17826503,
+    "grade" : 1,
+    "reason" : "Some guests reported hearing footsteps and traffic, but there is no clear evidence that neighbors specifically caused sleep disruption."
+  }, {
+    "queryId" : "h10",
+    "listingId" : 38935174,
+    "grade" : 0,
+    "reason" : "Reviews describe the neighborhood as quiet and calm, with no evidence of disruptive neighbors keeping guests awake."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 3314819,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers self check-in, private entrance, and keypad access, and reviews confirm it works well for late-night arrivals."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 23076921,
+    "grade" : 2,
+    "reason" : "The listing offers self check-in and guests describe the hosts as communicative, welcoming, and accommodating, with safe and easy arrivals."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 2072026,
+    "grade" : 2,
+    "reason" : "Guests report arriving late at night was handled helpfully and the host was friendly and communicative, with private entry and smart lock suggesting easy late arrival."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 3220474,
+    "grade" : 2,
+    "reason" : "Reviews confirm easy self check-in and that guests arrived pretty late and got settled right away."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 2411109,
+    "grade" : 2,
+    "reason" : "Reviews describe easy entrance, clear communication, self check-in, and a safe secure stay, supporting late-night arrival with no fuss."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 52408697,
+    "grade" : 2,
+    "reason" : "Reviews confirm easy check-in, self check-in, private entrance, and feeling safe walking back at night, fitting a late-night arrival with no fuss."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 47330330,
+    "grade" : 2,
+    "reason" : "A guest explicitly said they felt safe and comfortable arriving late at night, and the listing also notes self check-in in a quiet neighborhood."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 40274759,
+    "grade" : 1,
+    "reason" : "Reviews suggest safe, easy check-in and quiet, but there is no explicit evidence about late-night arrival with no fuss."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 30853857,
+    "grade" : 2,
+    "reason" : "Reviews mention a safe neighborhood, self check-in, and easy late-night walking/parking with no issues."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 18784621,
+    "grade" : 2,
+    "reason" : "Reviews say the area felt safe, quiet, and fine for arriving back late at night, with responsive communication and easy parking."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 25013010,
+    "grade" : 1,
+    "reason" : "The listing has self check-in and guests say the host is responsive, but there is no explicit evidence about late-night arrivals being hassle-free or safe."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 20663042,
+    "grade" : 2,
+    "reason" : "The listing has self check-in, a lockbox, private entrance, and guests say it was easy to get in even after arriving at midnight."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 27853519,
+    "grade" : 2,
+    "reason" : "The listing has self check-in/keyless entry and multiple reviews say late or last-minute check-in was easy and the stay felt safe."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 27566298,
+    "grade" : 2,
+    "reason" : "Guests report flexible, seamless self check-in and hosts being gracious about late arrival, with safe, quiet access and easy parking."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 12286328,
+    "grade" : 1,
+    "reason" : "The listing shows self check-in, keypad access, and guests report smooth/easy check-in, but there’s no explicit evidence about late-night arrival being hassle-free."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 40087092,
+    "grade" : 2,
+    "reason" : "Self check-in and several reviews mention clear instructions and easy, fuss-free check-in, supporting safe late-night arrival."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 23558686,
+    "grade" : 2,
+    "reason" : "The listing explicitly offers self check-in and late-night check-ins, and reviews confirm easy, clear late arrivals."
+  }, {
+    "queryId" : "h11",
+    "listingId" : 7418991,
+    "grade" : 1,
+    "reason" : "The listing offers self check-in and easy check-in, but reviews mention street noise and weekend noise, so late-night arrival is only partially supported."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 21631995,
+    "grade" : 1,
+    "reason" : "One guest said the place matched the photos, but another reported a smell issue and did not stay, so there is mixed evidence about the listing matching expectations."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 15009504,
+    "grade" : 2,
+    "reason" : "Several reviews explicitly say the place matched the photos or was exactly like the pictures, with no contrary evidence."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 15685101,
+    "grade" : 2,
+    "reason" : "Guests explicitly say the place matched the photos and description, with no contradictory evidence."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 25519626,
+    "grade" : 0,
+    "reason" : "Reviews say the place matched or exceeded the photos, so there is no evidence of a photo mismatch."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 7947839,
+    "grade" : 2,
+    "reason" : "A guest explicitly said the place had accurate photos, with no reviews suggesting the listing photos differed from the actual space."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 4108784,
+    "grade" : 2,
+    "reason" : "A review explicitly says the listing did not match its photos and that the outside was not truly represented."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "Reviews say the place was clean, comfortable, and as described, with no indication that the photos differed from the actual listing."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 45438852,
+    "grade" : 2,
+    "reason" : "Guests repeatedly say the place matched the photos exactly, with no evidence of a photo mismatch."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 877551972813715839,
+    "grade" : 1,
+    "reason" : "A few guests said the photos were accurate, while one said the furniture differed from the pictures, so there is only limited evidence of a photo mismatch."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 31411568,
+    "grade" : 1,
+    "reason" : "One review says the house matched the description and photos, so there is only limited support for a photos mismatch complaint."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 22308959,
+    "grade" : 2,
+    "reason" : "Multiple guests explicitly say the home did not match the listing photos and looked different in person."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 12763722,
+    "grade" : 1,
+    "reason" : "There are mixed reviews about the photos being misleading, including some saying the place was not as pictured, but others say the photos matched."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 38817764,
+    "grade" : 0,
+    "reason" : "The reviews mention maintenance, cleanliness, and address issues, but none indicate that the photos did not match the actual property."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 15568000,
+    "grade" : 1,
+    "reason" : "Some guests said the place was similar to the pictures, but one review noted it felt different and not clean enough, so there is only weak mixed evidence for photo mismatch."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 32851430,
+    "grade" : 1,
+    "reason" : "Some guests said the photos and descriptions matched or the property was as expected, but others reported the listing was inaccurate or smaller than shown."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 33665924,
+    "grade" : 2,
+    "reason" : "Several reviews explicitly say the place was just like the pictures or otherwise matched expectations, with no strong contrary evidence about misleading photos."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 49232318,
+    "grade" : 2,
+    "reason" : "Several guests say the place looked just like the pictures, and one review only reports an issue with the hot tub rather than misleading photos."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 6290666,
+    "grade" : 1,
+    "reason" : "Some guests said the photos matched and others noted the outdoor space was less inviting than pictured, so there is only weak evidence of a mismatch."
+  }, {
+    "queryId" : "h12",
+    "listingId" : 26829259,
+    "grade" : 1,
+    "reason" : "One review says the photos were different from the actual space, but other guests said it matched or even looked better in person, so evidence is mixed."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as cozy and mention relaxing after cold days, with a hot tub for warmth, though no fireplace is specifically listed."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 24817711,
+    "grade" : 0,
+    "reason" : "There is no evidence of a fireplace or fire for curling up by on a cold night."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 17634705,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe it as cozy and perfect for a cozy night, with strong comfort and heating, though no fireplace is explicitly mentioned."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 20663042,
+    "grade" : 0,
+    "reason" : "The listing is cozy, but there is no evidence of a fire or fireplace for curling up by."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 19561946,
+    "grade" : 0,
+    "reason" : "The listing is cozy, but there’s no evidence of a fireplace or fire for curling up by on a cold night."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 20855873,
+    "grade" : 1,
+    "reason" : "The listing is cozy and guests mention it was cold with a space heater provided, but there is no evidence of a fireplace or fire to curl up by."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 15371871,
+    "grade" : 0,
+    "reason" : "The listing is cozy, but there is no evidence of a fireplace or fire for curling up by on a cold night."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 3649639,
+    "grade" : 1,
+    "reason" : "The listing is described as cozy and several guests mention it felt warm and perfect for chillier nights, but there is no evidence of an indoor fireplace for curling up by the fire."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 11283225,
+    "grade" : 2,
+    "reason" : "Reviews explicitly describe it as cozy and great for relaxing by a fire, and it has an indoor fireplace."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 46584746,
+    "grade" : 2,
+    "reason" : "Guests describe it as cozy and specifically praise the hot tub and fire pit for cold nights."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "No fireplace or fire feature is mentioned, so there’s no evidence it’s a place to curl up by the fire."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a fire table/fire pit, and guests describe it as cozy and comfortable, making it a strong match for curling up by the fire."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 31902908,
+    "grade" : 0,
+    "reason" : "No evidence of a fireplace or fire for curling up by on cold nights."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 31241544,
+    "grade" : 2,
+    "reason" : "Guests repeatedly mention a cozy fireplace/gas logs and enjoying it on cold winter nights, which directly fits the request."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 35737803,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a wood-burning indoor fireplace and guests repeatedly describe it as cozy, making it a good fit for curling up by the fire on a cold night."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 38796139,
+    "grade" : 1,
+    "reason" : "The reviews describe the room as cozy and comfortable on chilly nights, but there is no evidence of a fireplace or actual fire to curl up by."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 36727850,
+    "grade" : 2,
+    "reason" : "The listing explicitly has a gas fireplace, and multiple guests say they enjoyed the fireplace and cozy atmosphere."
+  }, {
+    "queryId" : "h13",
+    "listingId" : 47330330,
+    "grade" : 1,
+    "reason" : "The listing is cozy and has heating, but there is no evidence of a fireplace or fire, so it only partially fits the query."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 16147877,
+    "grade" : 1,
+    "reason" : "Guests mention coffee, tea, cream, and other thoughtful touches, but there is no clear evidence of breakfast goodies being provided."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 14805266,
+    "grade" : 1,
+    "reason" : "A guest mentioned “some goodies waiting for us,” but there’s no clear evidence they were breakfast items."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 23558686,
+    "grade" : 2,
+    "reason" : "Reviews mention bottled water and treats waiting on the table, plus snacks and coffee/tea, which fits the request for breakfast goodies on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 27156940,
+    "grade" : 1,
+    "reason" : "The listing shows breakfast amenities and a review mentions complimentary coffee pods/drinks, but there’s no clear evidence that breakfast goodies were waiting on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 31834926,
+    "grade" : 2,
+    "reason" : "A guest explicitly mentions a box of goodies waiting on arrival, which directly matches the breakfast goodies need."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 20208429,
+    "grade" : 1,
+    "reason" : "Reviews mention snacks and a well-supplied kitchenette, but there is no clear evidence of breakfast goodies waiting on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 27132022,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention complimentary snacks, chocolates, and coffee waiting for them on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 14934441,
+    "grade" : 2,
+    "reason" : "Multiple guests mention snacks, coffee, tea, and waters waiting on arrival, which matches the request for breakfast goodies."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 36727850,
+    "grade" : 1,
+    "reason" : "Reviews mention personalized welcome goodies and a bottle of wine on arrival, but not breakfast goodies specifically."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "The listing includes breakfast as an amenity, but there is no explicit evidence of breakfast goodies waiting on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 31460257,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly confirm fresh cookies plus breakfast items like yogurt and berries waiting on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 18929549,
+    "grade" : 2,
+    "reason" : "Multiple reviews confirm the host left fresh eggs and breakfast items like coffee/snacks for guests."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 21176027,
+    "grade" : 2,
+    "reason" : "Guests repeatedly report muffins or other breakfast goodies waiting on arrival, matching the request clearly."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 47767006,
+    "grade" : 1,
+    "reason" : "Reviews mention snacks, beverages, and other welcome treats, but there is no explicit evidence of breakfast goodies specifically."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 1066156,
+    "grade" : 2,
+    "reason" : "Multiple reviews mention fresh eggs, honey, and coffee cream provided on arrival, which matches the breakfast goodies need."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 3649639,
+    "grade" : 2,
+    "reason" : "Reviews mention little treats left in the fridge and thoughtful touches, plus coffee/essentials are listed, supporting breakfast goodies on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 26276337,
+    "grade" : 1,
+    "reason" : "Reviews mention breakfast on the porch, but there is no evidence of breakfast goodies waiting for guests on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 43912375,
+    "grade" : 1,
+    "reason" : "Guests mention snacks, drinks, coffee, and oatmeal, but there is no clear evidence of breakfast goodies being waiting on arrival."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 20456656,
+    "grade" : 1,
+    "reason" : "Guests mention treats and snacks on arrival, including muffins, brownies, and an apple, but there is no explicit evidence of breakfast goodies specifically."
+  }, {
+    "queryId" : "h14",
+    "listingId" : 20328686,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention farm-fresh eggs left for guests and enough to cook breakfast, which supports breakfast goodies on arrival."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 11609580,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a short walk from the Omni Grove Park Inn, and multiple reviews confirm it is very close and walkable to Grove Park Inn."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 31460257,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the listing is very close to, a short drive to, or even walkable to Grove Park Inn."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 3986614,
+    "grade" : 1,
+    "reason" : "Guests mention it is near Grove Park Inn, but there’s no explicit evidence it is actually at or especially suited to Grove Park Inn."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 5481195,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is across from the Grove Park Inn, and reviews confirm it is convenient to and walkable/short drive from GPI."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 39170705,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is near the renowned Grove Park Inn, and multiple reviews confirm it is very close to the Grove Park Inn."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 27759123,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville near a park, but there is no evidence it is Grove Park Inn or specifically near that property."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 34095689,
+    "grade" : 2,
+    "reason" : "A review explicitly says it was a short Uber drive to the Grove Park Inn, confirming strong proximity."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 31241544,
+    "grade" : 1,
+    "reason" : "The cottage is near Asheville and a short drive to Grove Park Inn, but there is no explicit evidence that it is specifically near or suited for Grove Park Inn beyond that."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 38540766,
+    "grade" : 0,
+    "reason" : "The listing is for a downtown Asheville bungalow and only mentions reading about Grove Park Inn, with no evidence it is the Grove Park Inn or directly related to it."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "The listing is near Grove Park and downtown Asheville, but there is no explicit evidence it is Grove Park Inn specifically."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 43912375,
+    "grade" : 1,
+    "reason" : "A review mentions it is a 15 minute drive to Grove Park Inn, but there is no other evidence that the listing specifically serves that destination."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 17591050,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is very close to the Grove Park Inn, and a guest review confirms it is centered for The Grove Park Inn."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 1586906,
+    "grade" : 0,
+    "reason" : "No evidence links this listing to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h15",
+    "listingId" : 4394670,
+    "grade" : 1,
+    "reason" : "A review says it is a great spot near Omni Grove Park Inn, but there is no explicit evidence that the listing itself is at or directly serves the Grove Park Inn area."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 7665386,
+    "grade" : 2,
+    "reason" : "The listing is explicitly 1/2 block from iconic Haywood Rd., and multiple reviews confirm it is very close and walkable to Haywood Road."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 20146236,
+    "grade" : 1,
+    "reason" : "The listing is near West Asheville/Haywood Road, but it is not explicitly on Haywood Road itself."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 15231248,
+    "grade" : 2,
+    "reason" : "The listing is a short walk from Haywood Rd, and multiple reviews confirm easy walking access to Haywood Road and nearby shops/restaurants."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 17634705,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly show it is walkable to Haywood Road/Haywood Street and nearby restaurants and shops."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 2454666,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in the Haywood Rd. corridor, and reviews repeatedly confirm it is close to Haywood Road and its restaurants and breweries."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 38538781,
+    "grade" : 2,
+    "reason" : "The listing and multiple reviews explicitly say it is on/near Haywood Road and walkable to restaurants and shops there."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 1332684,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly say the place is walkable to Haywood Road and its restaurants, shops, and bars."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 17649947,
+    "grade" : 1,
+    "reason" : "The listing is near West Asheville/Haywood Road, but it does not explicitly show that it is on Haywood Road itself."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 26954553,
+    "grade" : 2,
+    "reason" : "The listing is explicitly 4 blocks from Haywood Road, and multiple reviews confirm it is close to or a short walk to Haywood Road."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 43835750,
+    "grade" : 2,
+    "reason" : "Reviews explicitly place the listing right off Haywood Road in West Asheville."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 155305,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the cottage is right on Haywood and walkable to West Asheville."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 942934,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the place is walkable to Haywood Rd/Haywood Ave in West Asheville."
+  }, {
+    "queryId" : "h16",
+    "listingId" : 3084395,
+    "grade" : 0,
+    "reason" : "No evidence shows the listing is on or near Haywood Road, and it appears to be in the Town Mountain/28804 area instead."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 47405082,
+    "grade" : 2,
+    "reason" : "The listing explicitly says Sierra Nevada is 5.7 miles away, and multiple reviews confirm easy access to Sierra Nevada."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 33362049,
+    "grade" : 1,
+    "reason" : "The listing is clearly near New Belgium Brewery, but there is no evidence it is near Sierra Nevada Brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 33217597,
+    "grade" : 0,
+    "reason" : "The listing is next to New Belgium Brewery, not Sierra Nevada, and no evidence links it to Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 24945996,
+    "grade" : 2,
+    "reason" : "Guests explicitly mention staying there for a special event at Sierra Nevada Brewery, so it clearly fits the query."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 23739741,
+    "grade" : 1,
+    "reason" : "Reviews mention it is a short drive or walk to Sierra Nevada Brewery, but there is no explicit listing evidence that it directly matches a brewery-focused search."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 14168464,
+    "grade" : 0,
+    "reason" : "The listing is near downtown breweries, but there is no evidence it is specifically near Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 12848084,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the place is less than 10 minutes from Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 26829259,
+    "grade" : 2,
+    "reason" : "A guest explicitly mentions the Sierra Nevada brewery as being nearby, indicating the listing fits that search."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 39849897,
+    "grade" : 1,
+    "reason" : "Reviews mention visiting Sierra Nevada Brewery and the listing is in Asheville, but there is no explicit evidence it is near the brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 43615196,
+    "grade" : 1,
+    "reason" : "Reviews confirm walkability to many breweries, but none explicitly mention Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 16476358,
+    "grade" : 0,
+    "reason" : "The listing is about Asheville breweries and Biltmore, with no evidence it is near or related to Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 45996344,
+    "grade" : 0,
+    "reason" : "The listing mentions nearby West Asheville breweries like New Belgium, but there is no evidence it is near Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 18017043,
+    "grade" : 1,
+    "reason" : "The listing is near downtown Asheville breweries, but there is no explicit evidence it is near Sierra Nevada brewery specifically."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 7418991,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville’s brewery district with many walkable breweries, but it does not specifically mention Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 3868910,
+    "grade" : 0,
+    "reason" : "The listing is near breweries in Asheville, but there is no evidence it is specifically related to Sierra Nevada brewery."
+  }, {
+    "queryId" : "h17",
+    "listingId" : 20804217,
+    "grade" : 1,
+    "reason" : "The listing is near breweries and several reviews mention walking to breweries in Asheville, but there is no explicit evidence it is specifically near Sierra Nevada brewery."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 11283225,
+    "grade" : 2,
+    "reason" : "The listing is explicitly on the French Broad River, and multiple reviews confirm it is right on the river."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 20208429,
+    "grade" : 1,
+    "reason" : "Guests confirm easy access to the River Arts District, but there is no explicit evidence of the French Broad River itself."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 29026930,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is nestled between Haywood Rd. and the French Broad River, and reviews mention nearby access to the river and bike/run trail."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 33362049,
+    "grade" : 2,
+    "reason" : "The listing is explicitly next to the French Broad River, and reviews confirm easy access and walks by the river."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 25068792,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention the house is just over the French Broad and near the French Broad, matching the query well."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 20473937,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention being a few blocks from the French Broad Riverwalk and near the French Broad River."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 908463326021223147,
+    "grade" : 2,
+    "reason" : "The listing explicitly mentions easy access to the French Broad River Greenway, and reviews confirm it is close to the French Broad River."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 16810083,
+    "grade" : 1,
+    "reason" : "The listing is near the River Arts District and parks along the French Broad, but there’s no explicit evidence it is on or directly by the French Broad River."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 29491343,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is nestled on the French Broad River, and a guest review also confirms it is right by the river."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 22984192,
+    "grade" : 0,
+    "reason" : "The listing is near the River Arts District and a river walk, but there is no explicit evidence that it is on or specifically serves the French Broad River."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 39487580,
+    "grade" : 2,
+    "reason" : "The listing is explicitly near a French Broad River park, and reviews say it’s close to the river and right across it."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 33099066,
+    "grade" : 2,
+    "reason" : "The listing explicitly mentions a short walk to the French Broad Greenway, and reviews confirm it is by the river/French Broad area."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 33217597,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville’s River Arts District near the river/greenway, but there is no explicit evidence that it is on the French Broad River itself."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 24817711,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville, but there is no evidence it is on or near the French Broad River."
+  }, {
+    "queryId" : "h18",
+    "listingId" : 30043315,
+    "grade" : 2,
+    "reason" : "The listing is explicitly near the river and reviews repeatedly confirm it is close to or across the river from the River Arts District."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say a trail leads to Pisgah National Forest and the listing is adjacent to hiking access."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 4895765,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville and guests mention hiking and surrounding mountains, but there is no explicit evidence it is in or directly near Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 42115218,
+    "grade" : 1,
+    "reason" : "It is about 50 minutes from Pisgah National Forest, so it’s only indirectly relevant rather than clearly matching the forest location need."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 23874576,
+    "grade" : 1,
+    "reason" : "The reviews mention easy access to Pisgah National Forest, but the listing is mainly for a West Asheville stay and does not clearly place it at or near the forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 26276337,
+    "grade" : 1,
+    "reason" : "The listing has reviews mentioning convenient access to Pisgah National Forest, but it is primarily an Asheville cabin and does not clearly state it is in or directly near Pisgah."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 732570591669613613,
+    "grade" : 1,
+    "reason" : "It’s in Asheville with easy drive access to Pisgah National Forest, but it does not clearly state a direct forest location."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 45892156,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville and the Blue Ridge Mountains, but there is no evidence it is in or specifically related to Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 49232318,
+    "grade" : 1,
+    "reason" : "A guest review says it is not too far from Pisgah National Forest, but the listing is primarily for Asheville and does not clearly show direct access to the forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 27461996,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the studio is super convenient to Pisgah National Forest for hiking and biking."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 38597290,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the cottage is conveniently located near Pisgah National Forest and nearby waterfall hikes."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 12763722,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a half-mile from Pisgah National Forest’s trails, and reviews confirm it is very close to the Pisgah trailhead."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 3084395,
+    "grade" : 0,
+    "reason" : "The listing is near Asheville and the Blue Ridge Parkway, but there is no evidence it is in or specifically relevant to Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 47405082,
+    "grade" : 1,
+    "reason" : "Reviews mention it is under 45 minutes to Pisgah Forest and good for hiking nearby, but there is no explicit evidence it is in or directly adjacent to Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 28466957,
+    "grade" : 2,
+    "reason" : "The listing is explicitly near Bent Creek/Bent Creek Experimental Forest, a part of Pisgah-area outdoor recreation, and reviews confirm excellent access to hiking and mountain biking trails."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 660702,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and mentions a backpacking trip in Pisgah, but it does not explicitly show access to or proximity to Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 16977918,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville near wooded hills and mountains, but there is no explicit evidence it is in or near Pisgah National Forest."
+  }, {
+    "queryId" : "h19",
+    "listingId" : 20801691,
+    "grade" : 1,
+    "reason" : "Reviews mention hiking in the Pisgah area, but the listing does not explicitly place the home in or adjacent to Pisgah National Forest."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 38597290,
+    "grade" : 1,
+    "reason" : "The listing is in the Asheville/Blue Ridge area and reviews mention Black Mountain being 20–25 minutes away, but it is not explicitly in Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 12763722,
+    "grade" : 0,
+    "reason" : "The listing is in the 28715 area near Asheville/Pisgah, but there is no evidence it is in Black Mountain specifically."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 39577589,
+    "grade" : 1,
+    "reason" : "Guests mention it is minutes from Black Mountain, but the listing is in Asheville and does not show it is actually in Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 32415241,
+    "grade" : 1,
+    "reason" : "The cabin is near Black Mountain and downtown Asheville, but the listing does not clearly indicate it is in Black Mountain itself."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 43912375,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville’s mountains near Black Mountain, but it does not appear to be in Black Mountain itself."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 36958278,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville’s mountains, but there’s no explicit evidence it is in or near Black Mountain specifically."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 39849897,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and near Black Mountain, but there is no clear evidence it is actually in Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 3084395,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville near downtown and the Blue Ridge Parkway, but there is no evidence it is in or specifically related to Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 17310280,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville’s mountains with views and easy access to nearby areas, but there is no explicit evidence it is in or specifically suited to Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 4994407,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and mentions mountain views, but there is no evidence it is in or specifically relevant to Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 17935396,
+    "grade" : 0,
+    "reason" : "The listing is on Town Mountain in Asheville, with no evidence it is in or near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 1332684,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville near downtown, but there is no evidence it is in or near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 31493518,
+    "grade" : 0,
+    "reason" : "The listing is near Asheville, but there is no evidence it is in or specifically near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 20663042,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville near Biltmore Village, with no evidence it is in or near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 17649947,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville/West Asheville, but there is no evidence it is in or near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 29798879,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and mentions mountain views, but there is no evidence it is in or specifically near Black Mountain."
+  }, {
+    "queryId" : "h20",
+    "listingId" : 17155164,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville near downtown and mountains, but there is no evidence it is in or specifically relevant to Black Mountain."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 20855873,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is near Wicked Weed Brewery and within walking distance."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 15091721,
+    "grade" : 1,
+    "reason" : "The listing is clearly downtown and walkable to restaurants, and one review mentions Wicked Weed Brewing, but there is no explicit evidence it is near or suited specifically for Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 7418991,
+    "grade" : 1,
+    "reason" : "The listing is near downtown breweries and guests mention walking to Wicked Weed, but there is no explicit evidence it is specifically for Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 18017043,
+    "grade" : 2,
+    "reason" : "Guests specifically mention it is within walking distance to Wicked Weed and other downtown breweries."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 20454654,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is less than 5 minutes from Wicked Weed, and a guest review confirms it is just over a mile away."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 18784621,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s a reasonable walk to breweries like Burial and The Funkatorium by Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 38538781,
+    "grade" : 0,
+    "reason" : "No evidence the listing is specifically near or related to Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 14751215,
+    "grade" : 0,
+    "reason" : "No evidence links this listing to Wicked Weed specifically, only to Asheville-area amenities and attractions."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 12848084,
+    "grade" : 0,
+    "reason" : "No listing facts or reviews mention Wicked Weed or a nearby connection to it."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 32415241,
+    "grade" : 0,
+    "reason" : "No evidence the listing is related to Wicked Weed specifically."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 33521140,
+    "grade" : 0,
+    "reason" : "The listing is a wizard-themed stay, but there is no evidence it is near or related to Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 24476866,
+    "grade" : 0,
+    "reason" : "There is no evidence this listing is near or related to Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 26829259,
+    "grade" : 0,
+    "reason" : "No evidence the listing is related to Wicked Weed; reviews only mention nearby Asheville breweries generally."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 12286328,
+    "grade" : 0,
+    "reason" : "No evidence shows this listing is near or related to Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 3084395,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is related to or mentions Wicked Weed specifically."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 660702,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville and a brewery, but there is no evidence it is related to Wicked Weed specifically."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 7674957,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near or related to Wicked Weed; it only mentions West Asheville, pool, and hot tub."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 44018348,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near or related to Wicked Weed."
+  }, {
+    "queryId" : "h21",
+    "listingId" : 12944995,
+    "grade" : 0,
+    "reason" : "No evidence shows this listing is related to Wicked Weed or near it."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 29204619,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville/28804 and reviews mention Asheville and nearby Weaverville, but it does not show that the property is actually in Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 32760750,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville, but reviews say it was convenient for visiting Weaverville rather than located there."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "The listing is in North Asheville/near Beaver Lake and reviews say it’s close to Asheville and accessible to Weaverville, but there’s no clear evidence it is actually in Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 33521140,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the town of Weaverville is nearby, less than a mile away."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 45438852,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, and the reviews mention West Asheville and Asheville, but there is no evidence it is in or specifically relevant to Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 38817764,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville near Downtown/River Arts District, but there is no evidence it is in or specifically near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 25251626,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and nearby areas, but there is no evidence it is in Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 5114762,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, but there is no evidence it is in or near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 17649947,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville/West Asheville, with no evidence it is in or specifically near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 38538781,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, with no evidence it is in or near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 20454654,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville/28801, and there is no evidence it is in Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 155305,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, not Weaverville, and there is no evidence it is located in or near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 31493518,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville/28715 and reviews mention Asheville, but there is no evidence it is in Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 17634705,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, with no evidence that it is in or near Weaverville."
+  }, {
+    "queryId" : "h22",
+    "listingId" : 24280176,
+    "grade" : 0,
+    "reason" : "The listing is near Asheville/Biltmore, but there is no evidence it is in or specifically relevant to Weaverville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 24916446,
+    "grade" : 2,
+    "reason" : "A guest explicitly said it was a great place to stay while visiting UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 20454654,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and close to downtown, but there is no evidence it is specifically near UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 23076921,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is close to UNC Asheville and just a few minutes to UNCA."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 29491343,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a quick trip to UNCA, and multiple reviews confirm it is very close to UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 40274759,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville downtown, but there is no evidence it is near or suitable for UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 12286328,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, but there is no evidence it is near or suited to UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 38817764,
+    "grade" : 0,
+    "reason" : "The listing is near Asheville but provides no evidence it is near UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is walkable to UNCA, and reviews confirm it is conveniently located near UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 32607516,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is located between UNCA and Merrimon Ave, and reviews confirm it is very convenient to UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 7418991,
+    "grade" : 0,
+    "reason" : "The listing is for downtown Asheville near breweries and venues, but it provides no evidence of any connection to UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 20208429,
+    "grade" : 0,
+    "reason" : "The listing is in downtown Asheville, but there is no evidence it is specifically near or suitable for UNC Asheville."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 44018348,
+    "grade" : 2,
+    "reason" : "A review explicitly says the place is conveniently located to UNCA campus, matching the Asheville/UNC Asheville need."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 41452911,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville, but there is no evidence it is near UNC Asheville or specifically suited to that campus."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 36573403,
+    "grade" : 0,
+    "reason" : "The listing is in downtown Asheville, but there is no evidence it is near or suitable for UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 11947108,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville but gives no evidence of any connection to UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 17649947,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and near downtown/West Asheville, but there is no explicit evidence it is near UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 3220474,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville, but there is no evidence it is near or suitable for UNC Asheville specifically."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 15009504,
+    "grade" : 0,
+    "reason" : "The listing is about downtown Asheville access, with no evidence it is near UNC Asheville or suited to that specific destination."
+  }, {
+    "queryId" : "h23",
+    "listingId" : 26103338,
+    "grade" : 0,
+    "reason" : "The listing is described as near downtown Asheville, but there is no evidence it is near UNC Asheville specifically."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 23076921,
+    "grade" : 1,
+    "reason" : "A reviewer mentions staying there while working at Mission Hospital, but there is no explicit evidence that the listing is near or suited to Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 25518066,
+    "grade" : 0,
+    "reason" : "The listing is in South Asheville but provides no evidence that it is near Mission Hospital or suited to that specific need."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 25471043,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is near or related to Mission Hospital specifically."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 11947108,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is a great location to Mission Hospital and perfect for walking to the hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 31902908,
+    "grade" : 0,
+    "reason" : "There is no evidence that this listing is near Mission Hospital or suited specifically for it."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 10360188,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is specifically near Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 29026930,
+    "grade" : 2,
+    "reason" : "A guest explicitly said it was very convenient to Mission Hospital, so the listing clearly matches the query."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 11609580,
+    "grade" : 0,
+    "reason" : "No evidence links this listing to Mission Hospital, while reviews only mention Grove Park Inn, downtown, and UNCA."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville but gives no evidence that it is near Mission Hospital or suitable for that specific destination."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 5850649,
+    "grade" : 0,
+    "reason" : "The listing is described as near Sierra Nevada and Asheville, with no evidence it is near Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 31493518,
+    "grade" : 0,
+    "reason" : "There is no evidence this listing is near or associated with Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 45892156,
+    "grade" : 2,
+    "reason" : "Reviews mention it was used as a home base for work at Mission and is only a few minutes’ drive away."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 40274759,
+    "grade" : 0,
+    "reason" : "No evidence suggests the listing is near or related to Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 21947972,
+    "grade" : 0,
+    "reason" : "The listing is a pet-friendly suite in Arden/Asheville area, but there is no evidence it is near or related to Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 26829259,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near Mission Hospital or serves that specific need."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 12763722,
+    "grade" : 0,
+    "reason" : "There is no evidence the listing is near Mission Hospital or otherwise suits that specific location need."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 3314819,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville and hospitals/healthcare workers are mentioned positively in reviews, but there is no explicit evidence that it is near Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 38538781,
+    "grade" : 1,
+    "reason" : "A guest says it was close to the hospital, but the listing is otherwise about a West Asheville stay and does not explicitly identify Mission Hospital."
+  }, {
+    "queryId" : "h24",
+    "listingId" : 21176027,
+    "grade" : 1,
+    "reason" : "Reviews mention a local hospital nearby, but there is no explicit evidence that it is Mission Hospital specifically."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 14168464,
+    "grade" : 2,
+    "reason" : "The listing explicitly says Orange Peel is a 3-minute walk away, and multiple reviews confirm it is very close and easy to walk to."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 43615196,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a 3-minute walk to The Orange Peel, and multiple guests confirm it is very close and ideal for concerts there."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 7418991,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 3 minutes from the Orange Peel, and multiple guests confirm it is walkable to the venue."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 13093505,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a 3-minute walk from The Orange Peel, and a review confirms it is about 200 yards away."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 31902908,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and there is no evidence it is related to Orange Peel the venue or area."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 29073142,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it was a perfect location to downtown and the Orange Peel."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 15510852,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it is a great location for concerts at the Orange Peel and walkable to it."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 17861930,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it was a great spot for a show at the Orange Peel and very close to downtown Asheville."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 15091721,
+    "grade" : 2,
+    "reason" : "Guests explicitly say they could walk to The Orange Peel easily from this downtown location."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 20855873,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it is right near the Orange Peel and walkable to it."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 46579429,
+    "grade" : 2,
+    "reason" : "A review says an Uber to the Orange Peel was only about 5 minutes and very cheap, indicating the listing is well-suited for that destination."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "No evidence links this listing to Orange Peel or a stay near that venue."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 3084395,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near Orange Peel or otherwise related to it."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 52149843,
+    "grade" : 1,
+    "reason" : "The listing is near downtown Asheville and a guest mentions going to the Orange Peel concert, but there’s no explicit evidence it is specifically relevant to Orange Peel beyond general downtown proximity."
+  }, {
+    "queryId" : "h25",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the Orange Peel was an easy walk from the apartment."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 732570591669613613,
+    "grade" : 2,
+    "reason" : "A guest explicitly recommends Sunny Point Cafe, and the listing is in walkable West Asheville with nearby restaurants."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 20801691,
+    "grade" : 1,
+    "reason" : "Guests mention Sunny Point Cafe as a breakfast recommendation, but the listing does not show it is specifically near or related to that cafe."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 2454666,
+    "grade" : 2,
+    "reason" : "A guest explicitly says Sunny Point Cafe was their favorite nearby walkable restaurant, confirming it is a relevant local option."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 43835750,
+    "grade" : 1,
+    "reason" : "The listing is in West Asheville near cafes and restaurants, but there is no explicit evidence that it is Sunny Point Cafe specifically or directly adjacent to it."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 30043315,
+    "grade" : 2,
+    "reason" : "A guest explicitly says they gave 5 stars to Sunny Point Cafe after staying here, and the host recommended it, showing this listing is relevant to that place."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 881707,
+    "grade" : 2,
+    "reason" : "Guests explicitly say they could walk to Sunny Point Cafe from this West Asheville location."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 15422307,
+    "grade" : 2,
+    "reason" : "A guest explicitly says they loved Sunny Point Cafe, indicating the listing is relevant to that location."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 26190390,
+    "grade" : 0,
+    "reason" : "No evidence links this listing to Sunny Point Cafe specifically."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 13582513,
+    "grade" : 1,
+    "reason" : "The listing is near many cafes and restaurants, but there is no explicit evidence that Sunny Point Cafe itself is nearby or accessible."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 7001873,
+    "grade" : 2,
+    "reason" : "The listing is very close to Sunny Point Cafe, and a guest explicitly says it was “close to Sunny Point.”"
+  }, {
+    "queryId" : "h26",
+    "listingId" : 16147877,
+    "grade" : 0,
+    "reason" : "No evidence in the listing or reviews that Sandy’s Place is near or related to Sunny Point Cafe."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 26276337,
+    "grade" : 1,
+    "reason" : "A review mentions visiting Sunny Point Cafe for breakfast, but the listing is a cabin and does not indicate it is Sunny Point Cafe itself."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 45438852,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is walkable to Sunny Point Cafe, and a guest review confirms Sunny Point Cafe was right by the location."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 908463326021223147,
+    "grade" : 0,
+    "reason" : "No evidence shows this listing is specifically near Sunny Point Cafe."
+  }, {
+    "queryId" : "h26",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "No listing facts or reviews mention Sunny Point Cafe or a clear connection to it."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 20208429,
+    "grade" : 0,
+    "reason" : "The listing is for a downtown Asheville cottage near the River Arts District, with no evidence it is near the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 39577589,
+    "grade" : 0,
+    "reason" : "There is no evidence that the listing is near or related to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 1332684,
+    "grade" : 1,
+    "reason" : "A guest review mentions driving to the folk center on the Blue Ridge Parkway, but there is no clear evidence the listing is specifically close to or suited for visiting the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 7418991,
+    "grade" : 1,
+    "reason" : "The listing is downtown Asheville with easy access to attractions, but there is no explicit evidence that it is near or relevant to Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 12286328,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville, but there is no evidence it is near or related to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 22984192,
+    "grade" : 0,
+    "reason" : "The listing is near River Arts District and downtown, but there is no evidence it is near or relevant to Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 17826503,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the place is very close to the Folk Art Center, so it clearly fits the query."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 24797144,
+    "grade" : 0,
+    "reason" : "There is no explicit evidence that the listing is near or relevant to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 33099066,
+    "grade" : 0,
+    "reason" : "The listing is near River Arts District and downtown, but there is no evidence it is near or مرتبط with the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 8624659,
+    "grade" : 0,
+    "reason" : "The listing is clearly downtown Asheville, but there is no evidence it is near or related to Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 16477857,
+    "grade" : 0,
+    "reason" : "There is no evidence that this listing is near or related to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 38448857,
+    "grade" : 0,
+    "reason" : "No listing facts or reviews mention the Folk Art Center, so there is no evidence it matches that specific need."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 26829259,
+    "grade" : 0,
+    "reason" : "There is no evidence the listing is near the Folk Art Center or otherwise meets that specific attraction-related need."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 18017043,
+    "grade" : 0,
+    "reason" : "The listing is near downtown and the River Arts District, but it provides no evidence of being near or related to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 29073142,
+    "grade" : 0,
+    "reason" : "No listing facts or reviews mention the Folk Art Center or clear proximity to it."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 3868910,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville’s River Arts District area, but there is no evidence it is near the Folk Art Center or explicitly matches that location need."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 31186872,
+    "grade" : 0,
+    "reason" : "There is no evidence this listing is near or related to the Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 5481195,
+    "grade" : 0,
+    "reason" : "No evidence in the listing or reviews that it is near Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 5850649,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near or مرتبط with Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 15091721,
+    "grade" : 0,
+    "reason" : "The listing is for downtown Asheville, but there is no evidence it is near or related to Folk Art Center."
+  }, {
+    "queryId" : "h27",
+    "listingId" : 27337463,
+    "grade" : 0,
+    "reason" : "The listing is downtown Asheville, but there is no evidence it is near the Folk Art Center."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 15685101,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is walking distance to Biltmore Village, and reviews confirm guests walked there without needing a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 11947108,
+    "grade" : 1,
+    "reason" : "Reviews say it’s close to Biltmore Village and you don’t need a rental car, but the listing only gives proximity to Biltmore House, not an explicit walk-to-village claim."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 36727850,
+    "grade" : 1,
+    "reason" : "The listing is clearly close to Biltmore Village and says you can walk to shops and restaurants, but one review warns walking would be difficult due to the steep, hilly road."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 32424479,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a short walk to Biltmore Village, and multiple guests confirm it is very close."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 24797144,
+    "grade" : 1,
+    "reason" : "Reviews say it’s convenient to Biltmore Village, but the listing only explicitly confirms a 12-minute drive to Biltmore, not walking access without a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 20663042,
+    "grade" : 1,
+    "reason" : "The listing is described as a short distance to Biltmore Village, but there’s no explicit evidence you can stroll there without needing a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 23739741,
+    "grade" : 2,
+    "reason" : "Multiple reviews explicitly confirm it is walkable to Biltmore Village, matching the need to stroll there without a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 20454654,
+    "grade" : 1,
+    "reason" : "The listing is near Biltmore and downtown, but there’s no explicit evidence it’s walkable to Biltmore Village specifically without a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 14168464,
+    "grade" : 1,
+    "reason" : "The listing is clearly downtown and walkable, but there is no explicit evidence it is a stroll to Biltmore Village specifically."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 38935174,
+    "grade" : 1,
+    "reason" : "Reviews confirm it’s close to Biltmore, but they also say getting around requires a car and there are no walk paths."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 38448857,
+    "grade" : 2,
+    "reason" : "The listing is in Biltmore Village and reviews confirm it’s a very short drive to the Biltmore area, so it clearly fits wanting to visit that area without needing much car time."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 4241484,
+    "grade" : 1,
+    "reason" : "The listing is close to Biltmore, but the facts only support a short drive, not a walk to Biltmore Village without a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 16003488,
+    "grade" : 1,
+    "reason" : "Reviews show it is walkable to downtown and attractions, but there is no explicit evidence that Biltmore Village is an easy stroll without a car."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 27931927,
+    "grade" : 2,
+    "reason" : "The listing explicitly says Biltmore Village is a 10–15 minute walk away, and reviews confirm it’s convenient to Biltmore Village."
+  }, {
+    "queryId" : "h28",
+    "listingId" : 14934441,
+    "grade" : 1,
+    "reason" : "It is close to Biltmore Village/Biltmore, but the listing only says 2.5 miles away and reviews note it is not within walking distance."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s a short drive to the Arboretum and a great base for hikes there and along the Blue Ridge Parkway."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 24817711,
+    "grade" : 0,
+    "reason" : "The listing is described as near downtown Asheville, but there is no evidence it is near the Arboretum or suited to long hikes."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 27156940,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville, but there is no evidence it is near the Arboretum or specifically suited to long hikes there."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 17310280,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville hiking and the Blue Ridge Parkway, but there is no evidence it is near the Arboretum specifically."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 18918238,
+    "grade" : 1,
+    "reason" : "Guests report it is close to hikes and convenient for hiking, but there is no explicit evidence that it is near the Arboretum specifically."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 31834926,
+    "grade" : 1,
+    "reason" : "The listing is about 15 minutes from the Arboretum and near hiking trails, but there is no explicit evidence that it is near the Arboretum specifically for long hikes."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 26910515,
+    "grade" : 1,
+    "reason" : "It clearly has hiking trail access, but there is no evidence it is near the Arboretum specifically."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 18521819,
+    "grade" : 1,
+    "reason" : "The listing has easy access to the Blue Ridge Parkway and guests mention nearby hiking trails, but there is no explicit evidence that it is near the Arboretum."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 23150406,
+    "grade" : 1,
+    "reason" : "The listing is walkable to downtown and good for hiking nearby, but there is no evidence it is near the Arboretum specifically."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 28466957,
+    "grade" : 2,
+    "reason" : "The listing is 1 mile from the NC Arboretum and guests repeatedly confirm it is a great base for long hikes and nearby hiking trails."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "It is explicitly 1 mile from the NC Arboretum, and reviews confirm easy access to nearby trails and hiking."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 29073142,
+    "grade" : 1,
+    "reason" : "Reviews confirm it is near the botanical gardens/arboretum and good for walking trails, but long hikes at the Arboretum are only indirectly supported."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 20801691,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say the place is super close to the Arboretum and right next to/near many hiking trails, making it a strong fit for long hikes."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 31460257,
+    "grade" : 1,
+    "reason" : "The listing is near the Grove Park/Arboretum area and guests mention hikes, but there’s no explicit evidence it’s near the Arboretum specifically or ideal for long hikes."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 15009504,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is an easy walk to the Arboretum and convenient for hikes and trails."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 12763722,
+    "grade" : 2,
+    "reason" : "Reviews confirm it is less than 20 minutes to the NC Arboretum and close to trails, making it a strong fit for hiking near the Arboretum."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 49232318,
+    "grade" : 1,
+    "reason" : "Reviews suggest it’s convenient for hikes and not far from outdoor areas, but there’s no evidence it’s near the Arboretum specifically."
+  }, {
+    "queryId" : "h29",
+    "listingId" : 24894370,
+    "grade" : 1,
+    "reason" : "It’s near downtown Asheville with hiking-related reviews, but there’s no explicit evidence it’s near the Arboretum or ideal for long hikes."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 11609580,
+    "grade" : 2,
+    "reason" : "It is explicitly a short walk from Grove Park Inn and multiple guests describe the neighborhood and stay as quiet and peaceful at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 31460257,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is close to the Grove Park Inn and the neighborhood is quiet and peaceful at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 39170705,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is very close to the Grove Park Inn and still private and peaceful at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 3986614,
+    "grade" : 1,
+    "reason" : "Guests confirm it is quiet and peaceful at night, but there is only indirect evidence that it is close to Grove Park Inn."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 24916446,
+    "grade" : 1,
+    "reason" : "The listing is clearly peaceful at night, but it does not mention being close to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 3040444,
+    "grade" : 1,
+    "reason" : "The reviews confirm a peaceful, quiet stay, but there is no evidence that it is close to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 46579429,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is convenient to Grove Park Inn and also quiet and peaceful at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 32760750,
+    "grade" : 1,
+    "reason" : "Reviews confirm it is close to the Grove Park Inn and in a quiet neighborhood, but nighttime peace is only indirectly supported."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 908463326021223147,
+    "grade" : 1,
+    "reason" : "Reviews show it is peaceful at night, but there is no evidence it is close to Grove Park Inn."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 36958278,
+    "grade" : 2,
+    "reason" : "Reviews say it is very close to Grove Park Inn and describe the home as peaceful, private, and quiet at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 4394670,
+    "grade" : 1,
+    "reason" : "Reviews confirm it is near Omni Grove Park Inn and in a quiet, peaceful neighborhood, but the exact proximity to the inn is only modestly supported."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 21693285,
+    "grade" : 1,
+    "reason" : "It is near Grove Park Inn and many reviews describe it as quiet or peaceful, but one review notes it may be noisy for light sleepers because it sits below the main house."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 24280176,
+    "grade" : 1,
+    "reason" : "The listing is peaceful at night, but there is no evidence it is close to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 34095689,
+    "grade" : 2,
+    "reason" : "A review says it was a short Uber drive to Grove Park Inn and the neighborhood was quiet, which matches both parts of the query."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 10360188,
+    "grade" : 1,
+    "reason" : "Reviews confirm it is peaceful/quiet at night and about 2 miles from Grove Park Inn, but the listing mainly supports downtown proximity rather than Grove Park Inn specifically."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 17591050,
+    "grade" : 2,
+    "reason" : "The listing is very close to the Grove Park Inn, and multiple reviews describe the neighborhood as quiet, peaceful, and good for sleeping at night."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 5481195,
+    "grade" : 2,
+    "reason" : "It is directly across from the Grove Park Inn, and multiple reviews describe it as peaceful, serene, quiet, or secluded enough for a peaceful stay."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 20504787,
+    "grade" : 1,
+    "reason" : "The listing is clearly peaceful and quiet at night, but there is no evidence it is close to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h30",
+    "listingId" : 4448604,
+    "grade" : 1,
+    "reason" : "The reviews support that it is peaceful and quiet, but there is no evidence it is close to Grove Park Inn specifically."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 11283225,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and is right on the French Broad River, with reviews confirming a dog-friendly stay."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 14751215,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no evidence it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 21947972,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 8443279,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no evidence it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 31621623,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 22063379,
+    "grade" : 1,
+    "reason" : "The reviews show the host has a dog and the area is near trails/downtown, but there is no evidence the listing is specifically near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 29208295,
+    "grade" : 2,
+    "reason" : "The listing is explicitly dog friendly and guests confirm pets are welcome, with several reviews noting stays with dogs."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 26038824,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no evidence it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 47946151,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog-friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 39811858,
+    "grade" : 2,
+    "reason" : "The listing allows pets and multiple reviews confirm it is dog friendly, with one noting it is close to a park along the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 51771518,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 16476358,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is only weak indirect evidence of being near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 38849359,
+    "grade" : 2,
+    "reason" : "The listing explicitly allows pets and multiple reviews confirm it is very dog-friendly with a fenced yard, while several guests also note it is close to the river/River Arts District."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 16566334,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no evidence it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 33522770,
+    "grade" : 1,
+    "reason" : "The listing is dog/pet friendly and near the River Arts District, but there is no evidence it is near the French Broad River specifically."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 18929549,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 19326768,
+    "grade" : 1,
+    "reason" : "The listing is clearly dog friendly, but there is no explicit evidence that it is near the French Broad River."
+  }, {
+    "queryId" : "h31",
+    "listingId" : 24817711,
+    "grade" : 1,
+    "reason" : "The listing is pet-friendly and reviews confirm it works well for dogs, but there is no evidence it is near the French Broad River."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 7665386,
+    "grade" : 2,
+    "reason" : "The listing is explicitly half a block from Haywood Rd, and multiple reviews confirm it’s an easy walk to dinner, bars, and restaurants there."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 38538781,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s a short walk to Haywood Road restaurants and drinks in West Asheville."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 2454666,
+    "grade" : 2,
+    "reason" : "The listing is on the Haywood Rd corridor and multiple reviews confirm it is a very short walk to restaurants, bars, and breweries there."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 43835750,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm it is just off Haywood Road and very walkable to restaurants, bars, and drinks."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 17634705,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s walkable to Haywood Road/Haywood Street for restaurants, bars, and drinks."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 1332684,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly confirm it’s a short walk to Haywood Road and nearby restaurants, bars, and breweries."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 15647883,
+    "grade" : 2,
+    "reason" : "Reviews and description confirm it’s in West Asheville on/near Haywood and walkable to restaurants, bars, and breweries."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 30853857,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s a short walk to Haywood Road and the restaurants, coffee shops, and bars there."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 16477857,
+    "grade" : 1,
+    "reason" : "Reviews confirm easy walks to downtown and dinner, but there is no explicit evidence that Haywood Road itself is within walking distance."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 15231248,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a 4 minute stroll to Haywood Rd, and multiple reviews confirm easy walking access to Haywood Road for restaurants and shops."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 47330330,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is walkable to Haywood Road, and reviews confirm an easy walk to Haywood and nearby restaurants/breweries."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 16003488,
+    "grade" : 1,
+    "reason" : "Guests confirm it is very walkable to downtown restaurants and bars, but there is no explicit evidence about Haywood Road specifically."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 6054250,
+    "grade" : 2,
+    "reason" : "Reviews confirm it’s a few blocks from Haywood Road and very walkable to restaurants and drinks."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 26954553,
+    "grade" : 2,
+    "reason" : "The listing is explicitly 4 blocks from Haywood Road, and reviews confirm it is a 10-minute walk to Haywood Road bars and restaurants."
+  }, {
+    "queryId" : "h32",
+    "listingId" : 20146236,
+    "grade" : 1,
+    "reason" : "Reviews say it’s a short drive and convenient to the Haywood Road area, but not clearly walkable to Haywood Road for dinner and drinks."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 28466957,
+    "grade" : 2,
+    "reason" : "The listing is explicitly near Bent Creek and several reviews confirm it is a great, short-drive base for mountain biking there."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "The listing explicitly says you can bike from the back door into Bent Creek, and multiple guests confirm close access to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 20801691,
+    "grade" : 2,
+    "reason" : "Reviews repeatedly confirm it is very close to Bent Creek trails and even within walking/biking distance, fitting a quick drive for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 15718256,
+    "grade" : 0,
+    "reason" : "The listing is described as a short drive to Asheville areas, but there is no evidence it is a quick drive to Bent Creek specifically for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 21013638,
+    "grade" : 1,
+    "reason" : "The listing is near the Blue Ridge Parkway and downtown Asheville, but there is no explicit evidence it is a quick drive to Bent Creek specifically for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 15685101,
+    "grade" : 1,
+    "reason" : "The listing is close to downtown and Biltmore, but there is no evidence it is a quick drive to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 29798879,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and reviews mention quick access to hiking and the Blue Ridge Parkway, but there is no explicit evidence it is a quick drive to Bent Creek specifically."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 22517744,
+    "grade" : 2,
+    "reason" : "The listing is a quick drive to Bent Creek and reviews specifically confirm easy access to Bent Creek Forest/Experimental Forest and nearby mountain biking trails."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 18521819,
+    "grade" : 1,
+    "reason" : "The listing mentions quick access to the Blue Ridge Parkway and mountain activities, but it does not explicitly say Bent Creek or mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 20328686,
+    "grade" : 1,
+    "reason" : "The listing suggests easy access to the mountains and Blue Ridge Parkway, but it does not explicitly mention Bent Creek or mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 43912375,
+    "grade" : 1,
+    "reason" : "The listing is near Asheville and the Blue Ridge Parkway, but there is no explicit evidence it is a quick drive to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 3084395,
+    "grade" : 1,
+    "reason" : "The listing is near the Blue Ridge Parkway, but there is no explicit evidence it is a quick drive to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 40087092,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville and the Blue Ridge Parkway, but there is no evidence it offers a quick drive to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 49232318,
+    "grade" : 1,
+    "reason" : "The listing is in West Asheville with several reviews saying it is a quick or very close drive to downtown, but there is no evidence it is especially close to Bent Creek for mountain biking."
+  }, {
+    "queryId" : "h33",
+    "listingId" : 17649947,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and reviews show easy access to downtown and nearby parks, but there is no explicit evidence that Bent Creek for mountain biking is a quick drive away."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 17917678,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in historic Montford and multiple reviews confirm the neighborhood has character and charm."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 3529241,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in Montford and multiple reviews call it a charming, historic neighborhood with character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 31411568,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in Montford and multiple reviews describe it as a charming historic neighborhood with character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 23150406,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in historic Montford and multiple reviews confirm it has historic character and a charming, old-house feel in a walkable neighborhood."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 50156368,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in historic Montford and reviews repeatedly describe it as a charming, walkable historic neighborhood with character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 30183789,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in Montford, and reviews repeatedly describe it as historic, beautiful, and characterful with Victorian homes."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 2296152,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in Montford, a historic neighborhood, and reviews praise its old, quirky, charming character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 3649639,
+    "grade" : 2,
+    "reason" : "Reviews explicitly place the listing in historic Montford and describe it as a charming historic neighborhood like the one requested."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 20208429,
+    "grade" : 1,
+    "reason" : "The listing is historic and full of character, but it’s in downtown/River Arts District rather than clearly in a neighborhood like Montford."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 15371871,
+    "grade" : 1,
+    "reason" : "The listing shows a charming, characterful cottage in a peaceful neighborhood, but there’s no evidence it is in a historic area like Montford."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 52408697,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in the historic Montford neighborhood, and multiple reviews describe it as historic, charming, and full of character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 46313780,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is in the historic Montford neighborhood, and reviews repeatedly describe it as a walkable historic area with character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 31407515,
+    "grade" : 2,
+    "reason" : "The listing is explicitly in Montford, described as a cherished historic neighborhood, and reviews confirm its historic district character."
+  }, {
+    "queryId" : "h34",
+    "listingId" : 32819433,
+    "grade" : 2,
+    "reason" : "Guests repeatedly describe the area as Montford and historic with old homes and character, matching the query well."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 20241154,
+    "grade" : 1,
+    "reason" : "The listing is clearly family-friendly and comfortable, but there is no explicit evidence it is conveniently near Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 22511514,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and family-friendly, but there is no explicit evidence that it is near Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 15647883,
+    "grade" : 0,
+    "reason" : "The listing is a studio for 2 in West Asheville with no evidence of being suitable for a family or near Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 27461996,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and convenient in West Asheville, but there is no explicit evidence it suits a family specifically visiting Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 29026930,
+    "grade" : 2,
+    "reason" : "Guests explicitly say the place was convenient to Mission Hospital and comfortable for a family stay."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 31902908,
+    "grade" : 2,
+    "reason" : "The listing is a comfortable two-bedroom family-friendly home in Asheville with several reviews praising its cleanliness, comfort, and convenience, making it a good fit for visiting Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 40087092,
+    "grade" : 1,
+    "reason" : "The listing is clean, comfortable, and convenient, but there is no explicit evidence that it suits a family or is near Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 19101996,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and family-sized for 4, but there is no explicit evidence that it is convenient to Mission Hospital specifically."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 3314819,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and family-friendly basics are present, but there is no evidence it is specifically convenient to Mission Hospital or ideal for a family visit there."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 1332684,
+    "grade" : 1,
+    "reason" : "The studio is described as clean, comfortable, and convenient, but it is only a 2-guest West Asheville listing with no evidence it specifically suits a family visiting Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 45892156,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it was a comfortable home base for stays while working at Mission, making it well suited for a family visiting Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 38413800,
+    "grade" : 2,
+    "reason" : "Guests specifically said they stayed here while visiting Mission Hospital, and reviews describe it as close, clean, and comfortable for families."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 5114762,
+    "grade" : 1,
+    "reason" : "The listing looks comfortable and family-friendly, but there is no evidence it is specifically convenient to Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 32851430,
+    "grade" : 1,
+    "reason" : "The listing looks comfortable and family-friendly, but there is no evidence it is near Mission Hospital or specifically suited to visitors there."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 25518066,
+    "grade" : 1,
+    "reason" : "Guests say it is comfortable and good for family visits, but there is no explicit evidence that it is near Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 31493518,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and near downtown Asheville, but there is no evidence it is specifically suitable for a family visiting Mission Hospital."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 13093505,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and family-suitable for a small group, but there is no evidence it is near Mission Hospital or specifically geared to hospital visits."
+  }, {
+    "queryId" : "h35",
+    "listingId" : 39170705,
+    "grade" : 1,
+    "reason" : "The listing is comfortable and family-friendly, but there is no evidence it is near Mission Hospital specifically."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 43615196,
+    "grade" : 2,
+    "reason" : "The listing explicitly says the Orange Peel is a 3-minute walk, and multiple guests confirm it’s an easy walk to the venue."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 14168464,
+    "grade" : 2,
+    "reason" : "The listing explicitly says the Orange Peel is a 3-minute walk away, and multiple guests confirm it’s an easy walking distance to shows there."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 7418991,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is about 3 minutes to Orange Peel, and multiple reviews confirm it is walkable to the Orange Peel for shows."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 17861930,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it’s a super convenient walk to the Orange Peel for a show."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 17095670,
+    "grade" : 2,
+    "reason" : "Guests consistently say it is walkable to downtown Asheville, which would likely include the Orange Peel area."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 15510852,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is walkable to the Orange Peel and suitable for Orange Peel concerts."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 20855873,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is right near the Orange Peel and within easy walking distance of shows and downtown venues."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 19561946,
+    "grade" : 2,
+    "reason" : "Reviews say it’s downtown and a short/10-minute walk to concert venues, with easy walking access to downtown Asheville."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 46277556,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it is within walking distance of the Orange Peel, including less than a mile away."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 45438852,
+    "grade" : 0,
+    "reason" : "The listing is in West Asheville and reviews mention walks to local spots, but there is no evidence it is within walking distance of the Orange Peel."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 16003488,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s an easy walk to the Orange Peel and downtown Asheville."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 13093505,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is a 3-minute walk to the Orange Peel, and multiple reviews confirm it’s walking distance to the venue."
+  }, {
+    "queryId" : "h36",
+    "listingId" : 15091721,
+    "grade" : 2,
+    "reason" : "Guests explicitly say they could walk to The Orange Peel and that downtown is a short walk away."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 49232318,
+    "grade" : 0,
+    "reason" : "The listing is in Asheville and gives no evidence of being near or suited for Harrah's casino."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 25013010,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it’s an easy walk to Harrah’s for shows, so the listing clearly fits a casino trip there."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 46277556,
+    "grade" : 1,
+    "reason" : "A review says Harrah’s Cherokee Casino was about an hour away, so it’s only indirectly related to a casino trip and not clearly at Harrah’s."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 19561946,
+    "grade" : 2,
+    "reason" : "Reviews confirm it is about a 10-minute walk to Harrah’s and good for attending events there."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 43256573,
+    "grade" : 0,
+    "reason" : "No evidence that this cabin is near or suitable for a trip to Harrah's casino."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 36727850,
+    "grade" : 0,
+    "reason" : "The listing is near Biltmore Village in Asheville, but there is no evidence it is near Harrah's casino or suitable for a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 41452911,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near Harrah's casino or suited to a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 33550216,
+    "grade" : 0,
+    "reason" : "No evidence this listing is near Harrah's or suited for a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 24916446,
+    "grade" : 0,
+    "reason" : "The listing mentions easy access to downtown Asheville, but provides no evidence of proximity to Harrah's casino."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 21437451,
+    "grade" : 1,
+    "reason" : "Guests confirm it’s walkable to Harrah’s, but the listing does not explicitly state proximity to the casino itself."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 52408697,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it’s an easy walk to Harrah’s for shows, so it clearly fits a casino trip there."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 27337463,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it was very close and convenient for attending a show at Harrah’s Cherokee Center."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 30050870,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville and the Harrah’s Cherokee Center, but there is no evidence it is close to Harrah’s casino or suited specifically for a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 16477857,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it was a short walk from Harrah's, which directly fits a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 31411568,
+    "grade" : 0,
+    "reason" : "The listing is near downtown Asheville and Harrah’s Cherokee Center, but it does not provide evidence of access to Harrah’s casino."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 40087092,
+    "grade" : 0,
+    "reason" : "The listing is in East Asheville near downtown, but there is no evidence it is near Harrah's Casino or suitable for a casino trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 18784621,
+    "grade" : 2,
+    "reason" : "A guest explicitly says it is walking distance to Harrah’s, and the listing is centrally located downtown."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 2326086,
+    "grade" : 2,
+    "reason" : "Guests explicitly say it is a short walk from Harrah’s Cherokee Center and ideal for a trip to downtown events."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 50893805,
+    "grade" : 2,
+    "reason" : "A review explicitly says Harrah's Cherokee Casino was an easy 10 minute drive from the listing."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 877551972813715839,
+    "grade" : 0,
+    "reason" : "The listing is near Biltmore Estate and downtown Asheville, but there is no evidence it is near Harrah's casino or suited for that trip."
+  }, {
+    "queryId" : "h37",
+    "listingId" : 20456656,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near or suitable for a trip to Harrah's casino, and nothing in the description or reviews mentions the casino."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 45438852,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is walkable to Biscuit Head, and a guest review confirms eating at Biscuit Head nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 3220474,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and near downtown, but there’s no evidence of nearby brunch spots or Biscuit Head specifically."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 13582513,
+    "grade" : 1,
+    "reason" : "The listing is near restaurants and coffee shops, but there is no explicit evidence of brunch spots like Biscuit Head specifically nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 43835750,
+    "grade" : 1,
+    "reason" : "The listing is in walkable West Asheville with many nearby restaurants and cafes, but there is no explicit evidence of Biscuit Head or similar brunch spots."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 38817764,
+    "grade" : 0,
+    "reason" : "The listing only shows general proximity to downtown and local breweries, with no evidence of nearby brunch spots like Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 33522770,
+    "grade" : 1,
+    "reason" : "The listing is near walkable West Asheville food spots and guests mention nearby restaurants and coffee, but there’s no explicit evidence of Biscuit Head or similar brunch-specific places."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 840696,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near brunch spots like Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 33665924,
+    "grade" : 1,
+    "reason" : "There’s evidence of being close enough to Asheville for a Biscuit Head breakfast delivery, but no explicit proof of nearby brunch spots in general."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 17634705,
+    "grade" : 2,
+    "reason" : "The listing explicitly says Biscuit Head is nearby and guests confirm it’s walkable to restaurants and cafes."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 3314819,
+    "grade" : 0,
+    "reason" : "No evidence the listing is near brunch spots like Biscuit Head or suitable for that specific food-related need."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 33217597,
+    "grade" : 0,
+    "reason" : "The listing is near breweries and downtown, but there is no evidence of nearby brunch spots like Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 15091721,
+    "grade" : 1,
+    "reason" : "The listing is downtown and walkable to restaurants, but there’s no specific evidence of nearby brunch spots like Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 1332684,
+    "grade" : 2,
+    "reason" : "Guests confirm it’s walkable to Haywood Rd breakfast spots, and one review specifically mentions Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 33362049,
+    "grade" : 1,
+    "reason" : "The listing is in a walkable, central Asheville area with nearby restaurants and coffee spots, but there’s no explicit evidence of Biscuit Head or similar brunch spots right nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 46313780,
+    "grade" : 1,
+    "reason" : "Reviews mention good breakfast spots nearby and walkability, but there is no explicit evidence of Biscuit Head or comparable brunch-specific places immediately nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 29073142,
+    "grade" : 1,
+    "reason" : "The listing is near downtown Asheville and several reviews mention nearby restaurants/cafes, but there is no specific evidence of brunch spots like Biscuit Head."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 17861930,
+    "grade" : 1,
+    "reason" : "The listing is very walkable to downtown restaurants and breweries, but there is no explicit evidence of brunch spots like Biscuit Head nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 26276337,
+    "grade" : 1,
+    "reason" : "The listing is near downtown Asheville and guests mention nearby breakfast spots, but there’s no evidence of Biscuit Head or similar brunch spots specifically."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 17155164,
+    "grade" : 0,
+    "reason" : "No evidence that brunch spots like Biscuit Head are nearby."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 20456656,
+    "grade" : 1,
+    "reason" : "The listing is in Asheville and guests mention lots of local recommendations and nearby restaurants, but there is no explicit evidence of brunch spots like Biscuit Head close by."
+  }, {
+    "queryId" : "h38",
+    "listingId" : 33099066,
+    "grade" : 1,
+    "reason" : "The listing is near West Asheville/RAD with several walkable food and drink spots, but there’s no specific evidence of brunch places like Biscuit Head nearby."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 29073142,
+    "grade" : 2,
+    "reason" : "Reviews explicitly say it’s walkable to the Asheville Botanical Garden and close to UNC Asheville, matching both parts of the query."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 1586906,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is close to Asheville Botanical Gardens and borders UNCA, and reviews confirm walking distance to both."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 19548415,
+    "grade" : 1,
+    "reason" : "It is near the Botanical Gardens, but there is no explicit evidence that it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 3986614,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it’s walkable to “gardens” and UNCA, and reviews confirm it’s near UNC Asheville and the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 50156368,
+    "grade" : 1,
+    "reason" : "Reviews mention an easy walk to downtown and one guest walked to the Botanical Gardens, but there is no evidence that it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 22984192,
+    "grade" : 0,
+    "reason" : "The listing is near downtown and the River Arts District, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 31411568,
+    "grade" : 1,
+    "reason" : "Guests confirm walkability to downtown and the botanical garden, but there is no evidence it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 45765329,
+    "grade" : 1,
+    "reason" : "The listing is near UNCA and other Asheville spots, but there is no explicit evidence it is near the Botanical Gardens."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 16477857,
+    "grade" : 1,
+    "reason" : "The listing is near downtown and the greenway to the Botanical Gardens, but there is no explicit evidence it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 22517744,
+    "grade" : 1,
+    "reason" : "Reviews mention the botanical gardens are very close, but there is no evidence that it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 3040444,
+    "grade" : 1,
+    "reason" : "Reviews mention walking to downtown and the Botanical Garden, but there is no evidence it is near the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 15091721,
+    "grade" : 0,
+    "reason" : "The listing is clearly downtown, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 4448604,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it’s walkable to the botanical gardens and UNCA, and reviews confirm it is right next to the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 28466957,
+    "grade" : 1,
+    "reason" : "The listing is near the NC Arboretum, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 155305,
+    "grade" : 0,
+    "reason" : "The listing is described as West Asheville near shops and restaurants, with no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 31621623,
+    "grade" : 1,
+    "reason" : "Guests confirm it’s close to a college and near downtown, but there is no explicit evidence that it is near the Botanical Gardens."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 34095689,
+    "grade" : 0,
+    "reason" : "The listing is near the river and downtown, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 33362049,
+    "grade" : 0,
+    "reason" : "The listing is in the River Arts District near downtown and the river, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 36573403,
+    "grade" : 0,
+    "reason" : "The listing is downtown Asheville, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h39",
+    "listingId" : 18784621,
+    "grade" : 0,
+    "reason" : "The listing is downtown and near restaurants, but there is no evidence it is near the Botanical Gardens or the university."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 21013638,
+    "grade" : 1,
+    "reason" : "The listing is close to the Blue Ridge Parkway and reviews mention easy access to the Parkway, but there is no explicit evidence it is good for drives specifically up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 14751215,
+    "grade" : 1,
+    "reason" : "The listing is near the Blue Ridge Parkway and reviews confirm easy access, but there is no explicit evidence that it’s specifically for drives up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 29098489,
+    "grade" : 2,
+    "reason" : "Guests confirm it’s right by the Blue Ridge Parkway with easy access for hikes and drives, making it a strong fit for Parkway trips to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 42115218,
+    "grade" : 1,
+    "reason" : "The listing is close to the Blue Ridge Parkway and reviews confirm easy access, but it does not specifically evidence drives up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 40087092,
+    "grade" : 2,
+    "reason" : "A guest explicitly says the place is quiet, comfortable, and close to the Blue Ridge Parkway, supporting easy access for Parkway drives toward Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 17649947,
+    "grade" : 2,
+    "reason" : "Reviews explicitly mention quick access to the Blue Ridge Parkway and beautiful drives through it, matching the query’s need."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 32415241,
+    "grade" : 1,
+    "reason" : "The listing is clearly close to the Blue Ridge Parkway, but there is no explicit evidence that it specifically provides drives up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 18151750,
+    "grade" : 1,
+    "reason" : "The listing is close to the Blue Ridge Parkway, but there is no explicit evidence about drives up to Craggy Gardens specifically."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 46277556,
+    "grade" : 1,
+    "reason" : "The listing is near the Blue Ridge Parkway, but there is no evidence it offers direct drives to Craggy Gardens specifically."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 24396068,
+    "grade" : 1,
+    "reason" : "The listing is very close to the Blue Ridge Parkway, but it does not specifically show access to drives up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 43912375,
+    "grade" : 1,
+    "reason" : "The listing is close to the Blue Ridge Parkway and hiking, but it does not explicitly show access to drives up to Craggy Gardens."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 31241544,
+    "grade" : 1,
+    "reason" : "The listing is near the Blue Ridge Parkway and good for scenic drives, but there is no explicit evidence that it provides direct access to Craggy Gardens specifically."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 3084395,
+    "grade" : 2,
+    "reason" : "The listing explicitly says it is 4 miles from a Blue Ridge Parkway entrance, and reviews confirm easy access to the Parkway."
+  }, {
+    "queryId" : "h40",
+    "listingId" : 6724476,
+    "grade" : 2,
+    "reason" : "The listing and reviews explicitly say it is very close to the Blue Ridge Parkway, making it a strong base for drives toward Craggy Gardens."
+  } ]
+}
